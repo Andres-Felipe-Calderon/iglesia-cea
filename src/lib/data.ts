@@ -1,0 +1,203 @@
+import { groq } from "next-sanity";
+import { client } from "@/sanity/client";
+import { sanityHabilitado } from "@/sanity/env";
+import { urlParaImagen } from "@/sanity/image";
+import {
+  anunciosMock,
+  albumesMock,
+  configuracionMock,
+  eventosMock,
+  ministeriosMock,
+} from "./mock-data";
+import type {
+  Album,
+  Anuncio,
+  ConfiguracionSitio,
+  Evento,
+  Ministerio,
+} from "./types";
+
+/**
+ * Capa de datos.
+ *
+ * Cada función devuelve datos de Sanity si hay un proyecto configurado,
+ * o datos de ejemplo (mock) en caso contrario. Así el sitio siempre
+ * funciona, con o sin credenciales.
+ *
+ * Todas las funciones usan `"use cache"` para ser compatibles con el
+ * prerender de cacheComponents (Next.js 16).
+ */
+
+// --- Helpers de conversión de bloques de Portable Text a texto plano ---
+interface BloquePortable {
+  _type: string;
+  children?: { text?: string }[];
+}
+
+function bloquesATexto(bloques: unknown): string[] {
+  if (!Array.isArray(bloques)) return [];
+  return (bloques as BloquePortable[])
+    .filter((b) => b?._type === "block")
+    .map((b) => (b.children ?? []).map((c) => c.text ?? "").join(""))
+    .filter((t) => t.trim().length > 0);
+}
+
+interface ImagenSanity {
+  alt?: string;
+  asset?: unknown;
+}
+
+function imagenDesdeSanity(imagen: ImagenSanity | undefined, altFallback: string) {
+  if (!imagen?.asset) return undefined;
+  return {
+    url: urlParaImagen(imagen as never),
+    alt: imagen.alt ?? altFallback,
+  };
+}
+
+// ============================ CONFIGURACIÓN ============================
+
+export async function obtenerConfiguracion(): Promise<ConfiguracionSitio> {
+  "use cache";
+  if (!sanityHabilitado || !client) return configuracionMock;
+
+  const query = groq`*[_type == "configuracionSitio"][0]{
+    nombre, lema, descripcion, direccion, telefono, correo,
+    enlaceTransmision, mapaEmbedUrl,
+    horarios[]{dia, hora, nombre},
+    redes[]{plataforma, url},
+    heroImagen, versiculo
+  }`;
+  const data = await client.fetch(query);
+  if (!data) return configuracionMock;
+
+  return {
+    ...configuracionMock,
+    ...data,
+    heroImagen:
+      imagenDesdeSanity(data.heroImagen, "Imagen principal de la iglesia") ??
+      configuracionMock.heroImagen,
+  };
+}
+
+// ============================== ANUNCIOS ==============================
+
+export async function obtenerAnuncios(): Promise<Anuncio[]> {
+  "use cache";
+  if (!sanityHabilitado || !client) return anunciosMock;
+
+  const query = groq`*[_type == "anuncio"] | order(fechaPublicacion desc){
+    _id, titulo, "slug": slug.current, resumen, cuerpo,
+    imagen, fechaPublicacion, destacado
+  }`;
+  const data = await client.fetch(query);
+  if (!Array.isArray(data) || data.length === 0) return anunciosMock;
+
+  return data.map((a) => ({
+    _id: a._id,
+    titulo: a.titulo,
+    slug: a.slug,
+    resumen: a.resumen,
+    cuerpo: bloquesATexto(a.cuerpo),
+    imagen: imagenDesdeSanity(a.imagen, a.titulo),
+    fechaPublicacion: a.fechaPublicacion,
+    destacado: !!a.destacado,
+  }));
+}
+
+export async function obtenerAnuncio(slug: string): Promise<Anuncio | null> {
+  "use cache";
+  const todos = sanityHabilitado ? await obtenerAnuncios() : anunciosMock;
+  return todos.find((a) => a.slug === slug) ?? null;
+}
+
+// =============================== EVENTOS ===============================
+
+export async function obtenerEventos(): Promise<Evento[]> {
+  "use cache";
+  if (!sanityHabilitado || !client) return eventosMock;
+
+  const query = groq`*[_type == "evento"] | order(inicio asc){
+    _id, titulo, "slug": slug.current, descripcion,
+    inicio, fin, lugar, imagen, enlaceInscripcion
+  }`;
+  const data = await client.fetch(query);
+  if (!Array.isArray(data) || data.length === 0) return eventosMock;
+
+  return data.map((e) => ({
+    _id: e._id,
+    titulo: e.titulo,
+    slug: e.slug,
+    descripcion: bloquesATexto(e.descripcion),
+    inicio: e.inicio,
+    fin: e.fin,
+    lugar: e.lugar,
+    imagen: imagenDesdeSanity(e.imagen, e.titulo),
+    enlaceInscripcion: e.enlaceInscripcion,
+  }));
+}
+
+export async function obtenerEvento(slug: string): Promise<Evento | null> {
+  "use cache";
+  const todos = sanityHabilitado ? await obtenerEventos() : eventosMock;
+  return todos.find((e) => e.slug === slug) ?? null;
+}
+
+// =============================== GALERÍA ===============================
+
+export async function obtenerAlbumes(): Promise<Album[]> {
+  "use cache";
+  if (!sanityHabilitado || !client) return albumesMock;
+
+  const query = groq`*[_type == "album"] | order(fecha desc){
+    _id, titulo, "slug": slug.current, fecha,
+    fotos[]{alt, asset}
+  }`;
+  const data = await client.fetch(query);
+  if (!Array.isArray(data) || data.length === 0) return albumesMock;
+
+  return data.map((al) => {
+    const fotos = (al.fotos ?? [])
+      .filter((f: ImagenSanity) => f?.asset)
+      .map((f: ImagenSanity) => ({
+        url: urlParaImagen(f as never),
+        alt: f.alt ?? al.titulo,
+      }));
+    return {
+      _id: al._id,
+      titulo: al.titulo,
+      slug: al.slug,
+      fecha: al.fecha,
+      portada: fotos[0],
+      fotos,
+    };
+  });
+}
+
+export async function obtenerAlbum(slug: string): Promise<Album | null> {
+  "use cache";
+  const todos = sanityHabilitado ? await obtenerAlbumes() : albumesMock;
+  return todos.find((a) => a.slug === slug) ?? null;
+}
+
+// ============================= MINISTERIOS =============================
+
+export async function obtenerMinisterios(): Promise<Ministerio[]> {
+  "use cache";
+  if (!sanityHabilitado || !client) return ministeriosMock;
+
+  const query = groq`*[_type == "ministerio"] | order(nombre asc){
+    _id, nombre, "slug": slug.current, descripcion, imagen, lider
+  }`;
+  const data = await client.fetch(query);
+  if (!Array.isArray(data) || data.length === 0) return ministeriosMock;
+
+  return data.map((m) => ({
+    _id: m._id,
+    nombre: m.nombre,
+    slug: m.slug,
+    descripcion: m.descripcion,
+    imagen: imagenDesdeSanity(m.imagen, m.nombre),
+    lider: m.lider ?? "Líder por confirmar",
+  }));
+}
