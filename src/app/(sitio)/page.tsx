@@ -31,6 +31,7 @@ import { Magnetico } from "@/components/fx/magnetico";
 import { Marquee } from "@/components/fx/marquee";
 import { Parallax } from "@/components/fx/parallax";
 import { TitularRevelado } from "@/components/fx/titular-revelado";
+import { BannerCuentaRegresiva } from "@/components/banner-cuenta-regresiva";
 import { siteConfig } from "@/lib/site-config";
 import { cn, formatearFecha, formatearHora } from "@/lib/utils";
 
@@ -53,6 +54,12 @@ const SPANS_MOSAICO = [
   "col-span-2 row-span-1",
   "col-span-1 row-span-1",
 ];
+
+/** Separa «7:00 p. m.» en número («7:00») y sufijo («p. m.»). */
+function partirHora(hora: string): [string, string] {
+  const m = hora.match(/^(\d{1,2}:\d{2})\s*(.*)$/);
+  return m ? [m[1], m[2]] : [hora, ""];
+}
 
 /** Resalta con el degradado de fuego las palabras indicadas. */
 function conFuego(texto: string, palabras: string[]) {
@@ -80,7 +87,13 @@ export default async function HomePage() {
     obtenerMinisterios(),
   ]);
 
-  const [eventoDestacado, ...otrosEventos] = eventos.slice(0, 3);
+  // El evento con cuenta regresiva (p. ej. el campamento) va en su propio
+  // banner; la agenda muestra los demás en orden cronológico.
+  const eventoCuentaRegresiva = eventos.find((e) => e.cuentaRegresiva);
+  const agenda = eventos
+    .filter((e) => e !== eventoCuentaRegresiva)
+    .sort((a, b) => a.inicio.localeCompare(b.inicio));
+  const [eventoDestacado, ...otrosEventos] = agenda.slice(0, 3);
   const destacados = anuncios.filter((a) => a.destacado).slice(0, 2);
   const fotosMosaico = albumes
     .flatMap((album) =>
@@ -359,7 +372,7 @@ export default async function HomePage() {
               {config.horarios.map((h, i) => (
                 <li key={h.dia + h.hora} className="h-full">
                   <Reveal delay={i * 110} className="h-full">
-                  <div className="group relative h-full overflow-hidden rounded-[var(--radius-xl)] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-[border-color,background-color,transform] duration-500 ease-[var(--ease-out)] hover:-translate-y-1.5 hover:border-fuego-2/60 hover:bg-white/[0.08]">
+                  <div className="group @container relative h-full overflow-hidden rounded-[var(--radius-xl)] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-[border-color,background-color,transform] duration-500 ease-[var(--ease-out)] hover:-translate-y-1.5 hover:border-fuego-2/60 hover:bg-white/[0.08]">
                     <div
                       aria-hidden="true"
                       className="absolute -right-12 -top-12 size-32 rounded-full bg-fuego-2/0 blur-2xl transition-colors duration-700 group-hover:bg-fuego-2/40"
@@ -368,11 +381,16 @@ export default async function HomePage() {
                       <CalendarDays className="size-4" aria-hidden="true" />
                       {h.dia}
                     </p>
-                    <p className="mt-6 font-display text-[clamp(2rem,1.6rem+1.6vw,2.75rem)] font-extrabold leading-none text-white">
-                      {h.hora}
+                    <p className="mt-6 flex items-baseline gap-1.5 whitespace-nowrap font-display leading-none text-white">
+                      <span className="text-[clamp(2rem,22cqi,3.25rem)] font-extrabold tracking-[-0.03em]">
+                        {partirHora(h.hora)[0]}
+                      </span>
+                      <span className="text-[clamp(0.9rem,8cqi,1.25rem)] font-bold text-white/70">
+                        {partirHora(h.hora)[1]}
+                      </span>
                     </p>
-                    <p className="mt-3 flex items-center gap-1.5 text-[length:var(--font-size-sm)] text-white/70">
-                      <Clock className="size-4" aria-hidden="true" />
+                    <p className="mt-4 flex items-start gap-1.5 text-[clamp(0.8rem,6.5cqi,0.95rem)] leading-snug text-white/75">
+                      <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                       {h.nombre}
                     </p>
                   </div>
@@ -397,6 +415,11 @@ export default async function HomePage() {
           </Reveal>
         </Container>
       </section>
+
+      {/* ============ EVENTO ESPECIAL CON CUENTA REGRESIVA ============ */}
+      {eventoCuentaRegresiva && (
+        <BannerCuentaRegresiva evento={eventoCuentaRegresiva} />
+      )}
 
       {/* ============ PRÓXIMO EVENTO DESTACADO ============ */}
       {eventoDestacado && (

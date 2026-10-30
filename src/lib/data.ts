@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { groq } from "next-sanity";
 import { client } from "@/sanity/client";
 import { sanityHabilitado } from "@/sanity/env";
@@ -25,7 +26,8 @@ import type {
  * funciona, con o sin credenciales.
  *
  * Todas las funciones usan `"use cache"` para ser compatibles con el
- * prerender de cacheComponents (Next.js 16).
+ * prerender de cacheComponents (Next.js 16), con el perfil «minutes»:
+ * lo que se publica en /studio aparece en el sitio en ~1 minuto.
  */
 
 // --- Helpers de conversión de bloques de Portable Text a texto plano ---
@@ -59,6 +61,7 @@ function imagenDesdeSanity(imagen: ImagenSanity | undefined, altFallback: string
 
 export async function obtenerConfiguracion(): Promise<ConfiguracionSitio> {
   "use cache";
+  cacheLife("minutes");
   if (!sanityHabilitado || !client) return configuracionMock;
 
   const query = groq`*[_type == "configuracionSitio"][0]{
@@ -84,6 +87,7 @@ export async function obtenerConfiguracion(): Promise<ConfiguracionSitio> {
 
 export async function obtenerAnuncios(): Promise<Anuncio[]> {
   "use cache";
+  cacheLife("minutes");
   if (!sanityHabilitado || !client) return anunciosMock;
 
   const query = groq`*[_type == "anuncio"] | order(fechaPublicacion desc){
@@ -107,6 +111,7 @@ export async function obtenerAnuncios(): Promise<Anuncio[]> {
 
 export async function obtenerAnuncio(slug: string): Promise<Anuncio | null> {
   "use cache";
+  cacheLife("minutes");
   const todos = sanityHabilitado ? await obtenerAnuncios() : anunciosMock;
   return todos.find((a) => a.slug === slug) ?? null;
 }
@@ -115,11 +120,12 @@ export async function obtenerAnuncio(slug: string): Promise<Anuncio | null> {
 
 export async function obtenerEventos(): Promise<Evento[]> {
   "use cache";
+  cacheLife("minutes");
   if (!sanityHabilitado || !client) return eventosMock;
 
   const query = groq`*[_type == "evento"] | order(inicio asc){
     _id, titulo, "slug": slug.current, descripcion,
-    inicio, fin, lugar, imagen, enlaceInscripcion
+    inicio, fin, lugar, imagen, enlaceInscripcion, cuentaRegresiva
   }`;
   const data = await client.fetch(query);
   if (!Array.isArray(data) || data.length === 0) return eventosMock;
@@ -134,11 +140,13 @@ export async function obtenerEventos(): Promise<Evento[]> {
     lugar: e.lugar,
     imagen: imagenDesdeSanity(e.imagen, e.titulo),
     enlaceInscripcion: e.enlaceInscripcion,
+    cuentaRegresiva: Boolean(e.cuentaRegresiva),
   }));
 }
 
 export async function obtenerEvento(slug: string): Promise<Evento | null> {
   "use cache";
+  cacheLife("minutes");
   const todos = sanityHabilitado ? await obtenerEventos() : eventosMock;
   return todos.find((e) => e.slug === slug) ?? null;
 }
@@ -147,6 +155,7 @@ export async function obtenerEvento(slug: string): Promise<Evento | null> {
 
 export async function obtenerAlbumes(): Promise<Album[]> {
   "use cache";
+  cacheLife("minutes");
   if (!sanityHabilitado || !client) return albumesMock;
 
   const query = groq`*[_type == "album"] | order(fecha desc){
@@ -176,6 +185,7 @@ export async function obtenerAlbumes(): Promise<Album[]> {
 
 export async function obtenerAlbum(slug: string): Promise<Album | null> {
   "use cache";
+  cacheLife("minutes");
   const todos = sanityHabilitado ? await obtenerAlbumes() : albumesMock;
   return todos.find((a) => a.slug === slug) ?? null;
 }
@@ -184,6 +194,7 @@ export async function obtenerAlbum(slug: string): Promise<Album | null> {
 
 export async function obtenerMinisterios(): Promise<Ministerio[]> {
   "use cache";
+  cacheLife("minutes");
   if (!sanityHabilitado || !client) return ministeriosMock;
 
   const query = groq`*[_type == "ministerio"] | order(nombre asc){

@@ -408,6 +408,23 @@ p {
   animation: rueda 1.8s var(--ease-in-out) infinite;
 }
 
+/* Cambio de dígito de la cuenta regresiva. */
+@keyframes tic {
+  from {
+    transform: translateY(-35%);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.tic {
+  animation: tic 450ms var(--ease-out);
+}
+
 /* Brillo que recorre los botones al pasar el cursor. */
 .brillo {
   position: relative;

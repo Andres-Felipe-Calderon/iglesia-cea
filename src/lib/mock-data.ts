@@ -124,6 +124,25 @@ export const anunciosMock: Anuncio[] = [
 
 export const eventosMock: Evento[] = [
   {
+    _id: "e0",
+    titulo: "Campamento Enraizados",
+    slug: "campamento-enraizados",
+    descripcion: [
+      "Días para apartarnos, crecer en la Palabra y echar raíces profundas en Cristo. Alabanza, enseñanza, fogatas y comunión en un solo lugar.",
+      "«Arraigados y sobreedificados en él, y confirmados en la fe» (Colosenses 2:7). Reserva tu cupo e invita a tu familia y amigos.",
+    ],
+    // TODO: confirmar hora de salida, fecha de cierre y lugar del campamento.
+    inicio: "2027-01-07T13:00:00.000Z",
+    lugar: "Lugar por confirmar",
+    imagen: {
+      // TODO: reemplazar por el flyer oficial del campamento desde /studio.
+      url: img("photo-1496080174650-637e3f22fa03", 2000, 1300),
+      alt: "Carpa iluminada en medio de un bosque de noche",
+    },
+    enlaceInscripcion: "https://wa.me/573002071662",
+    cuentaRegresiva: true,
+  },
+  {
     _id: "e1",
     titulo: "Encuentro de jóvenes",
     slug: "encuentro-de-jovenes",

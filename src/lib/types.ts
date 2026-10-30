@@ -33,6 +33,8 @@ export interface Evento {
   lugar: string;
   imagen?: ImagenRef;
   enlaceInscripcion?: string;
+  /** Si es true, el evento se anuncia con banner y cuenta regresiva. */
+  cuentaRegresiva?: boolean;
 }
 
 export interface FotoGaleria {

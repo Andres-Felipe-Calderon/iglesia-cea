@@ -7,6 +7,7 @@ import { obtenerEvento, obtenerEventos } from "@/lib/data";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { AddToCalendar } from "@/components/add-to-calendar";
+import { CuentaRegresiva } from "@/components/fx/cuenta-regresiva";
 import { JsonLd } from "@/components/json-ld";
 import { formatearFecha, formatearHora } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
@@ -100,6 +101,18 @@ export default async function EventoDetalle(
                     sizes="(min-width: 1024px) 40vw, 100vw"
                     className="object-cover"
                   />
+                </div>
+              )}
+              {evento.cuentaRegresiva && (
+                <div className="superficie-noche grano relative isolate mb-6 overflow-hidden rounded-[var(--radius-xl)] p-6 shadow-lg">
+                  <div
+                    aria-hidden="true"
+                    className="orbe orbe-fuego -z-10 -bottom-24 -right-16 size-[18rem]"
+                  />
+                  <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-fuego-1">
+                    Faltan
+                  </p>
+                  <CuentaRegresiva destino={evento.inicio} />
                 </div>
               )}
               <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6 shadow-sm">

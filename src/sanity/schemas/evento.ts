@@ -59,6 +59,14 @@ export const evento = defineType({
       title: "Enlace de inscripción (opcional)",
       type: "url",
     }),
+    defineField({
+      name: "cuentaRegresiva",
+      title: "Destacar con cuenta regresiva",
+      description:
+        "Muestra este evento en un banner grande con cuenta regresiva en el inicio y en Eventos. Úsalo para el evento más importante (p. ej. un campamento).",
+      type: "boolean",
+      initialValue: false,
+    }),
   ],
   orderings: [
     {
