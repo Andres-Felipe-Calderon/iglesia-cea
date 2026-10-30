@@ -32,7 +32,8 @@ export function CuentaRegresiva({
   destino,
   className,
 }: {
-  destino: string;
+  /** ISO de destino; si aún no se conoce, muestra «--». */
+  destino?: string;
   className?: string;
 }) {
   const [restante, setRestante] = useState<Restante | null | undefined>(
@@ -40,6 +41,7 @@ export function CuentaRegresiva({
   );
 
   useEffect(() => {
+    if (!destino) return;
     const objetivo = new Date(destino).getTime();
     const tick = () => setRestante(calcular(objetivo, Date.now()));
     tick();

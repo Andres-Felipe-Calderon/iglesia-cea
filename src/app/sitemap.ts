@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/galeria",
     "/nosotros",
     "/contacto",
+    "/en-vivo",
   ].map((ruta) => ({
     url: `${base}${ruta}`,
     changeFrequency: "weekly" as const,

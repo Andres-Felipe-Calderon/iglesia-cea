@@ -40,6 +40,7 @@ export default defineConfig({
             S.documentTypeListItem("evento").title("Eventos"),
             S.documentTypeListItem("album").title("Galería"),
             S.documentTypeListItem("ministerio").title("Ministerios"),
+            S.documentTypeListItem("predicacion").title("Predicaciones"),
           ]),
     }),
     visionTool({ defaultApiVersion: apiVersion }),

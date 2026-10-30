@@ -81,10 +81,26 @@ export interface ConfiguracionSitio {
   correo: string;
   redes: RedSocial[];
   enlaceTransmision?: string;
+  /** Interruptor «Estamos en vivo» del panel. */
+  enVivo?: boolean;
+  enVivoTitulo?: string;
+  videoEnVivo?: string;
+  youtubeCanal?: string;
+  youtubeCanalId?: string;
   mapaEmbedUrl?: string;
   heroImagen: ImagenRef;
   versiculo?: {
     texto: string;
     referencia: string;
   };
+}
+
+export interface Predicacion {
+  _id: string;
+  titulo: string;
+  youtubeId: string;
+  fecha: string; // YYYY-MM-DD
+  predicador?: string;
+  serie?: string;
+  resumen?: string;
 }

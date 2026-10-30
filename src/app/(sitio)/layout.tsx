@@ -16,7 +16,7 @@ export default async function SitioLayout({
       <a href="#contenido" className="skip-link">
         Saltar al contenido
       </a>
-      <Header />
+      <Header enVivo={Boolean(config.enVivo)} />
       <main id="contenido" className="flex-1">
         {children}
       </main>

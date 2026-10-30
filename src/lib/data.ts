@@ -9,6 +9,7 @@ import {
   configuracionMock,
   eventosMock,
   ministeriosMock,
+  predicacionesMock,
 } from "./mock-data";
 import type {
   Album,
@@ -16,7 +17,9 @@ import type {
   ConfiguracionSitio,
   Evento,
   Ministerio,
+  Predicacion,
 } from "./types";
+import { idDeYoutube } from "./youtube";
 
 /**
  * Capa de datos.
@@ -61,12 +64,16 @@ function imagenDesdeSanity(imagen: ImagenSanity | undefined, altFallback: string
 
 export async function obtenerConfiguracion(): Promise<ConfiguracionSitio> {
   "use cache";
-  cacheLife("minutes");
+  // Más corto que el resto: aquí vive el interruptor «Estamos en vivo».
+  // expire 60 s garantiza que nunca se sirva con más de 1 minuto de atraso
+  // (sin él, la primera visita tras vencer aún recibe la versión vieja).
+  cacheLife({ stale: 15, revalidate: 15, expire: 60 });
   if (!sanityHabilitado || !client) return configuracionMock;
 
   const query = groq`*[_type == "configuracionSitio"][0]{
     nombre, lema, descripcion, direccion, telefono, correo,
     enlaceTransmision, mapaEmbedUrl,
+    enVivo, enVivoTitulo, videoEnVivo, youtubeCanal, youtubeCanalId,
     horarios[]{dia, hora, nombre},
     redes[]{plataforma, url},
     heroImagen, versiculo
@@ -211,4 +218,67 @@ export async function obtenerMinisterios(): Promise<Ministerio[]> {
     imagen: imagenDesdeSanity(m.imagen, m.nombre),
     lider: m.lider ?? "Líder por confirmar",
   }));
+}
+
+// ============================ PREDICACIONES ============================
+
+export async function obtenerPredicaciones(): Promise<Predicacion[]> {
+  "use cache";
+  cacheLife("minutes");
+  if (!sanityHabilitado || !client) return predicacionesMock;
+
+  const query = groq`*[_type == "predicacion"] | order(fecha desc){
+    _id, titulo, youtube, fecha, predicador, serie, resumen
+  }`;
+  const data = await client.fetch(query);
+  if (!Array.isArray(data)) return predicacionesMock;
+
+  return data.flatMap((p) => {
+    const youtubeId = idDeYoutube(p.youtube);
+    if (!youtubeId) return [];
+    return [
+      {
+        _id: p._id,
+        titulo: p.titulo,
+        youtubeId,
+        fecha: p.fecha,
+        predicador: p.predicador ?? undefined,
+        serie: p.serie ?? undefined,
+        resumen: p.resumen ?? undefined,
+      },
+    ];
+  });
+}
+
+// ======================= EN VIVO DEL CANAL (YouTube) =======================
+
+/**
+ * Averigua qué video está transmitiendo ahora un canal de YouTube leyendo
+ * su página /live (YouTube redirige el «canonical» al video en vivo).
+ * Evita el embed `live_stream?channel=`, que YouTube ya no garantiza.
+ * Ante cualquier fallo devuelve null y la página usa el respaldo.
+ */
+export async function obtenerVideoEnVivoDeCanal(
+  canalId: string,
+): Promise<string | null> {
+  "use cache";
+  cacheLife("minutes");
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/channel/${encodeURIComponent(canalId)}/live`,
+      {
+        headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "es" },
+        signal: AbortSignal.timeout(6000),
+      },
+    );
+    if (!res.ok) return null;
+    const html = await res.text();
+    if (!html.includes('"isLive":true')) return null;
+    const canonical = html.match(
+      /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/,
+    );
+    return canonical ? canonical[1] : null;
+  } catch {
+    return null;
+  }
 }

@@ -4,7 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
-  Clock,
+  DoorOpen,
   Flame,
   MapPin,
   MessageCircle,
@@ -32,6 +32,7 @@ import { Marquee } from "@/components/fx/marquee";
 import { Parallax } from "@/components/fx/parallax";
 import { TitularRevelado } from "@/components/fx/titular-revelado";
 import { BannerCuentaRegresiva } from "@/components/banner-cuenta-regresiva";
+import { TarjetasHorario } from "@/components/tarjetas-horario";
 import { siteConfig } from "@/lib/site-config";
 import { cn, formatearFecha, formatearHora } from "@/lib/utils";
 
@@ -54,12 +55,6 @@ const SPANS_MOSAICO = [
   "col-span-2 row-span-1",
   "col-span-1 row-span-1",
 ];
-
-/** Separa «7:00 p. m.» en número («7:00») y sufijo («p. m.»). */
-function partirHora(hora: string): [string, string] {
-  const m = hora.match(/^(\d{1,2}:\d{2})\s*(.*)$/);
-  return m ? [m[1], m[2]] : [hora, ""];
-}
 
 /** Resalta con el degradado de fuego las palabras indicadas. */
 function conFuego(texto: string, palabras: string[]) {
@@ -181,26 +176,28 @@ export default async function HomePage() {
               <MapPin className="size-5" aria-hidden="true" />
               Cómo llegar
             </Button>
-            {config.enlaceTransmision && (
-              <a
-                href={config.enlaceTransmision}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group ml-1 inline-flex min-h-12 items-center gap-2 px-2 font-semibold text-white/85 transition-colors hover:text-white"
-              >
-                <span className="relative grid size-9 place-items-center">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 animate-ping rounded-full bg-fuego-2/40"
-                  />
-                  <PlayCircle
-                    className="relative size-6 text-fuego-1"
-                    aria-hidden="true"
-                  />
-                </span>
-                Ver en vivo
-              </a>
-            )}
+            <Link
+              href="/en-vivo"
+              className="group ml-1 inline-flex min-h-12 items-center gap-2 px-2 font-semibold text-white/85 transition-colors hover:text-white"
+            >
+              <span className="relative grid size-9 place-items-center">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-0 animate-ping rounded-full",
+                    config.enVivo ? "bg-red-500/50" : "bg-fuego-2/40",
+                  )}
+                />
+                <PlayCircle
+                  className={cn(
+                    "relative size-6",
+                    config.enVivo ? "text-red-400" : "text-fuego-1",
+                  )}
+                  aria-hidden="true"
+                />
+              </span>
+              {config.enVivo ? "Estamos en vivo" : "Ver en vivo"}
+            </Link>
           </div>
         </Container>
 
@@ -354,64 +351,49 @@ export default async function HomePage() {
           <div className="orbe orbe-fuego -right-40 top-1/3 size-[30rem]" />
         </div>
         <Container className="py-20 sm:py-24 lg:py-32">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-            <Reveal className="lg:col-span-5">
-              <SectionHeading
-                claro
-                eyebrow="Horarios"
-                title={
-                  <>
-                    Hay un lugar para ti,{" "}
-                    <span className="texto-fuego">cada semana</span>
-                  </>
-                }
-                description="Ven tal y como eres. Si es tu primera vez, escríbenos y te recibimos en la puerta."
-              />
-            </Reveal>
-            <ul className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
-              {config.horarios.map((h, i) => (
-                <li key={h.dia + h.hora} className="h-full">
-                  <Reveal delay={i * 110} className="h-full">
-                  <div className="group @container relative h-full overflow-hidden rounded-[var(--radius-xl)] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-[border-color,background-color,transform] duration-500 ease-[var(--ease-out)] hover:-translate-y-1.5 hover:border-fuego-2/60 hover:bg-white/[0.08]">
-                    <div
-                      aria-hidden="true"
-                      className="absolute -right-12 -top-12 size-32 rounded-full bg-fuego-2/0 blur-2xl transition-colors duration-700 group-hover:bg-fuego-2/40"
-                    />
-                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-fuego-1">
-                      <CalendarDays className="size-4" aria-hidden="true" />
-                      {h.dia}
-                    </p>
-                    <p className="mt-6 flex items-baseline gap-1.5 whitespace-nowrap font-display leading-none text-white">
-                      <span className="text-[clamp(2rem,22cqi,3.25rem)] font-extrabold tracking-[-0.03em]">
-                        {partirHora(h.hora)[0]}
-                      </span>
-                      <span className="text-[clamp(0.9rem,8cqi,1.25rem)] font-bold text-white/70">
-                        {partirHora(h.hora)[1]}
-                      </span>
-                    </p>
-                    <p className="mt-4 flex items-start gap-1.5 text-[clamp(0.8rem,6.5cqi,0.95rem)] leading-snug text-white/75">
-                      <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                      {h.nombre}
-                    </p>
-                  </div>
-                  </Reveal>
+          <Reveal>
+            <SectionHeading
+              claro
+              eyebrow="Horarios"
+              className="max-w-3xl"
+              title={
+                <>
+                  Hay un lugar para ti,{" "}
+                  <span className="texto-fuego">cada semana</span>
+                </>
+              }
+              description="Ven tal y como eres. No necesitas reservar ni prepararte de ninguna forma especial: las puertas están abiertas."
+            />
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {["Entrada libre", "Toda la familia", "Sin reserva"].map((chip) => (
+                <li
+                  key={chip}
+                  className="whitespace-nowrap rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white/85 backdrop-blur"
+                >
+                  {chip}
                 </li>
               ))}
             </ul>
+          </Reveal>
+
+          <div className="mt-14">
+            <TarjetasHorario horarios={config.horarios} />
           </div>
+
           <Reveal delay={200}>
-            <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 text-[length:var(--font-size-sm)] text-white/70">
-              <span>El culto dominical requiere reserva previa.</span>
-              <a
-                href={siteConfig.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-fuego-1 underline-offset-4 hover:underline"
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                Reservar por WhatsApp
-              </a>
-            </p>
+            <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[var(--radius-xl)] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm sm:flex-row sm:items-center sm:p-7">
+              <p className="flex items-center gap-3 text-[length:var(--font-size-base)] text-white/80">
+                <DoorOpen className="size-6 shrink-0 text-fuego-1" aria-hidden="true" />
+                <span>
+                  <strong className="font-semibold text-white">¿Es tu primera vez?</strong>{" "}
+                  Escríbenos y te recibimos en la puerta.
+                </span>
+              </p>
+              <Button href={siteConfig.whatsapp} external variante="fuego">
+                <MessageCircle className="size-5" aria-hidden="true" />
+                Escríbenos por WhatsApp
+              </Button>
+            </div>
           </Reveal>
         </Container>
       </section>
@@ -717,8 +699,8 @@ export default async function HomePage() {
                 Te esperamos este <span className="texto-fuego">domingo</span>
               </h2>
               <p className="mt-6 max-w-xl text-[length:var(--font-size-lg)] leading-relaxed text-white/70">
-                Escríbenos por WhatsApp para reservar tu cupo o resolver
-                cualquier duda. Nos encantará conocerte.
+                Las puertas están abiertas, no necesitas reservar. Si tienes
+                alguna pregunta, escríbenos por WhatsApp. Nos encantará conocerte.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Magnetico>

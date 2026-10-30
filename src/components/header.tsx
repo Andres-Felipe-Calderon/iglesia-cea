@@ -21,9 +21,10 @@ const RUTAS_SOBRE_OSCURO = new Set([
   "/galeria",
   "/nosotros",
   "/contacto",
+  "/en-vivo",
 ]);
 
-export function Header() {
+export function Header({ enVivo = false }: { enVivo?: boolean }) {
   const pathname = usePathname();
   const [abierto, setAbierto] = useState(false);
   const [conScroll, setConScroll] = useState(false);
@@ -125,6 +126,18 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {enVivo && (
+            <Link
+              href="/en-vivo"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--radius-full)] bg-red-600 px-3 text-xs sm:px-4 font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_24px_rgba(239,68,68,0.55)] transition-transform hover:scale-105"
+            >
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-white" />
+              </span>
+              <span className="max-sm:sr-only">En vivo</span>
+            </Link>
+          )}
           <ThemeToggle claro={transparente} />
           <div className="hidden sm:block">
             <Button href="/contacto" variante="fuego" tamano="sm">
@@ -186,6 +199,29 @@ export function Header() {
                   </Link>
                 </li>
               ))}
+              <li
+                className="aparecer"
+                style={{ animationDelay: `${navLinks.length * 50}ms` }}
+              >
+                <Link
+                  href="/en-vivo"
+                  onClick={() => setAbierto(false)}
+                  aria-current={esActivo("/en-vivo") ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-14 items-center gap-3 rounded-[var(--radius-md)] px-4 font-display text-2xl font-bold transition-colors",
+                    esActivo("/en-vivo")
+                      ? "bg-accent-soft text-primary"
+                      : "text-foreground hover:bg-surface-muted",
+                  )}
+                >
+                  En vivo
+                  {enVivo && (
+                    <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
+                      Ahora
+                    </span>
+                  )}
+                </Link>
+              </li>
               <li className="mt-4">
                 <Button
                   href="/contacto"

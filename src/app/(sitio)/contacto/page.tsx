@@ -31,7 +31,7 @@ export default async function ContactoPage() {
   const accesos = [
     {
       titulo: "WhatsApp",
-      detalle: "Reserva tu cupo o escríbenos",
+      detalle: "Escríbenos, te respondemos pronto",
       href: siteConfig.whatsapp,
       icono: MessageCircle,
       fuego: true,

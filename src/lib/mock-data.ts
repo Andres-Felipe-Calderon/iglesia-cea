@@ -4,6 +4,7 @@ import type {
   Album,
   Ministerio,
   ConfiguracionSitio,
+  Predicacion,
 } from "./types";
 
 /**
@@ -36,7 +37,7 @@ export const configuracionMock: ConfiguracionSitio = {
     // TODO VERIFICAR con la iglesia (Instagram público).
     { dia: "Miércoles", hora: "7:00 p. m.", nombre: "Servicio de oración" },
     { dia: "Sábado", hora: "6:30 p. m.", nombre: "Actividad juvenil" },
-    // Domingo: requiere reserva previa (según Instagram).
+    // Ningún culto requiere reserva (solo los campamentos y eventos especiales).
     { dia: "Domingo", hora: "8:30 a. m.", nombre: "Culto dominical" },
   ],
   // TODO VERIFICAR con la iglesia (Instagram público).
@@ -48,8 +49,9 @@ export const configuracionMock: ConfiguracionSitio = {
     // TODO VERIFICAR con la iglesia.
     { plataforma: "whatsapp", url: "https://wa.me/573002071662" },
   ],
-  // TODO: enlace de transmisión en vivo por confirmar (YouTube/Facebook).
+  // TODO: canal de YouTube por crear/confirmar para las transmisiones.
   enlaceTransmision: "https://www.instagram.com/iglesiacea/",
+  enVivo: false,
   // TODO: reemplazar por el mapa real de Google Maps (modo "Insertar mapa").
   mapaEmbedUrl:
     "https://www.google.com/maps?q=Calle+42+%2318D-108&output=embed",
@@ -88,13 +90,13 @@ export const anunciosMock: Anuncio[] = [
   },
   {
     _id: "a2",
-    titulo: "Reserva tu cupo para el culto dominical",
-    slug: "reserva-culto-dominical",
+    titulo: "Entrada libre: te esperamos cada domingo",
+    slug: "te-esperamos-cada-domingo",
     resumen:
-      "Para cuidar el aforo, el culto del domingo requiere reserva previa. Escríbenos por WhatsApp.",
+      "Nuestros cultos son abiertos a todos y no necesitas reservar. Ven con tu familia y tus amigos.",
     cuerpo: [
-      "Queremos recibirte como mereces. Por eso el culto dominical funciona con reserva previa.",
-      "Escríbenos por WhatsApp con tu nombre y el número de personas que asistirán y te confirmamos tu cupo.",
+      "Cada domingo a las 8:30 a. m. nos reunimos para adorar, orar y escuchar la Palabra. No necesitas reservar ni prepararte de ninguna forma especial.",
+      "Si es tu primera vez, escríbenos por WhatsApp y alguien del equipo te recibirá en la puerta.",
     ],
     imagen: {
       url: img("photo-1524368535928-5b5e00ddc76b"),
@@ -346,3 +348,7 @@ export const ministeriosMock: Ministerio[] = [
     lider: "Líder por confirmar",
   },
 ];
+
+// Sin predicaciones de ejemplo: no se inventan videos. La sección muestra
+// un estado vacío hasta que la iglesia publique la primera desde /studio.
+export const predicacionesMock: Predicacion[] = [];
