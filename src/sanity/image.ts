@@ -1,13 +1,13 @@
-import imageUrlBuilder from "@sanity/image-url";
+import { createImageUrlBuilder } from "@sanity/image-url";
 import { dataset, projectId, sanityHabilitado } from "./env";
 
 /** Fuente de imagen de Sanity (objeto con asset o referencia). */
 type SanityImageSource = Parameters<
-  ReturnType<typeof imageUrlBuilder>["image"]
+  ReturnType<typeof createImageUrlBuilder>["image"]
 >[0];
 
 const builder = sanityHabilitado
-  ? imageUrlBuilder({ projectId, dataset })
+  ? createImageUrlBuilder({ projectId, dataset })
   : null;
 
 /** Construye una URL de imagen de Sanity, o cadena vacía si no aplica. */

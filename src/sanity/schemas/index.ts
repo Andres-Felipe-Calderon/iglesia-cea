@@ -5,6 +5,8 @@ import { album } from "./album";
 import { ministerio } from "./ministerio";
 import { configuracionSitio } from "./configuracion-sitio";
 import { predicacion } from "./predicacion";
+import { overlayTransmision } from "./overlay-transmision";
+import { cancion } from "./cancion";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   configuracionSitio,
@@ -13,4 +15,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   album,
   ministerio,
   predicacion,
+  overlayTransmision,
+  cancion,
 ];

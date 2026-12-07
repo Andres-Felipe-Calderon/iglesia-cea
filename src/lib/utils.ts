@@ -31,13 +31,23 @@ export function formatearFecha(
 /** Formatea una hora ISO a «6:30 p. m.» en hora de Colombia. */
 export function formatearHora(iso: string): string {
   try {
-    return new Intl.DateTimeFormat("es-CO", {
+    // Node y los navegadores traen datos ICU distintos («a.m.», «a. m.» con
+    // espacio fino…): se normaliza para que el HTML del servidor y el del
+    // cliente coincidan (si no, React lanza un error de hidratación).
+    return normalizarMeridiano(new Intl.DateTimeFormat("es-CO", {
       hour: "numeric",
       minute: "2-digit",
       hour12: true,
       timeZone: ZONA,
-    }).format(new Date(iso));
+    }).format(new Date(iso)));
   } catch {
     return "";
   }
+}
+
+function normalizarMeridiano(texto: string): string {
+  return texto
+    .replace(/[\s  ]+/g, " ")
+    .replace(/([ap])\.?\s?m\.?/gi, (_, l: string) => `${l.toLowerCase()}. m.`)
+    .trim();
 }

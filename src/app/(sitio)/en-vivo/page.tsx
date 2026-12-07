@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   Bell,
   HandHeart,
-  Radio,
   Share2,
   Sparkles,
   MonitorPlay,
@@ -21,16 +20,10 @@ import { Button } from "@/components/ui/button";
 import { Brasas } from "@/components/fx/brasas";
 import { BotonCompartir } from "@/components/boton-compartir";
 import { PredicacionesLista } from "@/components/predicaciones-lista";
-import { ProximaTransmision } from "@/components/proxima-transmision";
-import { ReproductorEnVivo } from "@/components/reproductor-en-vivo";
+import { EncabezadoEnVivo, PantallaEnVivo } from "@/components/escenario-en-vivo";
 import { ProgramacionSemanal } from "@/components/programacion-semanal";
 import { siteConfig } from "@/lib/site-config";
-import {
-  embedEnVivo,
-  embedEnVivoDeCanal,
-  idDeYoutube,
-  miniaturaEnVivo,
-} from "@/lib/youtube";
+import { embedEnVivo, embedEnVivoDeCanal } from "@/lib/youtube";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -51,21 +44,24 @@ export default async function EnVivoPage() {
   ]);
 
   const enVivo = Boolean(config.enVivo);
+  const estadoInicial = {
+    enVivo,
+    enVivoTitulo: config.enVivoTitulo,
+    videoEnVivo: config.videoEnVivo,
+  };
 
-  // Qué reproducir, en orden: el enlace pegado para hoy; si no hay, el video
-  // que el canal está transmitiendo ahora; como último recurso, el embed
-  // genérico del canal.
-  const idVideo =
-    idDeYoutube(config.videoEnVivo) ??
-    (enVivo && config.youtubeCanalId
+  // Respaldo cuando no se pega el enlace de hoy: el video que el canal está
+  // transmitiendo ahora (consultado aquí: el navegador no puede por CORS) o,
+  // como último recurso, el embed genérico del canal.
+  const idCanal =
+    enVivo && config.youtubeCanalId
       ? await obtenerVideoEnVivoDeCanal(config.youtubeCanalId)
-      : null);
-  const embed = idVideo
-    ? embedEnVivo(idVideo)
+      : null;
+  const embedCanal = idCanal
+    ? embedEnVivo(idCanal)
     : config.youtubeCanalId
       ? embedEnVivoDeCanal(config.youtubeCanalId)
       : null;
-  const mostrarReproductor = enVivo && embed;
 
   const acciones = [
     {
@@ -98,49 +94,8 @@ export default async function EnVivoPage() {
         </div>
 
         <Container className="pb-20 pt-[calc(var(--header-h)+3.5rem)] sm:pb-24 lg:pb-28 lg:pt-[calc(var(--header-h)+5rem)]">
-          {/* Título a todo el ancho */}
-          <div>
-            <div className="aparecer flex flex-wrap items-center gap-3">
-              {enVivo ? (
-                <span className="inline-flex items-center gap-2 rounded-[var(--radius-full)] bg-red-600 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_30px_rgba(239,68,68,0.6)] sm:text-sm">
-                  <span className="relative flex size-2.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-75" />
-                    <span className="relative inline-flex size-2.5 rounded-full bg-white" />
-                  </span>
-                  En vivo ahora
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-2 rounded-[var(--radius-full)] border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-fuego-1 backdrop-blur-md sm:text-sm">
-                  <Radio className="size-4" aria-hidden="true" />
-                  Transmisión en vivo
-                </span>
-              )}
-            </div>
-
-            <h1
-              className="aparecer mt-6 max-w-6xl text-[clamp(2.6rem,1.4rem+4.2vw,5.25rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-white"
-              style={{ animationDelay: "100ms" }}
-            >
-              {enVivo ? (
-                <>
-                  {config.enVivoTitulo || "Estamos"}{" "}
-                  <span className="texto-fuego">en vivo</span>
-                </>
-              ) : (
-                <>
-                  La iglesia, <span className="texto-fuego">donde estés</span>
-                </>
-              )}
-            </h1>
-            <p
-              className="aparecer mt-6 max-w-3xl text-[length:var(--font-size-lg)] leading-relaxed text-white/75"
-              style={{ animationDelay: "200ms" }}
-            >
-              {enVivo
-                ? "Bienvenido. Adora, ora y escucha la Palabra con nosotros. Si es tu primera vez, escríbenos: queremos conocerte."
-                : "Si no puedes acompañarnos en el templo, conéctate a nuestras transmisiones y vive el culto desde casa, el trabajo o el hospital."}
-            </p>
-          </div>
+          {/* Título a todo el ancho (se actualiza solo con el interruptor) */}
+          <EncabezadoEnVivo inicial={estadoInicial} />
 
           {/* Reproductor grande + acciones en columna angosta */}
           <div
@@ -148,36 +103,12 @@ export default async function EnVivoPage() {
             style={{ animationDelay: "300ms" }}
           >
             <div className="lg:col-span-8">
-              {mostrarReproductor ? (
-                <div className="overflow-hidden rounded-[var(--radius-xl)] bg-black shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_80px_-20px_rgba(239,68,68,0.45)]">
-                  <ReproductorEnVivo
-                    src={embed}
-                    titulo={config.enVivoTitulo || "Transmisión en vivo de Iglesia CEA"}
-                    poster={idVideo ? miniaturaEnVivo(idVideo) : undefined}
-                  />
-                </div>
-              ) : (
-                <div className="relative flex aspect-video min-h-[22rem] flex-col justify-center overflow-hidden rounded-[var(--radius-xl)] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-10">
-                  <div className="max-w-xl">
-                    <ProximaTransmision horarios={config.horarios} />
-                  </div>
-                  {enVivo && !embed && (
-                    // Encendieron «En vivo» pero falta el enlace de YouTube.
-                    <p className="mt-6 text-sm text-white/70">
-                      La transmisión está empezando. Si no aparece aquí, búscala en{" "}
-                      <a
-                        href={config.enlaceTransmision ?? siteConfig.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-fuego-1 underline-offset-4 hover:underline"
-                      >
-                        nuestras redes
-                      </a>
-                      .
-                    </p>
-                  )}
-                </div>
-              )}
+              <PantallaEnVivo
+                inicial={estadoInicial}
+                embedCanal={embedCanal}
+                horarios={config.horarios}
+                enlaceRespaldo={config.enlaceTransmision ?? siteConfig.instagram}
+              />
             </div>
 
             {/* Acciones: se estiran al alto del reproductor (3 filas iguales) */}

@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
+import { useEstadoEnVivo } from "@/components/use-estado-en-vivo";
 
 /**
  * Rutas que empiezan con una cabecera oscura de marca: ahí el header se
@@ -24,7 +25,8 @@ const RUTAS_SOBRE_OSCURO = new Set([
   "/en-vivo",
 ]);
 
-export function Header({ enVivo = false }: { enVivo?: boolean }) {
+export function Header({ enVivo: enVivoInicial = false }: { enVivo?: boolean }) {
+  const { enVivo } = useEstadoEnVivo({ enVivo: enVivoInicial });
   const pathname = usePathname();
   const [abierto, setAbierto] = useState(false);
   const [conScroll, setConScroll] = useState(false);

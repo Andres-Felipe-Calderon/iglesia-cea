@@ -35,12 +35,21 @@ export default defineConfig({
                   .schemaType("configuracionSitio")
                   .documentId("configuracionSitio"),
               ),
+            S.listItem()
+              .title("Pantallas de transmisión (OBS)")
+              .id("overlayTransmision")
+              .child(
+                S.document()
+                  .schemaType("overlayTransmision")
+                  .documentId("overlayTransmision"),
+              ),
             S.divider(),
             S.documentTypeListItem("anuncio").title("Anuncios"),
             S.documentTypeListItem("evento").title("Eventos"),
             S.documentTypeListItem("album").title("Galería"),
             S.documentTypeListItem("ministerio").title("Ministerios"),
             S.documentTypeListItem("predicacion").title("Predicaciones"),
+            S.documentTypeListItem("cancion").title("Canciones"),
           ]),
     }),
     visionTool({ defaultApiVersion: apiVersion }),

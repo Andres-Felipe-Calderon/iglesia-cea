@@ -8,7 +8,6 @@ import {
   Flame,
   MapPin,
   MessageCircle,
-  PlayCircle,
 } from "lucide-react";
 import {
   obtenerAnuncios,
@@ -33,6 +32,7 @@ import { Parallax } from "@/components/fx/parallax";
 import { TitularRevelado } from "@/components/fx/titular-revelado";
 import { BannerCuentaRegresiva } from "@/components/banner-cuenta-regresiva";
 import { TarjetasHorario } from "@/components/tarjetas-horario";
+import { EnlaceEnVivo } from "@/components/enlace-en-vivo";
 import { siteConfig } from "@/lib/site-config";
 import { cn, formatearFecha, formatearHora } from "@/lib/utils";
 
@@ -176,28 +176,7 @@ export default async function HomePage() {
               <MapPin className="size-5" aria-hidden="true" />
               Cómo llegar
             </Button>
-            <Link
-              href="/en-vivo"
-              className="group ml-1 inline-flex min-h-12 items-center gap-2 px-2 font-semibold text-white/85 transition-colors hover:text-white"
-            >
-              <span className="relative grid size-9 place-items-center">
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute inset-0 animate-ping rounded-full",
-                    config.enVivo ? "bg-red-500/50" : "bg-fuego-2/40",
-                  )}
-                />
-                <PlayCircle
-                  className={cn(
-                    "relative size-6",
-                    config.enVivo ? "text-red-400" : "text-fuego-1",
-                  )}
-                  aria-hidden="true"
-                />
-              </span>
-              {config.enVivo ? "Estamos en vivo" : "Ver en vivo"}
-            </Link>
+            <EnlaceEnVivo enVivoInicial={Boolean(config.enVivo)} />
           </div>
         </Container>
 

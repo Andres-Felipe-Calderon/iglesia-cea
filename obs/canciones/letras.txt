@@ -1,0 +1,151 @@
+// Letras para el panel «Canciones» de OBS.
+//
+// Pega la letra debajo de cada título, tal cual venga de Google o YouTube.
+// Reglas (solo si quieres afinarlo; si no, yo la ordeno):
+//   - Un renglón en blanco separa una estrofa de otra.
+//   - Una línea sola con «Coro», «Verso 1», «Puente»… (con o sin «:» o []) le
+//     pone nombre a la estrofa que sigue.
+//   - Si más abajo vuelve a aparecer «Coro» solo, sin letra, se repite el coro.
+//   - «x2», «(bis)» y similares se quitan solos.
+//   - Las líneas que empiezan con // no cuentan (como estas).
+// Para agregar otra canción: una línea que empiece con «# » y el título.
+
+
+# Hermoso momento
+
+Verso 1
+Qué hermoso es cada momento
+Que me visitas y de mí haces un altar
+Quiero me lleves más adentro
+Toma mi mano, no la sueltes nunca más
+
+Coro
+Llévame a un lugar
+Donde solos Tú y yo disfrutemos el momento
+Te amo, mi Papá
+Yo dependo de tu amor, y sin Ti yo sé que muero
+
+Puente
+Tú me viste en mi tormenta
+Me libraste de la prueba
+Te llevaste mi tristeza
+Me cambió la vida entera
+
+Puente 2
+Me vistió con ropas nuevas
+Puso aceite en mi cabeza
+Me hizo un lugar en su mesa
+Como un padre, me desea
+
+
+# A los brazos de papá
+
+Verso 1
+A dónde iré
+Si solo en Ti encuentro mi esperanza
+Si solo Tú eres quien sana mis heridas
+Y aun en mi adversidad veo tu fidelidad
+
+Verso 2
+A dónde iré
+Si en medio del dolor me has abrazado
+Si mis lágrimas Tú las has secado
+No hay otro lugar donde yo quiera estar
+Que los brazos de Papá
+
+Coro
+En los brazos de Papá
+En los brazos de Papá
+Yo no me quiero ir
+
+Coro 2
+De los brazos de Papá
+De los brazos de Papá
+De los brazos de Papá, yo no me quiero ir
+
+Verso 1
+
+Verso 2
+
+Coro
+
+Coro 2
+
+Puente
+No me quiero ir de tus brazos, Dios
+Porque solo Tú tienes palabras para mí
+
+Puente 2
+En el altar te conocí
+Y en el altar me quedo
+Nada me moverá, nada me moverá
+Pues mi lugar favorito son los brazos de Papá
+
+
+# Quiero conocer a Jesús
+
+Verso 1
+Mi orgullo me sacó del jardín
+Su humildad puso el jardín en mí
+Y si vendiera todo lo que tengo
+A cambio de su amor, yo fallaría
+
+Verso 2
+Porque su amor no se compra
+Ni se merece
+Su amor es un regalo
+De gracia se recibe
+
+Coro
+Quiero conocer a Jesús
+Quiero conocer a Jesús
+Quiero conocer a Jesús
+Quiero conocer a Jesús
+
+Puente
+Yeshua
+Yeshua
+Yeshua
+
+Puente 2
+Mi amado es el más bello
+Entre millares y millares
+Mi amado es el más bello
+Entre millares y millares
+
+Final
+Nuestro Dios
+Reinará por siempre
+Tú reinarás
+
+
+# Nada es imposible
+@autor: Planetshakers
+
+Verso 1
+Por Ti todo lo puedo
+Todo es posible
+Y la fuerza Tú me das
+Nada es imposible
+
+Verso 2
+Por Ti los ojos se abren
+Cadenas son rotas
+Y yo viviré por fe
+Nada es imposible
+
+Coro
+No viviré por lo que veo
+No viviré por lo que siento
+Yo sé que aquí conmigo estás
+Yo sé que Tú eres grande, Dios
+
+Verso 1
+
+Verso 2
+
+Coro
+
+Puente
+Creo en Ti, creo en Ti
+Creo en Ti, creo en Ti, Cristo

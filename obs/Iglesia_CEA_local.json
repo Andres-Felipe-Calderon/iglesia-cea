@@ -1,0 +1,1158 @@
+{
+  "name": "Iglesia CEA",
+  "AuxAudioDevice1": {
+    "name": "Consola de sonido",
+    "uuid": "b1b9519e-b046-44da-a369-292f55ed9a33",
+    "id": "wasapi_input_capture",
+    "versioned_id": "wasapi_input_capture",
+    "settings": {
+      "device_id": "default"
+    },
+    "mixers": 255,
+    "sync": 0,
+    "flags": 0,
+    "volume": 1.0,
+    "balance": 0.5,
+    "enabled": true,
+    "muted": false,
+    "monitoring_type": 0,
+    "private_settings": {}
+  },
+  "DesktopAudioDevice1": {
+    "name": "Audio del PC",
+    "uuid": "419c0d0f-7743-4939-ba85-07718790bb90",
+    "id": "wasapi_output_capture",
+    "versioned_id": "wasapi_output_capture",
+    "settings": {
+      "device_id": "default"
+    },
+    "mixers": 255,
+    "sync": 0,
+    "flags": 0,
+    "volume": 1.0,
+    "balance": 0.5,
+    "enabled": true,
+    "muted": true,
+    "monitoring_type": 0,
+    "private_settings": {}
+  },
+  "current_scene": "1 · Comenzamos pronto",
+  "current_program_scene": "1 · Comenzamos pronto",
+  "scene_order": [
+    {
+      "name": "1 · Comenzamos pronto"
+    },
+    {
+      "name": "2 · Alabanza"
+    },
+    {
+      "name": "2b · Alabanza con letras"
+    },
+    {
+      "name": "3 · Predicación"
+    },
+    {
+      "name": "4 · Lectura (versículo)"
+    },
+    {
+      "name": "5 · Anuncio del evento"
+    },
+    {
+      "name": "6 · Oración"
+    },
+    {
+      "name": "7 · Gracias por acompañarnos"
+    },
+    {
+      "name": "⚠ Volvemos en un momento"
+    },
+    {
+      "name": "🎵 Letras · templo"
+    }
+  ],
+  "sources": [
+    {
+      "name": "1 · Comenzamos pronto",
+      "uuid": "52f981ca-323b-4d11-a441-f9fd361b65b5",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Gráfico · Comenzamos pronto",
+            "source_uuid": "d6aa7d3f-6873-4f15-8a22-4e11218483d0",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "2 · Alabanza",
+      "uuid": "e1a526e7-6172-4264-a393-8bafa790608b",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Cámara",
+            "source_uuid": "86461c88-2bef-49ea-ad07-af44e962e755",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1920.0,
+              "y": 1080.0
+            },
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Gráfico · Logo de esquina",
+            "source_uuid": "4332f94d-13a8-43c8-bd8e-f6d943477398",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 2,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "2b · Alabanza con letras",
+      "uuid": "3a198889-6c6f-4997-a3d5-7e617145872d",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Cámara",
+            "source_uuid": "86461c88-2bef-49ea-ad07-af44e962e755",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1920.0,
+              "y": 1080.0
+            },
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Letras · transmisión",
+            "source_uuid": "7b6d89dd-cf6b-4325-ad62-48a091c004ea",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 2,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Gráfico · Logo de esquina",
+            "source_uuid": "4332f94d-13a8-43c8-bd8e-f6d943477398",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 3,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "3 · Predicación",
+      "uuid": "979f25a8-a024-421e-9462-8e2bb9660602",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Cámara",
+            "source_uuid": "86461c88-2bef-49ea-ad07-af44e962e755",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1920.0,
+              "y": 1080.0
+            },
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Gráfico · Predicador",
+            "source_uuid": "886b3d55-06cb-46aa-8a76-c4dbf8b2c206",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 2,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Gráfico · Logo de esquina",
+            "source_uuid": "4332f94d-13a8-43c8-bd8e-f6d943477398",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 3,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "4 · Lectura (versículo)",
+      "uuid": "48acb790-4516-47c6-a0be-9fbb0247fe40",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Cámara",
+            "source_uuid": "86461c88-2bef-49ea-ad07-af44e962e755",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1920.0,
+              "y": 1080.0
+            },
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Gráfico · Versículo",
+            "source_uuid": "4f50be69-5ef0-461c-aa1a-00f55f8f72b5",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 2,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Gráfico · Logo de esquina",
+            "source_uuid": "4332f94d-13a8-43c8-bd8e-f6d943477398",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 3,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "5 · Anuncio del evento",
+      "uuid": "7145b341-ccb4-4916-bf91-6a088b1ffc70",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Gráfico · Anuncio del evento",
+            "source_uuid": "dde3c57c-8e88-4f32-bcad-845656f902eb",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "6 · Oración",
+      "uuid": "d4ba7ae1-fa8b-4093-9284-4bb3fbf58e0e",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Cámara",
+            "source_uuid": "86461c88-2bef-49ea-ad07-af44e962e755",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1920.0,
+              "y": 1080.0
+            },
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Gráfico · Pedir oración",
+            "source_uuid": "c4accebb-7777-4b6d-b786-ed539a50dede",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 2,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Gráfico · Logo de esquina",
+            "source_uuid": "4332f94d-13a8-43c8-bd8e-f6d943477398",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 3,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "7 · Gracias por acompañarnos",
+      "uuid": "e5b5043d-b3e5-43e2-a728-2b148075507b",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Gráfico · Gracias por acompañarnos",
+            "source_uuid": "cc80de2d-b4e3-463f-b7a0-75af438cf83f",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "⚠ Volvemos en un momento",
+      "uuid": "84f3d7e1-737e-492e-9f75-d4fad3267a20",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Gráfico · Volvemos en un momento",
+            "source_uuid": "ab013057-ab01-4c4b-8acc-85b47be88857",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "🎵 Letras · templo",
+      "uuid": "057a59b4-6957-4d2a-8f5a-823919793976",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Letras · templo",
+            "source_uuid": "c42ed0cf-e8ed-405f-ac2f-0ea9a926e241",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Cámara",
+      "uuid": "86461c88-2bef-49ea-ad07-af44e962e755",
+      "id": "dshow_input",
+      "versioned_id": "dshow_input",
+      "settings": {
+        "active": true
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Letras · templo",
+      "uuid": "c42ed0cf-e8ed-405f-ac2f-0ea9a926e241",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/letras-templo",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": false,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Letras · transmisión",
+      "uuid": "7b6d89dd-cf6b-4325-ad62-48a091c004ea",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/letras",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": false,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Gráfico · Comenzamos pronto",
+      "uuid": "d6aa7d3f-6873-4f15-8a22-4e11218483d0",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/comenzamos",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": true,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Gráfico · Predicador",
+      "uuid": "886b3d55-06cb-46aa-8a76-c4dbf8b2c206",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/predicador",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": true,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Gráfico · Versículo",
+      "uuid": "4f50be69-5ef0-461c-aa1a-00f55f8f72b5",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/versiculo",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": true,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Gráfico · Pedir oración",
+      "uuid": "c4accebb-7777-4b6d-b786-ed539a50dede",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/oracion",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": true,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Gráfico · Logo de esquina",
+      "uuid": "4332f94d-13a8-43c8-bd8e-f6d943477398",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/logo",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": true,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Gráfico · Anuncio del evento",
+      "uuid": "dde3c57c-8e88-4f32-bcad-845656f902eb",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/anuncio",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": true,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Gráfico · Gracias por acompañarnos",
+      "uuid": "cc80de2d-b4e3-463f-b7a0-75af438cf83f",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/cierre",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": true,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Gráfico · Volvemos en un momento",
+      "uuid": "ab013057-ab01-4c4b-8acc-85b47be88857",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/respaldo",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": true,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    }
+  ],
+  "groups": [],
+  "quick_transitions": [],
+  "transitions": [],
+  "saved_projectors": [],
+  "current_transition": "Desvanecimiento",
+  "transition_duration": 400,
+  "preview_locked": false,
+  "scaling_enabled": false,
+  "scaling_level": 0,
+  "scaling_off_x": 0.0,
+  "scaling_off_y": 0.0,
+  "modules": {},
+  "resolution": {
+    "x": 1920,
+    "y": 1080
+  },
+  "version": 2
+}

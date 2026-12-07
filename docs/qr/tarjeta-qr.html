@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>QR — Iglesia CEA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 210mm; height: 297mm; overflow: hidden;
+    font-family: "Inter", sans-serif; color: #fff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    background:
+      radial-gradient(90% 60% at 15% 0%, rgba(61,61,146,.75), transparent 60%),
+      radial-gradient(60% 45% at 95% 100%, rgba(236,168,26,.55), transparent 70%),
+      radial-gradient(40% 30% at 5% 95%, rgba(224,134,28,.35), transparent 70%),
+      #12123f;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 20mm;
+  }
+  .marca { display: flex; align-items: center; gap: 4mm; }
+  .ficha { width: 16mm; height: 16mm; border-radius: 4mm; background: #fff; padding: 1.3mm; }
+  .ficha img { width: 100%; height: 100%; object-fit: contain; }
+  .nombre { font-family: "Bricolage Grotesque"; font-size: 18pt; font-weight: 800; line-height: 1; text-align: left; }
+  .lema { font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-top: 1.4mm; }
+  h1 {
+    font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 34pt; line-height: 1;
+    letter-spacing: -0.02em; margin: 14mm 0 4mm;
+  }
+  h1 span { color: #eca81a; }
+  .bajada { font-size: 12pt; color: rgba(255,255,255,.8); max-width: 140mm; margin: 0; }
+  .qr {
+    position: relative; margin-top: 12mm; width: 105mm; height: 105mm; background: #fff;
+    border-radius: 8mm; padding: 7mm;
+    box-shadow: 0 0 0 2mm rgba(236,168,26,.6), 0 18mm 40mm rgba(0,0,0,.45);
+  }
+  .qr img.codigo { width: 100%; height: 100%; display: block; }
+  .qr .centro {
+    position: absolute; left: 50%; top: 50%; width: 19mm; height: 19mm; transform: translate(-50%, -50%);
+    background: #fff; border-radius: 4mm; padding: 1.5mm;
+  }
+  .qr .centro img { width: 100%; height: 100%; object-fit: contain; }
+  .url { margin-top: 10mm; font-size: 10pt; color: rgba(255,255,255,.75); font-family: ui-monospace, monospace; }
+  .nota {
+    margin-top: 6mm; font-size: 9.5pt; color: rgba(255,255,255,.7); max-width: 135mm;
+    border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); border-radius: 4mm; padding: 3mm 5mm;
+  }
+  .nota b { color: #fcd84c; }
+</style>
+</head>
+<body>
+  <div class="marca">
+    <div class="ficha"><img src="../guia/logo-cea.png" alt=""></div>
+    <div>
+      <div class="nombre">Iglesia CEA</div>
+      <div class="lema">Centro Evangelístico en Avivamiento</div>
+    </div>
+  </div>
+
+  <h1>Escanea y conoce<br>nuestra <span>nueva página</span></h1>
+  <p class="bajada">Apunta la cámara de tu celular al código y toca el enlace que aparece.</p>
+
+  <div class="qr">
+    <img class="codigo" src="qr.svg" alt="Código QR de la página de Iglesia CEA">
+    <div class="centro"><img src="../guia/logo-cea.png" alt=""></div>
+  </div>
+
+  <p class="url">catapult-process-worshiper.ngrok-free.dev</p>
+  <p class="nota">Si aparece una pantalla en inglés que dice <i>"You are about to visit…"</i>, toca el botón azul <b>Visit Site</b>. Es un aviso normal de la versión de prueba.</p>
+</body>
+</html>

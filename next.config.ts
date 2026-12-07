@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     "*.ngrok.app",
   ],
   partialPrefetching: true,
+  // Sin el indicador «N» de desarrollo: se colaba en los gráficos de OBS.
+  devIndicators: false,
   images: {
     remotePatterns: [
       {

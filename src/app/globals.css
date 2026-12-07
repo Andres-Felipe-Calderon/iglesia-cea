@@ -373,6 +373,17 @@ p {
   }
 }
 
+/* Cambio de estrofa en las letras de OBS: rápido, para no ir detrás del canto. */
+.letra-entra {
+  animation: letra-entra 320ms var(--ease-out) both;
+}
+@keyframes letra-entra {
+  from {
+    opacity: 0;
+    transform: translateY(0.6vw);
+  }
+}
+
 /* Marquee infinito. */
 .marquee {
   --duracion: 38s;

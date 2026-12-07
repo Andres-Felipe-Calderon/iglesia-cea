@@ -60,14 +60,31 @@ function imagenDesdeSanity(imagen: ImagenSanity | undefined, altFallback: string
   };
 }
 
+/**
+ * Consulta a Sanity tolerante a fallos de red: si la API no responde
+ * (p. ej. timeout durante el build), devuelve null y cada función cae
+ * en sus datos de ejemplo en vez de romper el prerender.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function consultar(query: string): Promise<any> {
+  if (!client) return null;
+  try {
+    return await client.fetch(query);
+  } catch (error) {
+    console.warn("[sanity] consulta fallida, se usan datos de ejemplo:", (error as Error).message);
+    return null;
+  }
+}
+
 // ============================ CONFIGURACIÓN ============================
 
 export async function obtenerConfiguracion(): Promise<ConfiguracionSitio> {
   "use cache";
-  // Más corto que el resto: aquí vive el interruptor «Estamos en vivo».
-  // expire 60 s garantiza que nunca se sirva con más de 1 minuto de atraso
-  // (sin él, la primera visita tras vencer aún recibe la versión vieja).
-  cacheLife({ stale: 15, revalidate: 15, expire: 60 });
+  // El interruptor «Estamos en vivo» NO depende de esta caché: el navegador
+  // lo confirma directo con Sanity (useEstadoEnVivo). Un cacheLife más corto
+  // (expire < 5 min) hace que Next trate esto como dato dinámico y rompe el
+  // prerender del layout.
+  cacheLife("minutes");
   if (!sanityHabilitado || !client) return configuracionMock;
 
   const query = groq`*[_type == "configuracionSitio"][0]{
@@ -78,7 +95,7 @@ export async function obtenerConfiguracion(): Promise<ConfiguracionSitio> {
     redes[]{plataforma, url},
     heroImagen, versiculo
   }`;
-  const data = await client.fetch(query);
+  const data = await consultar(query);
   if (!data) return configuracionMock;
 
   return {
@@ -101,7 +118,7 @@ export async function obtenerAnuncios(): Promise<Anuncio[]> {
     _id, titulo, "slug": slug.current, resumen, cuerpo,
     imagen, fechaPublicacion, destacado
   }`;
-  const data = await client.fetch(query);
+  const data = await consultar(query);
   if (!Array.isArray(data) || data.length === 0) return anunciosMock;
 
   return data.map((a) => ({
@@ -134,7 +151,7 @@ export async function obtenerEventos(): Promise<Evento[]> {
     _id, titulo, "slug": slug.current, descripcion,
     inicio, fin, lugar, imagen, enlaceInscripcion, cuentaRegresiva
   }`;
-  const data = await client.fetch(query);
+  const data = await consultar(query);
   if (!Array.isArray(data) || data.length === 0) return eventosMock;
 
   return data.map((e) => ({
@@ -169,7 +186,7 @@ export async function obtenerAlbumes(): Promise<Album[]> {
     _id, titulo, "slug": slug.current, fecha,
     fotos[]{alt, asset}
   }`;
-  const data = await client.fetch(query);
+  const data = await consultar(query);
   if (!Array.isArray(data) || data.length === 0) return albumesMock;
 
   return data.map((al) => {
@@ -207,7 +224,7 @@ export async function obtenerMinisterios(): Promise<Ministerio[]> {
   const query = groq`*[_type == "ministerio"] | order(nombre asc){
     _id, nombre, "slug": slug.current, descripcion, imagen, lider
   }`;
-  const data = await client.fetch(query);
+  const data = await consultar(query);
   if (!Array.isArray(data) || data.length === 0) return ministeriosMock;
 
   return data.map((m) => ({
@@ -230,7 +247,7 @@ export async function obtenerPredicaciones(): Promise<Predicacion[]> {
   const query = groq`*[_type == "predicacion"] | order(fecha desc){
     _id, titulo, youtube, fecha, predicador, serie, resumen
   }`;
-  const data = await client.fetch(query);
+  const data = await consultar(query);
   if (!Array.isArray(data)) return predicacionesMock;
 
   return data.flatMap((p) => {

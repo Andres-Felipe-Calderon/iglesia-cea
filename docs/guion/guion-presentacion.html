@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Guion de presentación — Iglesia CEA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #3d3d92;
+    --noche: #12123f;
+    --noche-2: #0a0a2b;
+    --fuego-1: #fcd84c;
+    --fuego-2: #eca81a;
+    --fuego-3: #e0861c;
+    --fuego: linear-gradient(100deg, var(--fuego-1), var(--fuego-2) 48%, var(--fuego-3));
+    --texto: #14143f;
+    --suave: #4d4d78;
+    --borde: #e0e0f0;
+    --fondo-suave: #f3f3fb;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--texto);
+    font-size: 10pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3, .display { font-family: "Bricolage Grotesque", "Inter", sans-serif; letter-spacing: -0.02em; }
+
+  /* ---------- Páginas ---------- */
+  .pagina {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 16mm 17mm 18mm;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .pagina:last-child { page-break-after: auto; break-after: auto; }
+  .pie {
+    position: absolute; left: 18mm; right: 18mm; bottom: 9mm;
+    display: flex; justify-content: space-between;
+    font-size: 8pt; color: #8a8ab0;
+    border-top: 1px solid var(--borde); padding-top: 3mm;
+  }
+
+  /* ---------- Portada y contraportada (azul noche) ---------- */
+  .oscura {
+    background:
+      radial-gradient(90% 60% at 15% 0%, rgba(61,61,146,.75), transparent 60%),
+      radial-gradient(60% 45% at 95% 100%, rgba(236,168,26,.55), transparent 70%),
+      radial-gradient(40% 30% at 10% 90%, rgba(224,134,28,.35), transparent 70%),
+      var(--noche);
+    color: #fff;
+  }
+  .brasa { position: absolute; border-radius: 50%; background: var(--fuego-1); opacity: .55; }
+  .portada { display: flex; flex-direction: column; justify-content: space-between; padding: 22mm 20mm; }
+  .ficha-logo {
+    width: 30mm; height: 30mm; border-radius: 7mm; background: #fff;
+    padding: 2.5mm; box-shadow: 0 8mm 20mm rgba(0,0,0,.35);
+  }
+  .ficha-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 3mm;
+    font-size: 8.5pt; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--fuego-1);
+  }
+  .eyebrow::before { content: ""; width: 9mm; height: 1px; background: var(--fuego-1); }
+  .titulo-portada { font-size: 44pt; font-weight: 800; line-height: .95; margin: 6mm 0 0; }
+  .fuego-texto { color: var(--fuego-2); }
+  .sub-portada { font-size: 13pt; color: rgba(255,255,255,.8); max-width: 140mm; margin-top: 7mm; }
+  .indice-portada { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .indice-portada div {
+    border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06);
+    border-radius: 4mm; padding: 4mm 5mm;
+  }
+  .indice-portada b { display: block; font-family: "Bricolage Grotesque"; font-size: 13pt; }
+  .indice-portada span { font-size: 9pt; color: rgba(255,255,255,.7); }
+
+  /* ---------- Encabezados de capítulo ---------- */
+  .capitulo {
+    margin: -16mm -17mm 7mm; padding: 12mm 17mm 8mm;
+    background:
+      radial-gradient(70% 120% at 100% 100%, rgba(236,168,26,.45), transparent 60%),
+      var(--noche);
+    color: #fff;
+  }
+  .capitulo .numero { font-family: "Bricolage Grotesque"; font-size: 10pt; font-weight: 700; color: var(--fuego-1); letter-spacing: .2em; }
+  .capitulo h1 { font-size: 26pt; line-height: 1; margin: 2mm 0 2.5mm; }
+  .capitulo p { margin: 0; color: rgba(255,255,255,.78); font-size: 11pt; max-width: 150mm; }
+
+  h2 { font-size: 15pt; margin: 6mm 0 2.5mm; display: flex; align-items: center; gap: 3mm; }
+  h2::before { content: ""; width: 2.2mm; height: 6mm; border-radius: 2mm; background: var(--fuego); }
+  h3 { font-size: 12pt; margin: 5mm 0 2mm; }
+  p { margin: 0 0 3mm; }
+
+  /* ---------- Piezas ---------- */
+  .regla {
+    display: flex; gap: 4mm; align-items: center;
+    background: linear-gradient(100deg, rgba(252,216,76,.25), rgba(224,134,28,.18));
+    border: 1px solid rgba(236,168,26,.6); border-radius: 4mm; padding: 4mm 5mm; margin: 4mm 0;
+  }
+  .regla .icono {
+    flex: 0 0 auto; width: 11mm; height: 11mm; border-radius: 3mm; background: var(--fuego);
+    display: grid; place-items: center; font-weight: 800; font-family: "Bricolage Grotesque"; color: var(--noche); font-size: 15pt;
+  }
+  .regla .titulo-regla { font-family: "Bricolage Grotesque"; font-size: 12pt; font-weight: 700; display: block; margin-bottom: .5mm; }
+
+  .pasos { list-style: none; padding: 0; margin: 2mm 0 4mm; counter-reset: paso; }
+  .pasos li {
+    counter-increment: paso; position: relative; padding: 1.7mm 0 1.7mm 11mm; border-bottom: 1px dashed var(--borde);
+  }
+  .pasos li:last-child { border-bottom: 0; }
+  .pasos li::before {
+    content: counter(paso); position: absolute; left: 0; top: 1.4mm;
+    width: 7mm; height: 7mm; border-radius: 50%; background: var(--azul); color: #fff;
+    display: grid; place-items: center; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 10pt;
+  }
+  .boton {
+    display: inline-block; padding: .3mm 2.4mm; border-radius: 2mm; font-weight: 700; font-size: 9pt;
+    background: #e8f6ee; color: #1f7a4d; border: 1px solid #b6e2c8; white-space: nowrap;
+  }
+  .boton.azul { background: #e6e6f7; color: var(--azul); border-color: #c6c6e0; }
+  .boton.fuego { background: var(--fuego); color: var(--noche); border-color: transparent; }
+
+  .grilla-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .grilla-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .tarjeta {
+    border: 1px solid var(--borde); border-radius: 3.5mm; padding: 3mm 3.8mm; background: #fff;
+    break-inside: avoid;
+  }
+  .tarjeta b.t { font-family: "Bricolage Grotesque"; font-size: 11.5pt; display: block; margin-bottom: 1mm; }
+  .tarjeta p { font-size: 9pt; color: var(--suave); margin: 0; }
+  .tarjeta .chip {
+    display: inline-block; margin-bottom: 2mm; font-size: 7.5pt; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--fuego-3);
+  }
+
+  .consejo {
+    background: var(--fondo-suave); border-left: 1.2mm solid var(--azul); border-radius: 0 3mm 3mm 0;
+    padding: 2.5mm 4mm; margin: 2.5mm 0; font-size: 9.4pt;
+  }
+  .consejo b { color: var(--azul); }
+  .alerta { border-left-color: var(--fuego-3); }
+  .alerta b { color: var(--fuego-3); }
+
+  /* Escenas de OBS como miniaturas de pantalla */
+  .escenas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; }
+  .escena { break-inside: avoid; }
+  .pantalla {
+    aspect-ratio: 16 / 9; border-radius: 2.5mm; position: relative; overflow: hidden;
+    background: radial-gradient(80% 90% at 80% 100%, rgba(236,168,26,.5), transparent 60%), var(--noche);
+    color: #fff; display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: "Bricolage Grotesque"; font-weight: 700; font-size: 7.5pt; padding: 2mm;
+  }
+  .pantalla.camara { background: linear-gradient(160deg, #5a5a72, #2d2d40); }
+  .pantalla.camara::after {
+    content: "CÁMARA"; position: absolute; top: 2mm; left: 2.5mm; font-size: 5.5pt; letter-spacing: .15em; color: rgba(255,255,255,.55);
+  }
+  .franja {
+    position: absolute; left: 2.5mm; right: 2.5mm; bottom: 2.5mm; border-radius: 1.2mm;
+    background: rgba(18,18,63,.92); border-left: 1mm solid var(--fuego-2); padding: 1mm 1.6mm;
+    font-size: 6pt; text-align: left;
+  }
+  .logo-esq { position: absolute; right: 2mm; top: 2mm; width: 4mm; height: 4mm; border-radius: 1mm; background: #fff; }
+  .escena b { display: block; font-family: "Bricolage Grotesque"; font-size: 9.5pt; margin-top: 2mm; }
+  .escena span { font-size: 8.3pt; color: var(--suave); line-height: 1.35; display: block; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 2mm 0 4mm; }
+  th { text-align: left; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); padding: 2mm 3mm; border-bottom: 1.5px solid var(--texto); }
+  td { padding: 1.8mm 2.5mm; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  td:first-child { font-weight: 600; }
+
+  .check { list-style: none; padding: 0; margin: 2mm 0; }
+  .check li { padding: 1.1mm 0 1.1mm 8mm; position: relative; font-size: 9.3pt; }
+  .check li::before {
+    content: ""; position: absolute; left: 0; top: 1.6mm; width: 4.5mm; height: 4.5mm;
+    border: 1.5px solid var(--azul); border-radius: 1.4mm;
+  }
+  .bloque-check { border: 1px solid var(--borde); border-radius: 4mm; padding: 3mm 5mm; break-inside: avoid; }
+  .bloque-check h3 { margin-top: 1mm; color: var(--azul); }
+</style>
+<style>
+  .frase {
+    position: relative; margin: 2.5mm 0 3.5mm; padding: 3.2mm 5mm 3.2mm 9mm;
+    background: var(--fondo-suave); border-radius: 3.5mm; font-size: 10.6pt; line-height: 1.55;
+    color: var(--texto); break-inside: avoid;
+  }
+  .frase::before {
+    content: "\201C"; position: absolute; left: 2.2mm; top: -1.5mm;
+    font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 26pt; color: var(--fuego-2);
+  }
+  .accion {
+    display: inline-flex; align-items: center; gap: 1.5mm; font-size: 8.5pt; font-weight: 700;
+    color: var(--azul); background: #e6e6f7; border-radius: 2mm; padding: .6mm 2.4mm; margin: 1mm 0 1.5mm;
+  }
+  .seccion { break-inside: avoid; margin-bottom: 2mm; }
+  .seccion h3 { display: flex; align-items: center; gap: 2.5mm; margin: 4mm 0 1.5mm; }
+  .seccion h3 .n {
+    display: inline-grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%;
+    background: var(--fuego); color: var(--noche); font-size: 9.5pt; font-weight: 800;
+  }
+  .tiempo { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--fuego-3); }
+</style>
+</head><body>
+
+<section class="pagina oscura portada">
+  <span class="brasa" style="width:2mm;height:2mm;left:150mm;top:40mm"></span>
+  <span class="brasa" style="width:1.4mm;height:1.4mm;left:172mm;top:70mm"></span>
+  <span class="brasa" style="width:1.8mm;height:1.8mm;left:120mm;top:210mm"></span>
+  <span class="brasa" style="width:2.2mm;height:2.2mm;left:30mm;top:250mm"></span>
+  <div style="display:flex;align-items:center;gap:5mm">
+    <div class="ficha-logo"><img src="logo-cea.png" alt=""></div>
+    <div>
+      <div class="display" style="font-size:20pt;font-weight:800;line-height:1">Iglesia CEA</div>
+      <div style="font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:1.5mm">Centro Evangelístico en Avivamiento</div>
+    </div>
+  </div>
+  <div>
+    <span class="eyebrow">Guion de presentación</span>
+    <h1 class="titulo-portada">Presentando la <span class="fuego-texto">página web</span> al pastor</h1>
+    <p class="sub-portada">Qué decir, en qué orden y qué pedir al final. Un recorrido de 5 a 7 minutos por la página de inicio, en el orden en que aparece al bajar.</p>
+  </div>
+  <div class="indice-portada">
+    <div><b>1 · Apertura</b><span>Para qué sirve, en 30 s</span></div>
+    <div><b>2 · Recorrido</b><span>El inicio, sección por sección</span></div>
+    <div><b>3 · Panel y cierre</b><span>Transmisión y lo que se pide</span></div>
+  </div>
+</section>
+
+<section class="pagina">
+  <div class="capitulo">
+    <div class="numero">PARTE 1 Y 2</div>
+    <h1>Apertura y recorrido</h1>
+    <p>Antes de mostrar nada, para qué sirve la página. Luego, el inicio de arriba abajo.</p>
+  </div>
+  <p class="tiempo">Apertura · 30 segundos</p>
+  <div class="frase" style="font-size:11.5pt">Pastor, esta página es <b>la puerta de entrada de la iglesia en internet</b>. Cuando alguien escucha de CEA, lo primero que hace es buscarnos en el celular. Con solo un Instagram ve fotos sueltas; aquí encuentra todo: quiénes somos, cuándo nos reunimos, cómo llegar, qué viene y los cultos en vivo. Está pensada para <b>el que todavía no nos conoce</b>, y también para la iglesia.</div>
+  <h2>Recorrido del inicio</h2>
+  <p>Baja la página despacio y detén el mouse en cada parte mientras hablas.</p>
+  <div class="seccion"><h3><span class="n">1</span>La portada</h3><div class="accion">&#9654; Quédate unos segundos sin bajar, para que vea las brasas y los colores.</div><div class="frase">Los colores salen del logo: el azul del libro y el fuego del avivamiento. Por eso el mensaje principal es <b>«La Palabra que enciende tu vida»</b>: la Biblia abierta y el fuego, igual que en el logo.</div><div class="frase">En 5 segundos la persona ya sabe quiénes somos, <b>cuándo nos reunimos</b> (los horarios de abajo) y <b>cómo llegar</b>. Es lo que más busca un visitante.</div><div class="frase">Este botón cambia solo: cuando transmitimos dice <b>«Estamos en vivo»</b> en rojo, y arriba sale el aviso EN VIVO en toda la página.</div></div><div class="seccion"><h3><span class="n">2</span>La franja de los ministerios</h3><div class="frase">Esta franja en movimiento muestra lo que somos: Evangelismo, Niños, Cultos, Artes, Jóvenes, Oración. Le da vida a la página.</div></div>
+  <div class="pie"><span>Iglesia CEA · Guion de presentación</span><span>Apertura y recorrido</span></div>
+</section>
+
+<section class="pagina">
+  <div class="seccion"><h3><span class="n">3</span>Quiénes somos</h3><div class="frase">Presenta a la iglesia en pocas palabras: una iglesia evangélica de avivamiento, una familia encendida por la Palabra. Los números son reales: 3 encuentros por semana y 4 ministerios. El texto lo ajustamos con sus palabras.</div></div><div class="seccion"><h3><span class="n">4</span>Los horarios</h3><div class="frase">Cada culto tiene su tarjeta. La página sabe cuál es el próximo y lo marca sola con «Próximo». Y deja claro algo clave para el que llega por primera vez: <b>entrada libre, toda la familia, sin reserva</b>. Si tiene dudas, este botón lo lleva a escribirnos por WhatsApp.</div></div><div class="seccion"><h3><span class="n">5</span>El Campamento Enraizados</h3><div class="accion">&#9654; Haz una pausa aquí: es lo que más llama la atención.</div><div class="frase">Cuando hay un evento grande sale con una <b>cuenta regresiva en vivo</b>: días, horas y minutos. Genera expectativa, y quien quiera ir reserva su cupo con un clic por WhatsApp. Cuando pase el campamento ponemos el siguiente evento.</div></div><div class="seccion"><h3><span class="n">6</span>Lo que viene y los ministerios</h3><div class="frase">Aquí está la agenda: el próximo evento en grande y los siguientes en lista. Luego los ministerios, para que la persona vea <b>dónde puede servir</b>: no solo venir, sino integrarse.</div></div><div class="seccion"><h3><span class="n">7</span>El versículo</h3><div class="frase">Jeremías 23:29: <b>«¿No es mi palabra como fuego?»</b>. Es el corazón de la página. Si prefiere otro versículo, se cambia en un minuto.</div></div><div class="seccion"><h3><span class="n">8</span>Anuncios y galería</h3><div class="frase">Aquí salen los anuncios importantes, como la Santa Cena, y las fotos de los cultos y actividades. Quien no estuvo ve que somos una iglesia viva.</div></div><div class="seccion"><h3><span class="n">9</span>El cierre</h3><div class="frase">Termina invitando: <b>«Te esperamos este domingo»</b>, con el WhatsApp, el Instagram y el mapa para llegar.</div></div>
+  <div class="pie"><span>Iglesia CEA · Guion de presentación</span><span>Recorrido del inicio</span></div>
+</section>
+
+<section class="pagina">
+  <div class="capitulo">
+    <div class="numero">PARTE 3</div>
+    <h1>El panel y la transmisión</h1>
+    <p>Lo más importante para el pastor: la página no depende de un programador.</p>
+  </div>
+  <div class="frase">Hay un <b>panel muy sencillo</b> donde la persona encargada sube eventos, anuncios y fotos desde el celular, le da «Publicar» y en un minuto está en la página. Ya hay una guía en PDF, paso a paso, para el equipo.</div>
+  <div class="frase">Para la transmisión, desde el mismo panel se pone el nombre de quien predica y los versículos en pantalla. La gente que no puede venir, como <b>los enfermos, los que trabajan o los que están lejos</b>, ve el culto completo y nos escribe para pedir oración.</div>
+  <div class="frase">No tiene costo mensual: la página y el panel funcionan en planes gratuitos. El único gasto opcional es el <b>dominio propio</b>, que se paga una vez al año.</div>
+  <div class="consejo alerta"><b>Antes del domingo:</b> confirma el precio del dominio que elijan; depende del nombre y del proveedor.</div>
+
+  <h2>Consejos para presentar</h2>
+  <div class="grilla-2">
+    <div class="tarjeta"><b class="t">Muéstrala en el celular</b><p>Así la verá la mayoría. Si ya está publicada, pásale el enlace para que la abra él mismo.</p></div>
+    <div class="tarjeta"><b class="t">Habla de personas</b><p>«El que nos busca por primera vez», «el enfermo que no puede venir». No de tecnología.</p></div>
+    <div class="tarjeta"><b class="t">Deja espacio a preguntas</b><p>En el banner del campamento y en los horarios: es lo que más llama la atención.</p></div>
+    <div class="tarjeta"><b class="t">Lleva la guía del equipo</b><p>Impresa o en el celular, por si pregunta cómo se actualiza.</p></div>
+  </div>
+  <div class="pie"><span>Iglesia CEA · Guion de presentación</span><span>Panel y transmisión</span></div>
+</section>
+
+<section class="pagina">
+  <div class="capitulo">
+    <div class="numero">PARTE 4</div>
+    <h1>Cierre</h1>
+    <p>Termina pidiéndole al pastor lo que hace falta para dejarla lista.</p>
+  </div>
+  <div class="frase">Para dejarla lista necesito que me ayude con unas cosas.</div>
+  <div class="bloque-check">
+    <ul class="check">
+      <li><b>Datos oficiales:</b> dirección completa con barrio y ciudad, correo, nombres del equipo pastoral y una historia breve de la iglesia.</li>
+      <li><b>Fotos reales</b> de la iglesia (las de ahora son de ejemplo) y el <b>logo en buena calidad</b>.</li>
+      <li><b>Nombre del dominio</b>, por ejemplo iglesiacea.com o iglesiacea.org.</li>
+      <li><b>Quiénes van a manejar</b> el panel y la transmisión, para invitarlos.</li>
+      <li><b>El canal de YouTube</b> de la iglesia: si ya existe o si lo creamos.</li>
+    </ul>
+  </div>
+
+  <div class="pie"><span>Iglesia CEA · Guion de presentación</span><span>Cierre</span></div>
+</section>
+
+</body></html>

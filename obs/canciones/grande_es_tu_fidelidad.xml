@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<song xmlns="http://openlyrics.info/namespace/2009/song" version="0.8">
+  <properties>
+    <titles>
+      <title>Grande Es Tu Fidelidad</title>
+    </titles>
+  </properties>
+  <lyrics>
+    <verse name="v1">
+      <lines>
+        Grande es tu fidelidad<br/>
+        Grande es tu fidelidad<br/>
+        Cada mañana se renuevan tus bondades<br/>
+        No hay sombra de variación en ti
+      </lines>
+    </verse>
+    <verse name="c1">
+      <lines>
+        Grande es tu fidelidad Señor<br/>
+        Grande es tu fidelidad<br/>
+        Cada día tus misericordias son nuevas<br/>
+        Grande es tu fidelidad
+      </lines>
+    </verse>
+    <verse name="v2">
+      <lines>
+        Verano e invierno y primavera y otoño<br/>
+        Sol luna y estrellas en sus órbitas fijas<br/>
+        Testigos son todos de tu amor y poder<br/>
+        Grande es tu fidelidad
+      </lines>
+    </verse>
+  </lyrics>
+</song>

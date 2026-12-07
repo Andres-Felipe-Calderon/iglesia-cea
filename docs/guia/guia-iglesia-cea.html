@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía para el equipo — Iglesia CEA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #3d3d92;
+    --noche: #12123f;
+    --noche-2: #0a0a2b;
+    --fuego-1: #fcd84c;
+    --fuego-2: #eca81a;
+    --fuego-3: #e0861c;
+    --fuego: linear-gradient(100deg, var(--fuego-1), var(--fuego-2) 48%, var(--fuego-3));
+    --texto: #14143f;
+    --suave: #4d4d78;
+    --borde: #e0e0f0;
+    --fondo-suave: #f3f3fb;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--texto);
+    font-size: 10pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3, .display { font-family: "Bricolage Grotesque", "Inter", sans-serif; letter-spacing: -0.02em; }
+
+  /* ---------- Páginas ---------- */
+  .pagina {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 16mm 17mm 18mm;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .pagina:last-child { page-break-after: auto; break-after: auto; }
+  .pie {
+    position: absolute; left: 18mm; right: 18mm; bottom: 9mm;
+    display: flex; justify-content: space-between;
+    font-size: 8pt; color: #8a8ab0;
+    border-top: 1px solid var(--borde); padding-top: 3mm;
+  }
+
+  /* ---------- Portada y contraportada (azul noche) ---------- */
+  .oscura {
+    background:
+      radial-gradient(90% 60% at 15% 0%, rgba(61,61,146,.75), transparent 60%),
+      radial-gradient(60% 45% at 95% 100%, rgba(236,168,26,.55), transparent 70%),
+      radial-gradient(40% 30% at 10% 90%, rgba(224,134,28,.35), transparent 70%),
+      var(--noche);
+    color: #fff;
+  }
+  .brasa { position: absolute; border-radius: 50%; background: var(--fuego-1); opacity: .55; }
+  .portada { display: flex; flex-direction: column; justify-content: space-between; padding: 22mm 20mm; }
+  .ficha-logo {
+    width: 30mm; height: 30mm; border-radius: 7mm; background: #fff;
+    padding: 2.5mm; box-shadow: 0 8mm 20mm rgba(0,0,0,.35);
+  }
+  .ficha-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 3mm;
+    font-size: 8.5pt; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--fuego-1);
+  }
+  .eyebrow::before { content: ""; width: 9mm; height: 1px; background: var(--fuego-1); }
+  .titulo-portada { font-size: 44pt; font-weight: 800; line-height: .95; margin: 6mm 0 0; }
+  .fuego-texto { color: var(--fuego-2); }
+  .sub-portada { font-size: 13pt; color: rgba(255,255,255,.8); max-width: 140mm; margin-top: 7mm; }
+  .indice-portada { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .indice-portada div {
+    border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06);
+    border-radius: 4mm; padding: 4mm 5mm;
+  }
+  .indice-portada b { display: block; font-family: "Bricolage Grotesque"; font-size: 13pt; }
+  .indice-portada span { font-size: 9pt; color: rgba(255,255,255,.7); }
+
+  /* ---------- Encabezados de capítulo ---------- */
+  .capitulo {
+    margin: -16mm -17mm 7mm; padding: 12mm 17mm 8mm;
+    background:
+      radial-gradient(70% 120% at 100% 100%, rgba(236,168,26,.45), transparent 60%),
+      var(--noche);
+    color: #fff;
+  }
+  .capitulo .numero { font-family: "Bricolage Grotesque"; font-size: 10pt; font-weight: 700; color: var(--fuego-1); letter-spacing: .2em; }
+  .capitulo h1 { font-size: 26pt; line-height: 1; margin: 2mm 0 2.5mm; }
+  .capitulo p { margin: 0; color: rgba(255,255,255,.78); font-size: 11pt; max-width: 150mm; }
+
+  h2 { font-size: 15pt; margin: 6mm 0 2.5mm; display: flex; align-items: center; gap: 3mm; }
+  h2::before { content: ""; width: 2.2mm; height: 6mm; border-radius: 2mm; background: var(--fuego); }
+  h3 { font-size: 12pt; margin: 5mm 0 2mm; }
+  p { margin: 0 0 3mm; }
+
+  /* ---------- Piezas ---------- */
+  .regla {
+    display: flex; gap: 4mm; align-items: center;
+    background: linear-gradient(100deg, rgba(252,216,76,.25), rgba(224,134,28,.18));
+    border: 1px solid rgba(236,168,26,.6); border-radius: 4mm; padding: 4mm 5mm; margin: 4mm 0;
+  }
+  .regla .icono {
+    flex: 0 0 auto; width: 11mm; height: 11mm; border-radius: 3mm; background: var(--fuego);
+    display: grid; place-items: center; font-weight: 800; font-family: "Bricolage Grotesque"; color: var(--noche); font-size: 15pt;
+  }
+  .regla .titulo-regla { font-family: "Bricolage Grotesque"; font-size: 12pt; font-weight: 700; display: block; margin-bottom: .5mm; }
+
+  .pasos { list-style: none; padding: 0; margin: 2mm 0 4mm; counter-reset: paso; }
+  .pasos li {
+    counter-increment: paso; position: relative; padding: 1.7mm 0 1.7mm 11mm; border-bottom: 1px dashed var(--borde);
+  }
+  .pasos li:last-child { border-bottom: 0; }
+  .pasos li::before {
+    content: counter(paso); position: absolute; left: 0; top: 1.4mm;
+    width: 7mm; height: 7mm; border-radius: 50%; background: var(--azul); color: #fff;
+    display: grid; place-items: center; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 10pt;
+  }
+  .boton {
+    display: inline-block; padding: .3mm 2.4mm; border-radius: 2mm; font-weight: 700; font-size: 9pt;
+    background: #e8f6ee; color: #1f7a4d; border: 1px solid #b6e2c8; white-space: nowrap;
+  }
+  .boton.azul { background: #e6e6f7; color: var(--azul); border-color: #c6c6e0; }
+  .boton.fuego { background: var(--fuego); color: var(--noche); border-color: transparent; }
+
+  .grilla-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .grilla-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .tarjeta {
+    border: 1px solid var(--borde); border-radius: 3.5mm; padding: 3mm 3.8mm; background: #fff;
+    break-inside: avoid;
+  }
+  .tarjeta b.t { font-family: "Bricolage Grotesque"; font-size: 11.5pt; display: block; margin-bottom: 1mm; }
+  .tarjeta p { font-size: 9pt; color: var(--suave); margin: 0; }
+  .tarjeta .chip {
+    display: inline-block; margin-bottom: 2mm; font-size: 7.5pt; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--fuego-3);
+  }
+
+  .consejo {
+    background: var(--fondo-suave); border-left: 1.2mm solid var(--azul); border-radius: 0 3mm 3mm 0;
+    padding: 2.5mm 4mm; margin: 2.5mm 0; font-size: 9.4pt;
+  }
+  .consejo b { color: var(--azul); }
+  .alerta { border-left-color: var(--fuego-3); }
+  .alerta b { color: var(--fuego-3); }
+
+  /* Escenas de OBS como miniaturas de pantalla */
+  .escenas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; }
+  .escena { break-inside: avoid; }
+  .pantalla {
+    aspect-ratio: 16 / 9; border-radius: 2.5mm; position: relative; overflow: hidden;
+    background: radial-gradient(80% 90% at 80% 100%, rgba(236,168,26,.5), transparent 60%), var(--noche);
+    color: #fff; display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: "Bricolage Grotesque"; font-weight: 700; font-size: 7.5pt; padding: 2mm;
+  }
+  .pantalla.camara { background: linear-gradient(160deg, #5a5a72, #2d2d40); }
+  .pantalla.camara::after {
+    content: "CÁMARA"; position: absolute; top: 2mm; left: 2.5mm; font-size: 5.5pt; letter-spacing: .15em; color: rgba(255,255,255,.55);
+  }
+  .franja {
+    position: absolute; left: 2.5mm; right: 2.5mm; bottom: 2.5mm; border-radius: 1.2mm;
+    background: rgba(18,18,63,.92); border-left: 1mm solid var(--fuego-2); padding: 1mm 1.6mm;
+    font-size: 6pt; text-align: left;
+  }
+  .logo-esq { position: absolute; right: 2mm; top: 2mm; width: 4mm; height: 4mm; border-radius: 1mm; background: #fff; }
+  .escena b { display: block; font-family: "Bricolage Grotesque"; font-size: 9.5pt; margin-top: 2mm; }
+  .escena span { font-size: 8.3pt; color: var(--suave); line-height: 1.35; display: block; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 2mm 0 4mm; }
+  th { text-align: left; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); padding: 2mm 3mm; border-bottom: 1.5px solid var(--texto); }
+  td { padding: 1.8mm 2.5mm; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  td:first-child { font-weight: 600; }
+
+  .check { list-style: none; padding: 0; margin: 2mm 0; }
+  .check li { padding: 1.1mm 0 1.1mm 8mm; position: relative; font-size: 9.3pt; }
+  .check li::before {
+    content: ""; position: absolute; left: 0; top: 1.6mm; width: 4.5mm; height: 4.5mm;
+    border: 1.5px solid var(--azul); border-radius: 1.4mm;
+  }
+  .bloque-check { border: 1px solid var(--borde); border-radius: 4mm; padding: 3mm 5mm; break-inside: avoid; }
+  .bloque-check h3 { margin-top: 1mm; color: var(--azul); }
+</style>
+</head>
+<body>
+
+<!-- ===================== PORTADA ===================== -->
+<section class="pagina oscura portada">
+  <span class="brasa" style="width:2mm;height:2mm;left:150mm;top:40mm"></span>
+  <span class="brasa" style="width:1.4mm;height:1.4mm;left:172mm;top:70mm"></span>
+  <span class="brasa" style="width:1.8mm;height:1.8mm;left:120mm;top:210mm"></span>
+  <span class="brasa" style="width:1.2mm;height:1.2mm;left:185mm;top:160mm"></span>
+  <span class="brasa" style="width:2.2mm;height:2.2mm;left:30mm;top:250mm"></span>
+
+  <div style="display:flex;align-items:center;gap:5mm">
+    <div class="ficha-logo"><img src="logo-cea.png" alt=""></div>
+    <div>
+      <div class="display" style="font-size:20pt;font-weight:800;line-height:1">Iglesia CEA</div>
+      <div style="font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:1.5mm">Centro Evangelístico en Avivamiento</div>
+    </div>
+  </div>
+
+  <div>
+    <span class="eyebrow">Guía para el equipo</span>
+    <h1 class="titulo-portada">La página web y la <span class="fuego-texto">transmisión</span>, paso a paso</h1>
+    <p class="sub-portada">Cómo publicar eventos, anuncios y fotos en la página, y cómo transmitir los cultos en vivo con OBS. Sin tecnicismos: solo lo que necesitas para el día a día.</p>
+  </div>
+
+  <div class="indice-portada">
+    <div><b>1 · El panel</b><span>Dónde se publica todo</span></div>
+    <div><b>2 · Publicar</b><span>Eventos, anuncios, fotos</span></div>
+    <div><b>3 · Transmitir</b><span>OBS, escenas y versículos</span></div>
+  </div>
+</section>
+
+<!-- ===================== 1. EL PANEL ===================== -->
+<section class="pagina">
+  <div class="capitulo">
+    <div class="numero">CAPÍTULO 1</div>
+    <h1>El panel de contenido</h1>
+    <p>Es la "oficina" de la página web. Lo que escribas aquí aparece en la página para todos.</p>
+  </div>
+
+  <h2>Cómo entrar</h2>
+  <ol class="pasos">
+    <li>Abre en el navegador la dirección de la página y agrégale al final <b>/studio</b>. El administrador te la comparte.</li>
+    <li>Inicia sesión con tu cuenta de <b>Google</b> o tu correo.</li>
+    <li>Si te dice "no tienes acceso", pídele al administrador que te invite con tu correo.</li>
+  </ol>
+
+  <div class="regla">
+    <div class="icono">!</div>
+    <div><span class="titulo-regla">La regla de oro: siempre dale "Publish"</span>
+    Mientras escribes, los cambios son un <b>borrador</b> que solo ves tú. Cuando termines, pulsa el botón verde <span class="boton">Publish</span> abajo a la derecha. En menos de 1 minuto aparece en la página.</div>
+  </div>
+
+  <h2>Lo que vas a encontrar a la izquierda</h2>
+  <div class="grilla-3" style="gap:3mm">
+    <div class="tarjeta"><span class="chip">Datos de la iglesia</span><b class="t">Configuración del sitio</b><p>Horarios de los cultos, dirección, teléfono, redes sociales, la foto principal y el versículo de la iglesia.</p></div>
+    <div class="tarjeta"><span class="chip">Para la transmisión</span><b class="t">Pantallas de transmisión (OBS)</b><p>El nombre de quien predica, los versículos del culto y el mensaje de espera que salen en la transmisión.</p></div>
+    <div class="tarjeta"><span class="chip">Agenda</span><b class="t">Eventos</b><p>Campamentos, noches de avivamiento, encuentros de jóvenes… con fecha, lugar e imagen.</p></div>
+    <div class="tarjeta"><span class="chip">Novedades</span><b class="t">Anuncios</b><p>Avisos importantes para la congregación. Los destacados salen en el inicio.</p></div>
+    <div class="tarjeta"><span class="chip">Fotos</span><b class="t">Galería</b><p>Álbumes con las fotos de los cultos y actividades.</p></div>
+    <div class="tarjeta"><span class="chip">Servicio</span><b class="t">Ministerios</b><p>Evangelismo, Niños, Cultos, Artes… con su descripción y líder.</p></div>
+    <div class="tarjeta"><span class="chip">Mensajes</span><b class="t">Predicaciones</b><p>Los mensajes grabados, con el enlace del video de YouTube.</p></div>
+    <div class="tarjeta" style="background:var(--fondo-suave);grid-column:span 2"><span class="chip">Botones útiles</span><b class="t">Crear, borrar, deshacer</b><p><b>+</b> o el lápiz crea uno nuevo. Los tres puntos <b>⋯</b> → <b>Delete</b> borra. Si algo sale mal, cada documento guarda su historial. <b>Consejo:</b> que una sola persona edite el mismo documento a la vez, para no borrar sin querer lo que escribió otro.</p></div>
+  </div>
+
+  <div class="pie"><span>Iglesia CEA · Guía para el equipo</span><span>1 · El panel de contenido</span></div>
+</section>
+
+<!-- ===================== 2. PUBLICAR ===================== -->
+<section class="pagina">
+  <div class="capitulo">
+    <div class="numero">CAPÍTULO 2</div>
+    <h1>Publicar en la página</h1>
+    <p>Lo que más se hace en el día a día: eventos, anuncios, fotos y predicaciones.</p>
+  </div>
+
+  <h2>Agregar un evento nuevo</h2>
+  <ol class="pasos">
+    <li>En el panel, entra a <b>Eventos</b> y pulsa el <b>lápiz</b> o el <b>+</b> de arriba.</li>
+    <li>Escribe el <b>Título</b>, por ejemplo "Vigilia de oración".</li>
+    <li>En <b>Enlace (slug)</b> pulsa <span class="boton azul">Generate</span>. Se llena solo.</li>
+    <li>Escribe la <b>Descripción</b>: de qué se trata, a quién va dirigido.</li>
+    <li>Elige la <b>Fecha y hora de inicio</b> (y la de fin, si la tiene) y escribe el <b>Lugar</b>.</li>
+    <li>Sube la <b>Imagen</b> o el flyer arrastrándola. En "Texto alternativo" describe la imagen en una frase.</li>
+    <li>Si hay inscripción, pega el enlace (puede ser el WhatsApp de la iglesia).</li>
+    <li>Pulsa <span class="boton">Publish</span>. ¡Listo!</li>
+  </ol>
+
+  <div class="consejo"><b>¿Es el evento grande del momento?</b> (como el Campamento Enraizados) Activa el interruptor <b>"Destacar con cuenta regresiva"</b>. Aparecerá en un banner grande con cuenta regresiva en el inicio. Úsalo solo en un evento a la vez.</div>
+
+  <div class="grilla-2" style="margin-top:4mm">
+    <div class="tarjeta">
+      <span class="chip">Anuncios</span><b class="t">Publicar un aviso</b>
+      <p><b>Anuncios</b> → <b>+</b> → título, resumen corto, texto e imagen → <b>Generate</b> en el enlace → <b>Publish</b>. Activa <b>"Destacado"</b> para que salga en el inicio.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="chip">Galería</span><b class="t">Subir fotos de un culto</b>
+      <p><b>Galería</b> → <b>+</b> → título y fecha → arrastra las fotos (desde el celular o el computador) → <b>Publish</b>. La primera foto es la portada del álbum.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="chip">Predicaciones</span><b class="t">Guardar un mensaje grabado</b>
+      <p>El video se sube a <b>YouTube</b>. En <b>Predicaciones</b> → <b>+</b> pega el enlace del video, el título, la fecha y quién predicó → <b>Publish</b>.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="chip">Horarios</span><b class="t">Cambiar un horario de culto</b>
+      <p><b>Configuración del sitio</b> → "Horarios de culto" → cambia el día, la hora o el nombre → <b>Publish</b>. Se actualiza en toda la página.</p>
+    </div>
+  </div>
+
+  <div class="consejo alerta"><b>Cuidado con las fotos:</b> no publiques fotos de niños sin permiso de sus padres, y prefiere fotos horizontales y bien iluminadas.</div>
+
+  <div class="pie"><span>Iglesia CEA · Guía para el equipo</span><span>2 · Publicar en la página</span></div>
+</section>
+
+<!-- ===================== 3. OBS: PREPARAR ===================== -->
+<section class="pagina">
+  <div class="capitulo">
+    <div class="numero">CAPÍTULO 3</div>
+    <h1>Transmitir los cultos con OBS</h1>
+    <p>OBS es el programa del computador que junta la cámara, el sonido de la consola y los gráficos de la iglesia, y lo envía a YouTube.</p>
+  </div>
+
+  <h2>Preparar el computador (solo la primera vez)</h2>
+  <p>Estos pasos se hacen una sola vez. Normalmente los deja listos el administrador.</p>
+  <ol class="pasos">
+    <li><b>Importar las escenas:</b> menú <b>Colección de escenas → Importar</b>, elige el archivo de la iglesia que te entregan y luego elige <b>Iglesia CEA</b> en ese mismo menú.</li>
+    <li><b>La cámara:</b> en <b>Fuentes</b>, doble clic en <b>Cámara</b> y elige la cámara del computador o el celular.</li>
+    <li><b>El sonido:</b> en el <b>Mezclador de audio</b>, en "Consola de sonido" pulsa <b>⋮ → Propiedades</b> y elige la entrada donde llega la consola.</li>
+    <li><b>El panel de versículos:</b> menú <b>Paneles → Paneles de navegador personalizados</b>, nombre "Versículos" y la dirección que te da el administrador.</li>
+    <li><b>YouTube:</b> <b>Ajustes → Emisión → Conectar cuenta</b> con la cuenta de YouTube de la iglesia.</li>
+  </ol>
+
+  <div class="consejo"><b>¿Cómo sé que el sonido está bien?</b> Cuando suene la consola, la barra de "Consola de sonido" se mueve en <b>verde y amarillo</b>. Si llega al <b>rojo</b>, pide que bajen el volumen en la consola.</div>
+
+  <h2>La pantalla de OBS en 4 partes</h2>
+  <div class="grilla-2">
+    <div class="tarjeta"><b class="t">Escenas (abajo a la izquierda)</b><p>Las 8 "pantallas" ya armadas. Un clic cambia lo que se ve.</p></div>
+    <div class="tarjeta"><b class="t">Mezclador de audio</b><p>Las barras del sonido. "Audio del PC" va silenciado a propósito.</p></div>
+    <div class="tarjeta"><b class="t">Panel "Versículos"</b><p>Los botones para mostrar cada versículo en pantalla.</p></div>
+    <div class="tarjeta"><b class="t">Controles (abajo a la derecha)</b><p><b>Iniciar transmisión</b>, <b>Iniciar grabación</b> y <b>Modo estudio</b>.</p></div>
+  </div>
+
+  <div class="consejo"><b>Recomendado: usa el "Modo estudio".</b> A la izquierda ves lo que vas a mostrar y a la derecha lo que está al aire. Eliges la escena, la revisas y pulsas <b>Transición</b>. Así nunca sale algo por error.</div>
+
+  <div class="pie"><span>Iglesia CEA · Guía para el equipo</span><span>3 · Transmitir con OBS</span></div>
+</section>
+
+<!-- ===================== 3b. ESCENAS ===================== -->
+<section class="pagina">
+  <h2 style="margin-top:0">Las 8 escenas y cuándo usarlas</h2>
+  <p>Cada escena es un momento del culto. Solo tienes que hacer clic en la que corresponde.</p>
+
+  <div class="escenas">
+    <div class="escena"><div class="pantalla">Comenzamos hoy a las 7:00 p. m.<br>⏱ 00:12:30</div><b>1 · Comenzamos pronto</b><span>15 minutos antes de empezar. Cuenta regresiva al culto.</span></div>
+    <div class="escena"><div class="pantalla camara"><span class="logo-esq"></span></div><b>2 · Alabanza</b><span>Durante la adoración. Solo la cámara y el logo.</span></div>
+    <div class="escena"><div class="pantalla camara"><span class="logo-esq"></span><span class="franja">Nombre del predicador</span></div><b>3 · Predicación</b><span>Durante el mensaje. Sale el nombre de quien predica.</span></div>
+    <div class="escena"><div class="pantalla camara"><span class="logo-esq"></span><span class="franja">"Porque de tal manera amó Dios…" — Juan 3:16</span></div><b>4 · Lectura (versículo)</b><span>Cuando se lee la Biblia. El versículo se elige en el panel "Versículos".</span></div>
+    <div class="escena"><div class="pantalla">SE VIENE<br>ENRAIZADOS</div><b>5 · Anuncio del evento</b><span>En los anuncios. Muestra el evento con cuenta regresiva.</span></div>
+    <div class="escena"><div class="pantalla camara"><span class="logo-esq"></span><span class="franja">¿Necesitas oración? Escríbenos</span></div><b>6 · Oración</b><span>Al ministrar. Muestra el WhatsApp de la iglesia.</span></div>
+    <div class="escena"><div class="pantalla">Gracias por acompañarnos</div><b>7 · Gracias por acompañarnos</b><span>Al final, 1 o 2 minutos antes de cortar.</span></div>
+    <div class="escena"><div class="pantalla">Volvemos en un momento</div><b>⚠ Volvemos en un momento</b><span>Si algo falla: la cámara, el sonido o el internet.</span></div>
+  </div>
+
+  <h2>Antes del culto: lo que se llena en el panel</h2>
+  <p>En el panel de contenido, entra a <b>Pantallas de transmisión (OBS)</b>:</p>
+  <ol class="pasos">
+    <li><b>Nombre de quien predica</b> y <b>Cargo o tema</b> (por ejemplo "Pastor principal" o el título del mensaje).</li>
+    <li><b>Versículos del culto:</b> pulsa <span class="boton azul">+ Add item</span> por cada versículo y escribe la referencia (ej. "Juan 3:16") y el texto, en el orden en que se van a leer.</li>
+    <li>Pulsa <span class="boton">Publish</span>. En unos segundos todo aparece en OBS.</li>
+  </ol>
+
+  <div class="consejo"><b>Si no se escribe un nombre,</b> la franja del predicador no aparece: así nunca sale una franja vacía en la transmisión.</div>
+
+  <div class="pie"><span>Iglesia CEA · Guía para el equipo</span><span>3 · Las escenas</span></div>
+</section>
+
+<!-- ===================== 3c. DURANTE EL CULTO ===================== -->
+<section class="pagina">
+  <h2 style="margin-top:0">Mostrar los versículos en pantalla</h2>
+  <ol class="pasos">
+    <li>Haz clic en la escena <b>4 · Lectura (versículo)</b>.</li>
+    <li>En el panel <b>"Versículos"</b>, pulsa <span class="boton fuego">Mostrar</span> al lado del versículo que se está leyendo. Aparece al instante.</li>
+    <li>Si el pasaje es largo, se divide solo en partes. Usa <b>Siguiente ▶</b> y <b>◀ Anterior</b> para avanzar mientras se lee.</li>
+    <li>Para quitarlo, pulsa <b>Ocultar versículo</b>.</li>
+  </ol>
+
+  <h2>Salir en vivo, paso a paso</h2>
+  <ol class="pasos">
+    <li><b>30 minutos antes:</b> abre OBS y revisa la cámara y el sonido.</li>
+    <li><b>15 minutos antes:</b> pon la escena <b>1 · Comenzamos pronto</b> y pulsa <b>Iniciar transmisión</b>.</li>
+    <li><b>Avisa en la página:</b> en el panel, <b>Configuración del sitio → 🔴 Transmisión en vivo</b>, pega el enlace del en vivo de YouTube, escribe qué se transmite, activa <b>"Estamos en vivo"</b> y pulsa <span class="boton">Publish</span>. La página muestra el video y el aviso rojo EN VIVO.</li>
+    <li><b>Durante el culto:</b> cambia de escena según el momento (página anterior).</li>
+    <li><b>Al terminar:</b> escena <b>7 · Gracias por acompañarnos</b>, luego <b>Detener transmisión</b>, y en el panel desactiva <b>"Estamos en vivo"</b> → <b>Publish</b>.</li>
+    <li><b>Después:</b> en <b>Predicaciones</b> guarda el enlace del video del culto para quien no lo alcanzó a ver.</li>
+  </ol>
+
+  <div class="consejo"><b>Lo ideal son dos personas:</b> una maneja OBS y otra cambia los textos en el panel desde su celular.</div>
+
+  <div class="pie"><span>Iglesia CEA · Guía para el equipo</span><span>3 · Durante el culto</span></div>
+</section>
+
+<!-- ===================== 4. CHEQUEO Y PROBLEMAS ===================== -->
+<section class="pagina">
+  <div class="capitulo">
+    <div class="numero">PARA TENER A MANO</div>
+    <h1>Lista rápida y soluciones</h1>
+    <p>Imprime esta página y déjala junto al computador de la transmisión.</p>
+  </div>
+
+  <div class="grilla-2">
+    <div class="bloque-check">
+      <h3>Antes del culto</h3>
+      <ul class="check">
+        <li>Versículos y nombre del predicador publicados</li>
+        <li>OBS abierto en "Iglesia CEA"</li>
+        <li>La cámara se ve y está bien encuadrada</li>
+        <li>La barra del sonido se mueve (verde/amarillo)</li>
+        <li>Internet funcionando (mejor por cable)</li>
+        <li>Escena 1 al aire y transmisión iniciada</li>
+        <li>"Estamos en vivo" activado en el panel</li>
+      </ul>
+    </div>
+    <div class="bloque-check">
+      <h3>Al terminar</h3>
+      <ul class="check">
+        <li>Escena 7 durante 1 o 2 minutos</li>
+        <li>Detener transmisión en OBS</li>
+        <li>"Estamos en vivo" desactivado y publicado</li>
+        <li>Predicación guardada con su enlace</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Si algo sale mal</h2>
+  <table>
+    <tr><th style="width:42%">Qué pasa</th><th>Qué hacer</th></tr>
+    <tr><td>Algo falla en pleno culto</td><td>Pon la escena <b>⚠ Volvemos en un momento</b>, resuélvelo con calma y vuelve.</td></tr>
+    <tr><td>Publiqué algo y no aparece en la página</td><td>Espera 1 minuto y recarga. Revisa que diste <b>Publish</b> (no solo guardado).</td></tr>
+    <tr><td>El panel no me deja publicar</td><td>Hay un campo obligatorio vacío (ícono rojo). Llénalo o bórralo con <b>⋯ → Remove</b>.</td></tr>
+    <tr><td>No sale el nombre del predicador</td><td>Escríbelo en <b>Pantallas de transmisión (OBS)</b> y pulsa <b>Publish</b>.</td></tr>
+    <tr><td>Un gráfico de OBS se ve viejo o en blanco</td><td>Clic derecho sobre esa fuente → <b>Actualizar</b>. Revisa el internet.</td></tr>
+    <tr><td>La cámara sale en negro</td><td>Doble clic en <b>Cámara</b> y vuelve a elegirla. Cierra Zoom, Teams u otros programas que la usen.</td></tr>
+    <tr><td>No hay sonido o sale distorsionado</td><td>Revisa el cable de la consola. Si la barra llega al rojo, pide bajar el volumen en la consola.</td></tr>
+    <tr><td>La transmisión se corta o se ve pixelada</td><td>Usa internet por cable y avísale al administrador para bajar la calidad.</td></tr>
+  </table>
+
+  <div class="consejo"><b>¿Dudas?</b> Escríbele al administrador de la página. Ninguna pregunta es tonta: es mejor preguntar antes del culto que improvisar durante.</div>
+
+  <div class="pie"><span>Iglesia CEA · Guía para el equipo</span><span>Lista rápida</span></div>
+</section>
+
+<!-- ===================== CONTRAPORTADA ===================== -->
+<section class="pagina oscura" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30mm">
+  <span class="brasa" style="width:2mm;height:2mm;left:40mm;top:60mm"></span>
+  <span class="brasa" style="width:1.4mm;height:1.4mm;left:160mm;top:90mm"></span>
+  <span class="brasa" style="width:1.8mm;height:1.8mm;left:140mm;top:230mm"></span>
+  <div class="ficha-logo" style="width:36mm;height:36mm"><img src="logo-cea.png" alt=""></div>
+  <p class="display" style="font-size:24pt;font-weight:800;line-height:1.15;margin:14mm 0 0;max-width:150mm">
+    "Todo lo que hagáis, hacedlo de corazón, <span class="fuego-texto">como para el Señor</span>"
+  </p>
+  <p style="margin-top:5mm;font-size:9pt;letter-spacing:.22em;text-transform:uppercase;color:var(--fuego-1);font-weight:700">Colosenses 3:23</p>
+  <p style="margin-top:14mm;color:rgba(255,255,255,.7);font-size:10pt">Gracias por servir en la página y la transmisión.<br>Tu trabajo lleva el mensaje a quienes no pueden venir.</p>
+  <p style="margin-top:8mm;font-size:9pt;color:rgba(255,255,255,.55)">Iglesia CEA · Centro Evangelístico en Avivamiento · @iglesiacea</p>
+</section>
+
+</body>
+</html>
