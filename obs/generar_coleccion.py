@@ -20,6 +20,12 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000").rstrip("/
 DESTINO = "local" if "localhost" in BASE else "produccion"
 
 ANCHO, ALTO = 1920, 1080
+# Huecos de la escena de diapositivas (x, y, ancho, alto). La cámara y
+# PowerPoint van debajo del gráfico, que les recorta esquinas redondeadas.
+# Deben coincidir con HUECO_CAMARA y HUECO_DIAPO de
+# src/components/overlay/escenas.tsx.
+CAMARA_PIP = (28, 200, 440, 248)
+DIAPOSITIVAS = (510, 135, 1360, 765)
 
 
 def fuente(nombre, tipo, settings, **extra):
@@ -61,7 +67,24 @@ def navegador(nombre, ruta, reiniciar=True):
 
 # --- Fuentes (cada una se crea una vez y se reutiliza en varias escenas) ---
 camara = fuente("Cámara", "dshow_input", {"active": True})
+# Diapositivas: captura de la ventana de la presentación de PowerPoint. En
+# PowerPoint: Presentación con diapositivas → Configuración → «Examinada de
+# forma individual (ventana)», así la presentación queda en una ventana que
+# OBS captura sin ocupar otra pantalla. Método 2 = Windows Graphics Capture
+# (el que funciona con PowerPoint; BitBlt la ve en negro).
+powerpoint = fuente(
+    "PowerPoint · Diapositivas",
+    "window_capture",
+    {"window": "", "method": 2, "priority": 2, "cursor": False, "client_area": True},
+)
+# Azul noche de la marca (#12123f) detrás de las diapositivas, para las
+# franjas si la presentación es 4:3. OBS guarda el color como 0xAABBGGRR.
+fondo_diapositivas = fuente(
+    "Fondo · Azul noche", "color_source_v3", {"color": 0xFF3F1212, "width": ANCHO, "height": ALTO}
+)
 graficos = {
+    "espera": navegador("Gráfico · Espera", "espera"),
+    "diapositivas": navegador("Gráfico · Marco de diapositivas", "diapositivas"),
     # Letras: las maneja el acoplable «Canciones» (/overlay/canciones). Sin
     # «restart_when_active» para que no se recarguen al cambiar de escena.
     "letras_templo": navegador("Letras · templo", "letras-templo", reiniciar=False),
@@ -77,7 +100,7 @@ graficos = {
 }
 
 
-def item(src, idx, llenar=False, blend="normal"):
+def item(src, idx, llenar=False, blend="normal", ajustar=False, caja=None):
     it = {
         "name": src["name"],
         "source_uuid": src["uuid"],
@@ -104,16 +127,42 @@ def item(src, idx, llenar=False, blend="normal"):
     if llenar:
         # La cámara llena el lienzo 1920×1080 (escala y recorta lo que sobre).
         it.update({"bounds_type": 3, "bounds": {"x": float(ANCHO), "y": float(ALTO)}, "bounds_crop": True})
+    if ajustar:
+        # Cabe completa en el lienzo sin recortar (las diapositivas 4:3 quedan
+        # con franjas a los lados).
+        it.update({"bounds_type": 2, "bounds": {"x": float(ANCHO), "y": float(ALTO)}, "bounds_align": 0})
+    if caja:
+        # Recuadro fijo (x, y, ancho, alto). Con «ajustar» cabe entera y
+        # centrada (diapositivas); si no, llena la caja y recorta (cámara).
+        x, y, w, h = caja
+        it.update(
+            {
+                "pos": {"x": float(x), "y": float(y)},
+                "bounds_type": 2 if ajustar else 3,
+                "bounds": {"x": float(w), "y": float(h)},
+                "bounds_align": 0,
+                "bounds_crop": not ajustar,
+            }
+        )
     return it
 
 
-def escena(nombre, capas, blends=None):
+def escena(nombre, capas, blends=None, cajas=None):
     """capas: lista de fuentes, de abajo hacia arriba.
     blends: dict opcional {nombre_fuente: blend_type} para fuentes con blend especial.
+    cajas: dict opcional {nombre_fuente: (x, y, ancho, alto)} para fuentes en un recuadro.
     """
     blends = blends or {}
+    cajas = cajas or {}
     items = [
-        item(src, i + 1, llenar=(src is camara), blend=blends.get(src["name"], "normal"))
+        item(
+            src,
+            i + 1,
+            llenar=(src is camara and src["name"] not in cajas),
+            blend=blends.get(src["name"], "normal"),
+            ajustar=(src is powerpoint),
+            caja=cajas.get(src["name"]),
+        )
         for i, src in enumerate(capas)
     ]
     return fuente(nombre, "scene", {"id_counter": len(items), "custom_size": False, "items": items})
@@ -121,11 +170,19 @@ def escena(nombre, capas, blends=None):
 
 g = graficos
 escenas = [
+    escena("0 · Espera", [g["espera"]]),
     escena("1 · Comenzamos pronto", [g["comenzamos"]]),
     escena("2 · Alabanza", [camara, g["logo"]]),
     escena("2b · Alabanza con letras", [camara, g["letras"], g["logo"]]),
     escena("3 · Predicación", [camara, g["predicador"], g["logo"]]),
     escena("4 · Lectura (versículo)", [camara, g["versiculo"], g["logo"]]),
+    # PowerPoint y la cámara en sus huecos, debajo del gráfico que dibuja los
+    # marcos dorados, el predicador, el versículo y las redes.
+    escena(
+        "3b · Diapositivas",
+        [fondo_diapositivas, powerpoint, camara, g["diapositivas"]],
+        cajas={camara["name"]: CAMARA_PIP, powerpoint["name"]: DIAPOSITIVAS},
+    ),
     escena("5 · Anuncio del evento", [g["anuncio"]]),
     escena("6 · Oración", [camara, g["oracion"], g["logo"]]),
     escena("7 · Gracias por acompañarnos", [g["cierre"]]),
@@ -147,7 +204,7 @@ coleccion = {
     "current_scene": escenas[0]["name"],
     "current_program_scene": escenas[0]["name"],
     "scene_order": [{"name": e["name"]} for e in escenas],
-    "sources": escenas + [camara] + list(graficos.values()),
+    "sources": escenas + [camara, powerpoint, fondo_diapositivas] + list(graficos.values()),
     "groups": [],
     "quick_transitions": [],
     "transitions": [],

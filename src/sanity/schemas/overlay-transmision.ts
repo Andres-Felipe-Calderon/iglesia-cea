@@ -53,6 +53,35 @@ export const overlayTransmision = defineType({
       ],
     }),
     defineField({
+      name: "frasesEspera",
+      title: "Frases de la pantalla «Espera»",
+      description:
+        "Se van turnando cada pocos segundos en la escena «Espera» (antes del culto o entre momentos). Si no hay ninguna, se usan unas frases de ejemplo.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "frase",
+          fields: [
+            defineField({
+              name: "texto",
+              title: "Frase",
+              type: "text",
+              rows: 2,
+              validation: (r) => r.required().max(140),
+            }),
+            defineField({
+              name: "referencia",
+              title: "Referencia (opcional)",
+              description: "Si es un versículo, ej.: «Salmos 118:24».",
+              type: "string",
+            }),
+          ],
+          preview: { select: { title: "texto", subtitle: "referencia" } },
+        }),
+      ],
+    }),
+    defineField({
       name: "cancionesCulto",
       title: "Canciones del culto",
       description:

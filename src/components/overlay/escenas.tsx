@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { CalendarDays, HandHeart, MapPin, MessageCircle } from "lucide-react";
+import { BookOpen, CalendarDays, HandHeart, MapPin, MessageCircle, Mic } from "lucide-react";
 import { useDatosOverlay } from "./use-datos-overlay";
 import { partirPasaje, tamanoVersiculo, useEstadoVersiculo } from "./canal-versiculo";
 import { lineas, tamanoLetra, useEstadoLetra, type EstadoLetra } from "./canal-letra";
@@ -21,13 +21,13 @@ import { siteConfig } from "@/lib/site-config";
 
 // ------------------------------------------------------------ piezas comunes
 
-function FondoMarca({ conBrasas = true }: { conBrasas?: boolean }) {
+function FondoMarca({ conBrasas = true, densidad = 60 }: { conBrasas?: boolean; densidad?: number }) {
   return (
     <div aria-hidden="true" className="superficie-noche grano absolute inset-0 -z-10">
       <div className="orbe orbe-fuego bottom-[-20vw] left-[10%] size-[45vw]" />
       <div className="orbe orbe-azul left-[-12vw] top-[-12vw] size-[40vw]" style={{ animationDelay: "-4s" }} />
       <div className="orbe orbe-oro right-[-8vw] top-[20%] size-[28vw]" style={{ animationDelay: "-2s" }} />
-      {conBrasas && <Brasas densidad={60} />}
+      {conBrasas && <Brasas densidad={densidad} />}
     </div>
   );
 }
@@ -423,6 +423,405 @@ export function EscenaLetra() {
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+// ------------------------------------------- 11. Diapositivas (transmisión)
+
+/*
+ * Huecos de la escena «Diapositivas», en px del lienzo 1920×1080. Deben
+ * coincidir con DIAPOSITIVAS y CAMARA_PIP de obs/generar_coleccion.py: en
+ * OBS la captura de PowerPoint y la cámara van DEBAJO de esta capa, que les
+ * recorta un hueco redondeado y dibuja los marcos dorados alrededor.
+ */
+const HUECO_DIAPO = { x: 510, y: 135, ancho: 1360, alto: 765, radio: 22 };
+const HUECO_CAMARA = { x: 28, y: 200, ancho: 440, alto: 248, radio: 18 };
+const vw = (px: number) => `${(px / 19.2).toFixed(4)}vw`;
+
+type Hueco = typeof HUECO_DIAPO;
+
+/** Fondo azul con los dos huecos recortados (máscara SVG con esquinas redondeadas). */
+function mascaraConHuecos(huecos: Hueco[]): CSSProperties {
+  const rects = huecos
+    .map((h) => `<rect x='${h.x}' y='${h.y}' width='${h.ancho}' height='${h.alto}' rx='${h.radio}'/>`)
+    .join("");
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'>${rects}</svg>`;
+  const capas = `linear-gradient(#000,#000), url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+  return {
+    WebkitMaskImage: capas,
+    WebkitMaskSize: "100% 100%",
+    WebkitMaskRepeat: "no-repeat",
+    WebkitMaskComposite: "xor",
+    maskImage: capas,
+    maskSize: "100% 100%",
+    maskRepeat: "no-repeat",
+    maskComposite: "exclude",
+  };
+}
+
+/** Destello de luz dorada (centro de los bordes de los marcos y de la línea inferior). */
+function Destello({ x, y, ancho = 140 }: { x: number; y: number; ancho?: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 mix-blend-screen"
+      style={{ left: vw(x), top: vw(y), width: vw(ancho), height: vw(ancho / 5) }}
+    >
+      <span className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(255,236,170,0.9),rgba(240,180,60,0.35)_45%,transparent)]" />
+      <span className="absolute inset-y-[42%] left-[30%] right-[30%] rounded-full bg-white/90 blur-[0.15vw]" />
+    </span>
+  );
+}
+
+/** Marco dorado alrededor de un hueco, con brillo y destellos arriba y abajo. */
+function MarcoDorado({ h, grosor = 4 }: { h: Hueco; grosor?: number }) {
+  const caja = {
+    left: vw(h.x - grosor),
+    top: vw(h.y - grosor),
+    width: vw(h.ancho + grosor * 2),
+    height: vw(h.alto + grosor * 2),
+    borderRadius: vw(h.radio + grosor),
+  };
+  return (
+    <>
+      <div className="absolute shadow-[0_0_1.6vw_0.1vw_rgba(240,190,70,0.45)]" style={caja} />
+      <div className="borde-fuego absolute" style={{ ...caja, "--grosor": vw(grosor) } as CSSProperties} />
+      <Destello x={h.x + h.ancho / 2} y={h.y - grosor / 2} ancho={Math.min(260, h.ancho * 0.4)} />
+      <Destello x={h.x + h.ancho / 2} y={h.y + h.alto + grosor / 2} ancho={Math.min(260, h.ancho * 0.4)} />
+    </>
+  );
+}
+
+/** Curvas doradas del fondo (como cintas de luz). */
+function CurvasDoradas() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      viewBox="0 0 1920 1080"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <linearGradient id="oro" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#b9781a" stopOpacity="0" />
+          <stop offset="0.25" stopColor="#e0a82e" />
+          <stop offset="0.6" stopColor="#ffe08a" />
+          <stop offset="1" stopColor="#e0a82e" stopOpacity="0" />
+        </linearGradient>
+        {/* En px del lienzo: con la caja de una línea recta (alto 0) el
+            degradado relativo no se dibuja. */}
+        <linearGradient id="oro-linea" gradientUnits="userSpaceOnUse" x1="0" x2="1920" y1="0" y2="0">
+          <stop offset="0" stopColor="#e0a82e" stopOpacity="0.2" />
+          <stop offset="0.2" stopColor="#ffd56a" />
+          <stop offset="0.8" stopColor="#ffd56a" />
+          <stop offset="1" stopColor="#e0a82e" stopOpacity="0.3" />
+        </linearGradient>
+        <linearGradient id="barrido" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#1d3fb0" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#081a5c" stopOpacity="0.9" />
+        </linearGradient>
+        <filter id="brillo" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+      </defs>
+
+      {/* Cinta superior: sale bajo el encabezado y sube hacia el borde. */}
+      <path d="M 300 168 C 520 120 760 55 1060 -12" stroke="url(#oro)" strokeWidth="12" fill="none" filter="url(#brillo)" opacity="0.6" />
+      <path d="M 300 168 C 520 120 760 55 1060 -12" stroke="url(#oro)" strokeWidth="3.5" fill="none" />
+      <path d="M 360 178 C 600 125 840 60 1180 -12" stroke="url(#oro)" strokeWidth="1.5" fill="none" opacity="0.55" />
+
+      {/* Barrido azul y cinta dorada abajo a la izquierda. */}
+      <path d="M -10 690 C 160 760 330 860 560 930 L -10 930 Z" fill="url(#barrido)" />
+      <path d="M -10 690 C 160 760 330 860 560 930" stroke="url(#oro)" strokeWidth="14" fill="none" filter="url(#brillo)" opacity="0.7" />
+      <path d="M -10 690 C 160 760 330 860 560 930" stroke="url(#oro)" strokeWidth="5" fill="none" />
+      <path d="M -10 745 C 140 805 300 885 470 930" stroke="url(#oro)" strokeWidth="1.5" fill="none" opacity="0.6" />
+
+      {/* Línea dorada que separa la barra inferior. */}
+      <path d="M 0 930 L 1920 930" stroke="url(#oro-linea)" strokeWidth="6" filter="url(#brillo)" opacity="0.7" />
+      <path d="M 0 930 L 1920 930" stroke="url(#oro-linea)" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function IconoYoutube({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.4 3.1-5.4 3.1Z"
+      />
+    </svg>
+  );
+}
+
+function IconoInstagram({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+      <circle cx="12" cy="12" r="4.3" />
+      <circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function IconoFacebook({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="currentColor" />
+      <path fill="#0a1a5c" d="M13.4 21v-7h2.3l.4-2.8h-2.7V9.5c0-.8.3-1.4 1.4-1.4h1.4V5.6a18 18 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v2.1H8.3V14h2.3v7h2.8Z" />
+    </svg>
+  );
+}
+
+/**
+ * Capa de la escena «Diapositivas» para la transmisión: fondo azul con
+ * curvas doradas, huecos redondeados para PowerPoint y la cámara (que van
+ * debajo en OBS), encabezado con logo y «EN VIVO», placa del predicador,
+ * versículo y redes en la barra inferior.
+ */
+export function EscenaDiapositivas() {
+  const d = useDatosOverlay();
+  const vista = useVistaPrevia();
+  const nombre = d.predicadorNombre || (vista ? "Nombre de quien predica" : "");
+  const cargo = d.predicadorCargo || "Predicador";
+
+  return (
+    <div className="absolute inset-0">
+      {/* Vista previa del índice: qué va en cada hueco. */}
+      {vista && (
+        <>
+          {[
+            [HUECO_DIAPO, "Diapositivas"],
+            [HUECO_CAMARA, "Cámara"],
+          ].map(([h, texto]) => {
+            const hh = h as Hueco;
+            return (
+              <div
+                key={texto as string}
+                className="absolute grid place-items-center bg-[#050b2e] font-display text-[1.6vw] font-bold text-white/25"
+                style={{ left: vw(hh.x), top: vw(hh.y), width: vw(hh.ancho), height: vw(hh.alto) }}
+              >
+                {texto as string}
+              </div>
+            );
+          })}
+        </>
+      )}
+
+      {/* Fondo con los huecos. */}
+      <div className="absolute inset-0" style={mascaraConHuecos([HUECO_DIAPO, HUECO_CAMARA])}>
+        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_15%_10%,#1b3a9e_0%,#0c1f6b_38%,#071345_70%,#040a2c_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_100%,rgba(40,80,200,0.35),transparent)]" />
+        {/* Marca de agua del logo en la columna. */}
+        <Image
+          src="/logo-cea-transparente.png"
+          alt=""
+          width={600}
+          height={600}
+          className="absolute object-contain opacity-[0.05] [filter:brightness(0)_invert(1)]"
+          style={{ left: vw(70), top: vw(560), width: vw(340), height: vw(340) }}
+        />
+        <CurvasDoradas />
+        <div className="absolute inset-0 opacity-60">
+          <Brasas densidad={28} />
+        </div>
+      </div>
+
+      <MarcoDorado h={HUECO_DIAPO} />
+      <MarcoDorado h={HUECO_CAMARA} />
+
+      {/* Encabezado: logo + nombre. */}
+      <header className="absolute flex items-center" style={{ left: vw(48), top: vw(26) }}>
+        <LogoFicha tamano={vw(108)} />
+        <span className="mx-[1.1vw] h-[4.4vw] w-[0.16vw] rounded-full bg-[linear-gradient(#ffe08a,#e0a82e)]" />
+        <div className="leading-none">
+          <p className="font-display text-[2.35vw] font-extrabold tracking-tight">Iglesia CEA</p>
+          <p className="mt-[0.5vw] text-[0.8vw] font-semibold uppercase leading-[1.35] tracking-[0.2em] text-white/85">
+            Centro Evangelístico
+            <br />
+            en Avivamiento
+          </p>
+        </div>
+      </header>
+
+      {/* Arriba a la derecha: lema. */}
+      <p
+        className="absolute flex items-baseline gap-[0.6vw] font-display text-[1.75vw] font-bold"
+        style={{ right: vw(52), top: vw(36) }}
+      >
+        Conectando con
+        <span className="texto-fuego font-[family-name:var(--font-script)] text-[3.3vw] font-normal leading-none">
+          Dios
+        </span>
+      </p>
+
+      {/* Placa inclinada del predicador, debajo de la cámara. */}
+      {nombre && (
+        <div
+          key={nombre + cargo}
+          className="aparecer absolute"
+          style={{ left: vw(14), top: vw(HUECO_CAMARA.y + HUECO_CAMARA.alto + 26), width: vw(470) }}
+        >
+          <div className="relative -skew-x-[14deg] overflow-hidden rounded-[0.4vw] border-b-[0.18vw] border-[#f0c050] bg-[linear-gradient(100deg,#132c8a,#0a1a5c_70%)] shadow-[0_0.6vw_1.4vw_rgba(0,0,20,0.5)]">
+            <span className="absolute inset-y-0 left-0 w-[0.6vw] bg-[linear-gradient(#ffe08a,#e0a82e)]" />
+            <div className="flex skew-x-[14deg] items-center gap-[1vw] py-[0.7vw] pl-[2vw] pr-[1.4vw]">
+              <Mic className="size-[2.2vw] shrink-0 text-[#f2c14e]" strokeWidth={2.2} />
+              <div className="min-w-0 leading-none">
+                <p className="truncate font-display text-[1.5vw] font-extrabold">{nombre}</p>
+                <p className="mt-[0.35vw] truncate text-[1.05vw] font-bold italic text-[#f2c14e]">{cargo}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Barra inferior: versículo y redes. */}
+      <footer className="absolute inset-x-0 bottom-0 flex items-center" style={{ top: vw(934), paddingLeft: vw(48) }}>
+        <BookOpen className="size-[3.6vw] shrink-0 text-[#f2c14e]" strokeWidth={1.6} />
+        <span className="mx-[1.4vw] h-[4vw] w-[0.12vw] shrink-0 bg-[#e0a82e]" />
+        {d.versiculo && (
+          <p className="line-clamp-2 max-w-[52vw] text-[1.3vw] italic leading-snug text-white/95">
+            “{d.versiculo.texto}”{" "}
+            <span className="font-bold not-italic text-[#f2c14e]">{d.versiculo.referencia}</span>
+          </p>
+        )}
+        <span className="mx-[1.6vw] ml-auto h-[4vw] w-[0.12vw] shrink-0 bg-[#e0a82e]" />
+        <div className="flex items-center gap-[0.9vw] pr-[13vw] text-white">
+          <IconoYoutube className="size-[2.2vw]" />
+          <IconoInstagram className="size-[1.9vw]" />
+          <IconoFacebook className="size-[2vw]" />
+          <span className="ml-[0.3vw] font-display text-[1.25vw] font-bold">{siteConfig.instagramHandle}</span>
+        </div>
+      </footer>
+
+      {/* Esquina dorada «¡Síguenos!». */}
+      <div
+        className="absolute bottom-0 right-0 flex items-center justify-end bg-[linear-gradient(135deg,#ffe08a,#e0a82e_55%,#b9781a)] pr-[1.3vw] pt-[0.6vw]"
+        style={{ width: vw(290), height: vw(146), clipPath: "polygon(34% 0, 100% 0, 100% 100%, 0 100%)" }}
+      >
+        <span className="-rotate-6 font-[family-name:var(--font-script)] text-[2.15vw] leading-none text-[#0a1a5c]">
+          ¡Síguenos!
+        </span>
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------- 10. Espera (full)
+
+const SEGUNDOS_POR_FRASE = 12;
+
+/** [posición izquierda, ancho, alto, retraso, núcleo claro] de cada llama. */
+const LLAMAS: [string, string, string, string, boolean][] = [
+  ["-6%", "26vw", "30vw", "0s", false],
+  ["10%", "18vw", "34vw", "-1.1s", true],
+  ["24%", "24vw", "26vw", "-0.4s", false],
+  ["38%", "20vw", "38vw", "-1.9s", true],
+  ["52%", "26vw", "30vw", "-0.8s", false],
+  ["66%", "18vw", "36vw", "-2.3s", true],
+  ["78%", "24vw", "28vw", "-1.5s", false],
+  ["90%", "20vw", "32vw", "-0.2s", true],
+];
+
+/** Fuego que sube desde la base: resplandor + llamas difusas que respiran. */
+function Llamas() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[rgba(224,134,28,0.45)] via-[rgba(236,168,26,0.12)] to-transparent" />
+      {LLAMAS.map(([left, ancho, alto, retraso, nucleo], i) => (
+        <span
+          key={i}
+          className="llama"
+          style={{
+            left,
+            width: ancho,
+            height: alto,
+            animationDelay: retraso,
+            animationDuration: `${2.4 + (i % 3) * 0.5}s`,
+            background: nucleo
+              ? "radial-gradient(50% 60% at 50% 70%, rgba(252,216,76,0.85), rgba(236,168,26,0.55) 45%, rgba(224,134,28,0) 75%)"
+              : "radial-gradient(50% 60% at 50% 70%, rgba(236,168,26,0.6), rgba(224,80,30,0.4) 50%, rgba(224,80,30,0) 78%)",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Pantalla de espera: una frase grande que se turna cada 12 s. El turno sale
+ * del reloj (no de un contador), así el templo y la transmisión muestran la
+ * misma frase aunque se hayan abierto en momentos distintos.
+ */
+export function EscenaEspera() {
+  const d = useDatosOverlay();
+  const [turno, setTurno] = useState(0);
+  useEffect(() => {
+    const calc = () => setTurno(Math.floor(Date.now() / (SEGUNDOS_POR_FRASE * 1000)));
+    calc();
+    const id = window.setInterval(calc, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const frases = d.frasesEspera;
+  const frase = frases.length ? frases[turno % frases.length] : null;
+  const n = frase?.texto.length ?? 0;
+  // Frase corta: gigante y en mayúsculas, como el nombre del campamento.
+  // Versículo: tamaño de lectura, en minúsculas.
+  const esVersiculo = Boolean(frase?.referencia);
+  const tamano = esVersiculo
+    ? n <= 70 ? "4.2vw" : "3.3vw"
+    : n <= 18 ? "9vw" : n <= 34 ? "7vw" : n <= 60 ? "5.2vw" : "4vw";
+
+  return (
+    <div className="relative isolate flex h-full flex-col items-center justify-center px-[7vw] text-center">
+      <FondoMarca densidad={130} />
+      <Llamas />
+
+      <div className="absolute top-[3.5vw] flex flex-col items-center gap-[1.4vw]">
+        <LogoFicha tamano="5.5vw" />
+        <span className="inline-flex items-center gap-[0.6vw] rounded-full border border-white/15 bg-white/5 px-[1.2vw] py-[0.45vw] text-[0.85vw] font-bold uppercase tracking-[0.3em] text-fuego-1 backdrop-blur">
+          <span className="relative flex size-[0.55vw]">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-fuego-1 opacity-75" />
+            <span className="relative inline-flex size-[0.55vw] rounded-full bg-fuego-1" />
+          </span>
+          Fuego de avivamiento
+        </span>
+      </div>
+
+      {frase && (
+        <figure key={`${turno}-${frase.texto}`} className="aparecer max-w-[84vw]">
+          <blockquote
+            className={
+              esVersiculo
+                ? "font-display font-bold leading-[1.12] tracking-[-0.02em] text-balance [text-shadow:0_0.3vw_2vw_rgba(10,8,40,0.7)]"
+                : "font-display font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-balance drop-shadow-[0_0_2.2vw_rgba(236,168,26,0.45)]"
+            }
+            style={{ fontSize: tamano }}
+          >
+            {esVersiculo ? (
+              <>
+                <span className="texto-fuego">“</span>
+                {frase.texto}
+                <span className="texto-fuego">”</span>
+              </>
+            ) : (
+              <span className="texto-fuego">{frase.texto}</span>
+            )}
+          </blockquote>
+          {frase.referencia && (
+            <figcaption className="mt-[1.8vw] flex items-center justify-center gap-[0.8vw] text-[1.3vw] font-bold uppercase tracking-[0.22em] text-fuego-1">
+              <span className="h-[2px] w-[2.5vw] bg-fuego-1" />
+              {frase.referencia}
+              <span className="h-[2px] w-[2.5vw] bg-fuego-1" />
+            </figcaption>
+          )}
+        </figure>
+      )}
+      <p className="absolute bottom-[3vw] text-[1.1vw] font-semibold uppercase tracking-[0.25em] text-white/60">
+        Iglesia CEA · {siteConfig.instagramHandle}
+      </p>
     </div>
   );
 }

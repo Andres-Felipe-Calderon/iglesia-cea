@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { escucharServidor, publicarEnServidor } from "./relevo-servidor";
 
 /**
  * Canal entre el panel «Canciones» (acoplable de OBS) y los gráficos de
- * letra (templo y transmisión). Mismo mecanismo que canal-versiculo: todo
- * corre en el navegador interno de OBS, así que BroadcastChannel lo lleva
- * al instante y localStorage guarda el último estado por si un gráfico se
- * recarga.
+ * letra (templo y transmisión). Mismo mecanismo que canal-versiculo:
+ * BroadcastChannel/localStorage cuando comparten navegador y, como en OBS
+ * el acoplable y la fuente de navegador van aislados, también el relevo
+ * del servidor (/api/canal).
  */
 
 export type EstadoLetra =
@@ -53,6 +54,7 @@ export function emitirLetra(estado: EstadoSinHora) {
   } catch {
     // Navegador sin BroadcastChannel: el gráfico lo toma de localStorage.
   }
+  publicarEnServidor(CANAL, conHora);
 }
 
 /** Letra actual en pantalla (null = nunca se usó el panel). */
@@ -75,11 +77,13 @@ export function useEstadoLetra(): EstadoLetra | null {
     const onStorage = (e: StorageEvent) => e.key === CLAVE && aplicar(leer());
     window.addEventListener("storage", onStorage);
     const id = window.setInterval(() => aplicar(leer()), 1000);
+    const dejarDeEscuchar = escucharServidor<EstadoLetra>(CANAL, aplicar);
 
     return () => {
       bc?.close();
       window.removeEventListener("storage", onStorage);
       window.clearInterval(id);
+      dejarDeEscuchar();
     };
   }, []);
 

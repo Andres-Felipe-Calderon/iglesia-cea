@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { escucharServidor, publicarEnServidor } from "./relevo-servidor";
 
 /**
  * Canal entre el panel «Versículos» (acoplable de OBS) y el gráfico de
@@ -8,7 +9,9 @@ import { useEffect, useState } from "react";
  * origen), así que se comunican al instante por BroadcastChannel, sin pasar
  * por internet ni por Sanity. El último estado se guarda también en
  * localStorage: si el gráfico se recarga, retoma lo que estaba en pantalla,
- * y sirve de respaldo si BroadcastChannel no llegara.
+ * y sirve de respaldo si BroadcastChannel no llegara. Como en OBS el
+ * acoplable y la fuente de navegador resultaron aislados, también pasa por
+ * el relevo del servidor (/api/canal).
  */
 
 export type EstadoVersiculo =
@@ -45,6 +48,7 @@ export function emitirVersiculo(estado: EstadoSinHora) {
   } catch {
     // Navegador sin BroadcastChannel: el gráfico lo toma de localStorage.
   }
+  publicarEnServidor(CANAL, conHora);
 }
 
 /** Estado actual del versículo en pantalla (null = nunca se usó el panel). */
@@ -68,11 +72,13 @@ export function useEstadoVersiculo(): EstadoVersiculo | null {
     window.addEventListener("storage", onStorage);
     // Respaldo por si ningún evento llega (p. ej. contextos aislados).
     const id = window.setInterval(() => aplicar(leer()), 1000);
+    const dejarDeEscuchar = escucharServidor<EstadoVersiculo>(CANAL, aplicar);
 
     return () => {
       bc?.close();
       window.removeEventListener("storage", onStorage);
       window.clearInterval(id);
+      dejarDeEscuchar();
     };
   }, []);
 

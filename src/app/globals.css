@@ -384,6 +384,47 @@ p {
   }
 }
 
+/* Borde con el degradado de fuego y el centro transparente (marco de la
+   cámara en OBS). La máscara recorta el relleno y deja solo el borde. */
+.borde-fuego {
+  border: var(--grosor, 0.4vw) solid transparent;
+  background: linear-gradient(135deg, #fcd84c, #eca81a 45%, #e0861c 75%, #fcd84c) border-box;
+  -webkit-mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Llamas difusas que suben desde la base (escena «Espera» de OBS). Cada una
+   es un óvalo borroso que respira con su propio retraso. */
+.llama {
+  position: absolute;
+  bottom: -14vw;
+  border-radius: 50% 50% 45% 45%;
+  filter: blur(2.6vw);
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+  animation: llama 2.8s ease-in-out infinite alternate;
+}
+@keyframes llama {
+  0% {
+    transform: scale(1, 1) translateY(0);
+    opacity: 0.7;
+  }
+  45% {
+    transform: scale(0.93, 1.2) translateY(-1vw);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.06, 0.9) translateY(0.5vw);
+    opacity: 0.65;
+  }
+}
+
 /* Marquee infinito. */
 .marquee {
   --duracion: 38s;

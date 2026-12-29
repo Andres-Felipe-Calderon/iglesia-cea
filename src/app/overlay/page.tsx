@@ -6,10 +6,12 @@ import Link from "next/link";
  */
 const ESCENAS = [
   { ruta: "comenzamos", nombre: "Comenzamos pronto", tipo: "Pantalla completa", uso: "Antes de iniciar: cuenta regresiva al culto." },
+  { ruta: "espera", nombre: "Espera", tipo: "Pantalla completa", uso: "Frases que se turnan, antes del culto o entre momentos." },
   { ruta: "predicador", nombre: "Predicador", tipo: "Encima de la cámara", uso: "Franja con el nombre y cargo/tema." },
   { ruta: "versiculo", nombre: "Versículo", tipo: "Encima de la cámara", uso: "El versículo que se está leyendo." },
   { ruta: "letras-templo", nombre: "Letras · templo", tipo: "Pantalla completa", uso: "Letra grande para las pantallas del templo (Proyector de OBS)." },
   { ruta: "letras", nombre: "Letras · transmisión", tipo: "Encima de la cámara", uso: "La misma estrofa, en franja, para quien ve en vivo." },
+  { ruta: "diapositivas", nombre: "Diapositivas", tipo: "Encima de PowerPoint y cámara", uso: "Marcos dorados, predicador, versículo y redes alrededor de las diapositivas." },
   { ruta: "oracion", nombre: "Pedir oración", tipo: "Encima de la cámara", uso: "Invitación a escribir por WhatsApp." },
   { ruta: "logo", nombre: "Logo de esquina", tipo: "Encima de la cámara", uso: "Logo fijo durante toda la transmisión." },
   { ruta: "anuncio", nombre: "Anuncio del evento", tipo: "Pantalla completa", uso: "Evento destacado con cuenta regresiva." },

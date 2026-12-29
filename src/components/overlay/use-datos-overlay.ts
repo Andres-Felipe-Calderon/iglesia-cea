@@ -15,8 +15,18 @@ export interface DatosOverlay {
   predicadorNombre?: string;
   predicadorCargo?: string;
   mensajeEspera?: string;
+  /** Frases que se turnan en la escena «Espera». */
+  frasesEspera: { texto: string; referencia?: string }[];
   evento?: { titulo: string; inicio: string; lugar: string; imagen?: string };
 }
+
+/** Frases de la escena «Espera» mientras no se carguen las propias. */
+const FRASES_EJEMPLO = [
+  { texto: "Bienvenido a casa" },
+  { texto: "Este es el día que hizo el Señor; nos gozaremos y alegraremos en él", referencia: "Salmos 118:24" },
+  { texto: "Prepara tu corazón: ya casi empezamos" },
+  { texto: "Donde están dos o tres congregados en mi nombre, allí estoy yo", referencia: "Mateo 18:20" },
+];
 
 /** Datos de ejemplo cuando aún no hay Sanity (o mientras carga). */
 function respaldo(): DatosOverlay {
@@ -26,6 +36,7 @@ function respaldo(): DatosOverlay {
     telefono: configuracionMock.telefono,
     versiculo: configuracionMock.versiculo,
     versiculos: configuracionMock.versiculo ? [configuracionMock.versiculo] : [],
+    frasesEspera: FRASES_EJEMPLO,
     evento: ev
       ? { titulo: ev.titulo, inicio: ev.inicio, lugar: ev.lugar, imagen: ev.imagen?.url }
       : undefined,
@@ -65,7 +76,11 @@ export function useDatosOverlay(cadaMs = 8000): DatosOverlay {
         const lista: { referencia: string; texto: string }[] = (ov.versiculos ?? []).filter(
           (v: { referencia?: string; texto?: string }) => v?.texto,
         );
+        const frases: { texto: string; referencia?: string }[] = (ov.frasesEspera ?? []).filter(
+          (f: { texto?: string }) => f?.texto,
+        );
         setDatos({
+          frasesEspera: frases.length ? frases : base.frasesEspera,
           horarios: r?.config?.horarios?.length ? r.config.horarios : base.horarios,
           telefono: r?.config?.telefono ?? base.telefono,
           versiculo: unico,
