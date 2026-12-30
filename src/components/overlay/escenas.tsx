@@ -159,29 +159,155 @@ function useVistaPrevia() {
   return vista;
 }
 
+/*
+ * Hueco de la cámara en la escena «Predicación», en px del lienzo
+ * 1920×1080. Debe coincidir con CAMARA_PREDICACION de
+ * obs/generar_coleccion.py: en OBS la cámara va DEBAJO de esta capa, que le
+ * recorta el hueco redondeado (la cámara llena el hueco y se recorta arriba y
+ * abajo porque es más ancho que 16:9).
+ */
+const HUECO_PREDICACION = { x: 30, y: 32, ancho: 1860, alto: 808, radio: 28 };
+
+/** Puntitos decorativos que se desvanecen hacia un lado. */
+function Puntitos({ className, desvanecer }: { className: string; desvanecer: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute ${className}`}
+      style={{
+        backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.55) 0.09vw, transparent 0.13vw)",
+        backgroundSize: "0.75vw 0.75vw",
+        WebkitMaskImage: desvanecer,
+        maskImage: desvanecer,
+      }}
+    />
+  );
+}
+
+/**
+ * Capa de la escena «Predicación»: fondo azul con franjas diagonales, hueco
+ * redondeado para la cámara con marco dorado (cortado arriba a la derecha
+ * por el logo), placa del predicador y, a la derecha, «Conectando con Dios»
+ * con las redes. Mismo lenguaje visual que la escena «Diapositivas».
+ */
 export function EscenaPredicador() {
   const d = useDatosOverlay();
   const vista = useVistaPrevia();
-  // Sin nombre no se muestra nada en OBS (nunca una franja vacía al aire);
-  // en la vista previa del índice se muestra un ejemplo.
-  if (!d.predicadorNombre && !vista) return null;
-  const nombre = d.predicadorNombre || "Nombre de quien predica";
-  const cargo = d.predicadorNombre ? d.predicadorCargo : "Cargo o tema del mensaje";
+  // Sin nombre no hay placa (nunca una placa vacía al aire); el marco sí.
+  const nombre = d.predicadorNombre || (vista ? "Nombre de quien predica" : "");
+  const cargo = d.predicadorCargo || "Predicador";
+  const h = HUECO_PREDICACION;
+  // Marco: rectángulo redondeado 4 px por fuera del hueco, abierto arriba a
+  // la derecha donde va el logo.
+  const marco =
+    "M 1832 178 H 1866 Q 1894 178 1894 206 V 816 Q 1894 844 1866 844 H 54 Q 26 844 26 816 V 56 Q 26 28 54 28 H 1736 Q 1764 28 1764 56 V 104";
+
   return (
-    <div className="absolute bottom-[6vw] left-[4vw]">
-      <div key={nombre + cargo} className={entrada}>
-        <div className="flex items-stretch overflow-hidden rounded-[1vw] shadow-2xl">
-          <span className="w-[0.6vw] bg-[image:var(--fuego-gradiente)]" />
-          <div className="bg-cea-noche/90 px-[2vw] py-[1.2vw] backdrop-blur-md">
-            <p className="font-display text-[2.6vw] font-extrabold leading-none tracking-[-0.02em]">
-              {nombre}
-            </p>
-            {cargo && (
-              <p className="mt-[0.6vw] text-[1.2vw] font-semibold uppercase tracking-[0.18em] text-fuego-1">
-                {cargo}
-              </p>
-            )}
+    <div className="absolute inset-0">
+      {vista && (
+        <div
+          className="absolute grid place-items-center bg-[#050b2e] font-display text-[1.6vw] font-bold text-white/25"
+          style={{ left: vw(h.x), top: vw(h.y), width: vw(h.ancho), height: vw(h.alto) }}
+        >
+          Cámara
+        </div>
+      )}
+
+      {/* Fondo con el hueco de la cámara. */}
+      <div className="absolute inset-0" style={mascaraConHuecos([h])}>
+        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_20%_0%,#1b3a9e_0%,#0c1f6b_40%,#071345_75%,#040a2c_100%)]" />
+        <svg aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="pred-oro" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stopColor="#ffe08a" />
+              <stop offset="0.5" stopColor="#e0a82e" />
+              <stop offset="1" stopColor="#b9781a" />
+            </linearGradient>
+          </defs>
+          {/* Franjas diagonales azules. */}
+          <polygon points="0,120 60,0 160,0 0,330" fill="#1d4fd0" opacity="0.35" />
+          <polygon points="0,420 0,640 70,500" fill="#1d4fd0" opacity="0.25" />
+          <polygon points="1080,0 1210,0 1150,28 1060,28" fill="#2a63e8" opacity="0.4" />
+          <polygon points="1920,860 1920,1080 1640,1080" fill="#1d4fd0" opacity="0.3" />
+          {/* Barrido dorado abajo a la derecha y acento abajo a la izquierda. */}
+          <path d="M 1500 1080 C 1680 1060 1830 1010 1920 930 L 1920 1080 Z" fill="url(#pred-oro)" />
+          <path d="M 1560 1080 C 1720 1052 1850 1000 1920 945" stroke="#fff3c4" strokeWidth="2" fill="none" opacity="0.6" />
+          <polygon points="0,905 58,905 30,1010 0,1010" fill="url(#pred-oro)" />
+        </svg>
+        <div className="absolute inset-0 opacity-50">
+          <Brasas densidad={22} />
+        </div>
+      </div>
+
+      {/* Puntitos en las esquinas, sobre la imagen. */}
+      <Puntitos
+        className="left-[2vw] top-[2vw] h-[8vw] w-[9vw]"
+        desvanecer="radial-gradient(circle at 0 0, #000 30%, transparent 75%)"
+      />
+      <Puntitos
+        className="bottom-[13vw] right-[2vw] h-[8vw] w-[9vw]"
+        desvanecer="radial-gradient(circle at 100% 100%, #000 30%, transparent 75%)"
+      />
+
+      {/* Marco dorado con brillo y destellos. */}
+      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="pred-marco" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1920" y2="1080">
+            <stop offset="0" stopColor="#ffe08a" />
+            <stop offset="0.45" stopColor="#e0a82e" />
+            <stop offset="0.7" stopColor="#f6cd5a" />
+            <stop offset="1" stopColor="#ffe08a" />
+          </linearGradient>
+          <filter id="pred-brillo" x="-5%" y="-5%" width="110%" height="110%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
+        </defs>
+        <path d={marco} stroke="url(#pred-marco)" strokeWidth="12" fill="none" filter="url(#pred-brillo)" opacity="0.55" />
+        <path d={marco} stroke="url(#pred-marco)" strokeWidth="4.5" fill="none" strokeLinecap="round" />
+      </svg>
+      <Destello x={300} y={28} ancho={260} />
+      <Destello x={340} y={844} ancho={260} />
+      <Destello x={1640} y={844} ancho={260} />
+
+      {/* Logo en el corte del marco. */}
+      <div className="absolute drop-shadow-[0_0.4vw_1vw_rgba(0,0,20,0.5)]" style={{ left: vw(1786), top: vw(34) }}>
+        <LogoFicha tamano={vw(104)} />
+      </div>
+
+      {/* Placa del predicador con franjas doradas. */}
+      {nombre && (
+        <div key={nombre + cargo} className={`${entrada} absolute flex items-center`} style={{ left: vw(48), top: vw(880) }}>
+          <div className="relative -skew-x-[14deg] rounded-[0.6vw] bg-[linear-gradient(100deg,#163196,#0a1a5c_75%)] p-[0.16vw] shadow-[0_0_1.4vw_rgba(240,190,70,0.35),0_0.8vw_2vw_rgba(0,0,20,0.6)]">
+            <span className="absolute inset-0 -z-0 rounded-[0.6vw] bg-[linear-gradient(90deg,#ffe08a,#e0a82e_40%,#f6cd5a_70%,#b9781a)]" />
+            <div className="relative flex items-center gap-[1.3vw] rounded-[0.5vw] bg-[linear-gradient(100deg,#163196,#0a1a5c_75%)] py-[0.9vw] pl-[1.6vw] pr-[3vw]">
+              <span className="grid size-[5vw] shrink-0 skew-x-[14deg] place-items-center rounded-full bg-[#081650] shadow-[inset_0_0_0_0.22vw_#e7b443,0_0_1vw_rgba(240,190,70,0.45)]">
+                <Mic className="size-[2.6vw] text-[#f2c14e]" strokeWidth={2.2} />
+              </span>
+              <div className="skew-x-[14deg] leading-none">
+                <p className="font-display text-[2.35vw] font-extrabold tracking-[-0.01em]">{nombre}</p>
+                <p className="mt-[0.45vw] text-[1.3vw] font-bold italic text-[#f2c14e]">{cargo}</p>
+              </div>
+            </div>
           </div>
+          <span className="ml-[0.9vw] h-[4.6vw] w-[0.55vw] -skew-x-[22deg] bg-[linear-gradient(#ffe08a,#e0a82e)]" />
+          <span className="ml-[0.45vw] h-[3.6vw] w-[0.35vw] -skew-x-[22deg] bg-[linear-gradient(#ffe08a,#b9781a)] opacity-80" />
+        </div>
+      )}
+
+      {/* Derecha: lema, separador y redes. */}
+      <div className="absolute flex items-center gap-[1.4vw]" style={{ right: vw(170), top: vw(950) }}>
+        <p className="flex items-baseline gap-[0.6vw] font-display text-[1.45vw] font-bold">
+          Conectando con
+          <span className="texto-fuego font-[family-name:var(--font-script)] text-[2.9vw] font-normal leading-none">
+            Dios
+          </span>
+        </p>
+        <span className="h-[3vw] w-[0.12vw] bg-[#e0a82e]" />
+        <div className="flex items-center gap-[0.8vw] text-white">
+          <IconoYoutube className="size-[1.9vw]" />
+          <IconoInstagram className="size-[1.6vw]" />
+          <IconoFacebook className="size-[1.7vw]" />
+          <span className="font-display text-[1.15vw] font-bold">{siteConfig.instagramHandle}</span>
         </div>
       </div>
     </div>

@@ -26,6 +26,10 @@ ANCHO, ALTO = 1920, 1080
 # src/components/overlay/escenas.tsx.
 CAMARA_PIP = (28, 200, 440, 248)
 DIAPOSITIVAS = (510, 135, 1360, 765)
+# Hueco de la cámara en la escena de predicación (más ancho que 16:9: la
+# cámara lo llena y se recorta arriba y abajo). Debe coincidir con
+# HUECO_PREDICACION de escenas.tsx.
+CAMARA_PREDICACION = (30, 32, 1860, 808)
 
 
 def fuente(nombre, tipo, settings, **extra):
@@ -174,7 +178,8 @@ escenas = [
     escena("1 · Comenzamos pronto", [g["comenzamos"]]),
     escena("2 · Alabanza", [camara, g["logo"]]),
     escena("2b · Alabanza con letras", [camara, g["letras"], g["logo"]]),
-    escena("3 · Predicación", [camara, g["predicador"], g["logo"]]),
+    # La cámara en el hueco del marco, debajo del gráfico (que ya trae el logo).
+    escena("3 · Predicación", [camara, g["predicador"]], cajas={camara["name"]: CAMARA_PREDICACION}),
     escena("4 · Lectura (versículo)", [camara, g["versiculo"], g["logo"]]),
     # PowerPoint y la cámara en sus huecos, debajo del gráfico que dibuja los
     # marcos dorados, el predicador, el versículo y las redes.

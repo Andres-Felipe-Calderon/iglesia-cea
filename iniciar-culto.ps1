@@ -17,8 +17,13 @@ function Responde {
   catch { return $false }
 }
 
-if (-not (Test-Path ".next/BUILD_ID")) {
-  Write-Host "1/3 Primera vez: generando la version optimizada (1-3 minutos)..." -ForegroundColor Yellow
+# Compilar si no hay version optimizada o si es mas vieja que el ultimo
+# cambio del codigo (p. ej. una compilacion antigua de presentar.ps1).
+$ultimoCambio = [DateTimeOffset]::FromUnixTimeSeconds([int64](git log -1 --format=%ct)).LocalDateTime
+$compilacion = if (Test-Path ".next/BUILD_ID") { (Get-Item ".next/BUILD_ID").LastWriteTime } else { $null }
+if (-not $compilacion -or $compilacion -lt $ultimoCambio) {
+  if (Responde) { Write-Host "Hay que recompilar, pero el servidor esta corriendo: cierra la ventana 'Servidor Iglesia CEA' y vuelve a ejecutar." -ForegroundColor Red; exit 1 }
+  Write-Host "1/3 Generando la version optimizada (1-3 minutos)..." -ForegroundColor Yellow
   npm run build
   if ($LASTEXITCODE -ne 0) { Write-Host "El build fallo: revisa los errores de arriba." -ForegroundColor Red; exit 1 }
 }
