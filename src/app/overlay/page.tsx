@@ -9,6 +9,7 @@ const ESCENAS = [
   { ruta: "espera", nombre: "Espera", tipo: "Pantalla completa", uso: "Frases que se turnan, antes del culto o entre momentos." },
   { ruta: "predicador", nombre: "Predicador", tipo: "Encima de la cámara", uso: "Franja con el nombre y cargo/tema." },
   { ruta: "versiculo", nombre: "Versículo", tipo: "Encima de la cámara", uso: "El versículo que se está leyendo." },
+  { ruta: "versiculo-templo", nombre: "Versículo · templo", tipo: "Pantalla completa", uso: "El versículo grande para las pantallas del templo (Proyector de OBS)." },
   { ruta: "letras-templo", nombre: "Letras · templo", tipo: "Pantalla completa", uso: "Letra grande para las pantallas del templo (Proyector de OBS)." },
   { ruta: "letras", nombre: "Letras · transmisión", tipo: "Encima de la cámara", uso: "La misma estrofa, en franja, para quien ve en vivo." },
   { ruta: "diapositivas", nombre: "Diapositivas", tipo: "Encima de PowerPoint y cámara", uso: "Marcos dorados, predicador, versículo y redes alrededor de las diapositivas." },

@@ -93,6 +93,7 @@ graficos = {
     # «restart_when_active» para que no se recarguen al cambiar de escena.
     "letras_templo": navegador("Letras · templo", "letras-templo", reiniciar=False),
     "letras": navegador("Letras · transmisión", "letras", reiniciar=False),
+    "versiculo_templo": navegador("Versículo · templo", "versiculo-templo", reiniciar=False),
     "comenzamos": navegador("Gráfico · Comenzamos pronto", "comenzamos"),
     "predicador": navegador("Gráfico · Predicador", "predicador"),
     "versiculo": navegador("Gráfico · Versículo", "versiculo"),
@@ -180,7 +181,8 @@ escenas = [
     escena("2b · Alabanza con letras", [camara, g["letras"], g["logo"]]),
     # La cámara en el hueco del marco, debajo del gráfico (que ya trae el logo).
     escena("3 · Predicación", [camara, g["predicador"]], cajas={camara["name"]: CAMARA_PREDICACION}),
-    escena("4 · Lectura (versículo)", [camara, g["versiculo"], g["logo"]]),
+    # Mismo marco de cámara que la predicación, con la tarjeta del versículo.
+    escena("4 · Lectura (versículo)", [camara, g["versiculo"]], cajas={camara["name"]: CAMARA_PREDICACION}),
     # PowerPoint y la cámara en sus huecos, debajo del gráfico que dibuja los
     # marcos dorados, el predicador, el versículo y las redes.
     escena(
@@ -195,6 +197,7 @@ escenas = [
     # No va al aire: se proyecta a las pantallas del templo (clic derecho →
     # Proyector en pantalla completa).
     escena("🎵 Letras · templo", [g["letras_templo"]]),
+    escena("📖 Versículo · templo", [g["versiculo_templo"]]),
 ]
 
 coleccion = {

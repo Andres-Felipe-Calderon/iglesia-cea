@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import { BookOpen, CalendarDays, HandHeart, MapPin, MessageCircle, Mic } from "lucide-react";
 import { useDatosOverlay } from "./use-datos-overlay";
-import { partirPasaje, tamanoVersiculo, useEstadoVersiculo } from "./canal-versiculo";
+import { partirPasaje, useEstadoVersiculo } from "./canal-versiculo";
 import { lineas, tamanoLetra, useEstadoLetra, type EstadoLetra } from "./canal-letra";
 import { proximoCulto } from "@/lib/proximo-culto";
 import { formatearFecha, formatearHora } from "@/lib/utils";
@@ -185,17 +185,13 @@ function Puntitos({ className, desvanecer }: { className: string; desvanecer: st
 }
 
 /**
- * Capa de la escena «Predicación»: fondo azul con franjas diagonales, hueco
- * redondeado para la cámara con marco dorado (cortado arriba a la derecha
- * por el logo), placa del predicador y, a la derecha, «Conectando con Dios»
- * con las redes. Mismo lenguaje visual que la escena «Diapositivas».
+ * Marco de cámara de las escenas «Predicación» y «Lectura (versículo)»:
+ * fondo azul con franjas diagonales, hueco redondeado para la cámara con
+ * marco dorado (cortado arriba a la derecha por el logo). Lo de abajo (placa
+ * o versículo) llega como `children`. Mismo lenguaje que «Diapositivas».
  */
-export function EscenaPredicador() {
-  const d = useDatosOverlay();
+function MarcoCamara({ children }: { children?: ReactNode }) {
   const vista = useVistaPrevia();
-  // Sin nombre no hay placa (nunca una placa vacía al aire); el marco sí.
-  const nombre = d.predicadorNombre || (vista ? "Nombre de quien predica" : "");
-  const cargo = d.predicadorCargo || "Predicador";
   const h = HUECO_PREDICACION;
   // Marco: rectángulo redondeado 4 px por fuera del hueco, abierto arriba a
   // la derecha donde va el logo.
@@ -274,6 +270,31 @@ export function EscenaPredicador() {
         <LogoFicha tamano={vw(104)} />
       </div>
 
+      {children}
+    </div>
+  );
+}
+
+/** Dos franjas doradas inclinadas que rematan una placa. */
+function FranjasDoradas() {
+  return (
+    <>
+      <span className="ml-[0.9vw] h-[4.6vw] w-[0.55vw] shrink-0 -skew-x-[22deg] bg-[linear-gradient(#ffe08a,#e0a82e)]" />
+      <span className="ml-[0.45vw] h-[3.6vw] w-[0.35vw] shrink-0 -skew-x-[22deg] bg-[linear-gradient(#ffe08a,#b9781a)] opacity-80" />
+    </>
+  );
+}
+
+/** Escena «Predicación»: marco de cámara + placa del predicador + lema y redes. */
+export function EscenaPredicador() {
+  const d = useDatosOverlay();
+  const vista = useVistaPrevia();
+  // Sin nombre no hay placa (nunca una placa vacía al aire); el marco sí.
+  const nombre = d.predicadorNombre || (vista ? "Nombre de quien predica" : "");
+  const cargo = d.predicadorCargo || "Predicador";
+
+  return (
+    <MarcoCamara>
       {/* Placa del predicador con franjas doradas. */}
       {nombre && (
         <div key={nombre + cargo} className={`${entrada} absolute flex items-center`} style={{ left: vw(48), top: vw(880) }}>
@@ -289,8 +310,7 @@ export function EscenaPredicador() {
               </div>
             </div>
           </div>
-          <span className="ml-[0.9vw] h-[4.6vw] w-[0.55vw] -skew-x-[22deg] bg-[linear-gradient(#ffe08a,#e0a82e)]" />
-          <span className="ml-[0.45vw] h-[3.6vw] w-[0.35vw] -skew-x-[22deg] bg-[linear-gradient(#ffe08a,#b9781a)] opacity-80" />
+          <FranjasDoradas />
         </div>
       )}
 
@@ -310,53 +330,109 @@ export function EscenaPredicador() {
           <span className="font-display text-[1.15vw] font-bold">{siteConfig.instagramHandle}</span>
         </div>
       </div>
-    </div>
+    </MarcoCamara>
   );
 }
 
 // --------------------------------------------- 3. Versículo (tercio inferior)
 
-export function EscenaVersiculo() {
+type VersiculoEnPantalla = { referencia: string; texto: string; parte: number; total: number };
+
+/**
+ * Versículo a mostrar: el que mandó el panel «Versículos»; si nunca se usó,
+ * la primera parte del primer versículo preparado. null = oculto.
+ */
+function useVersiculoActual(): VersiculoEnPantalla | null {
   const d = useDatosOverlay();
   const estado = useEstadoVersiculo();
-
-  // Sin uso del panel todavía: primera parte del primer versículo preparado.
-  let actual: { referencia: string; texto: string; parte: number; total: number } | null = null;
   if (estado === null) {
     const v = d.versiculos[0];
-    if (v) {
-      const partes = partirPasaje(v.texto);
-      actual = { referencia: v.referencia, texto: partes[0], parte: 1, total: partes.length };
-    }
-  } else if (estado.visible) {
-    actual = estado;
+    if (!v) return null;
+    const partes = partirPasaje(v.texto);
+    return { referencia: v.referencia, texto: partes[0], parte: 1, total: partes.length };
   }
-  if (!actual) return null;
+  return estado.visible ? estado : null;
+}
+
+/**
+ * Escena «Lectura (versículo)» de la transmisión: el mismo marco de cámara
+ * de la predicación y, abajo, la tarjeta del versículo con borde dorado.
+ */
+export function EscenaVersiculo() {
+  const actual = useVersiculoActual();
+  const n = actual?.texto.length ?? 0;
+  const tamano = n <= 110 ? "1.75vw" : n <= 180 ? "1.5vw" : "1.3vw";
 
   return (
-    <div className="absolute inset-x-[6vw] bottom-[4vw]">
-      <figure
-        key={`${actual.referencia}-${actual.parte}-${actual.texto.length}`}
-        className={`${entrada} rounded-[1.4vw] border border-white/15 bg-cea-noche/85 px-[3vw] py-[2vw] shadow-2xl backdrop-blur-md`}
-      >
-        <blockquote
-          className="font-display font-semibold leading-snug"
-          style={{ fontSize: tamanoVersiculo(actual.texto) }}
+    <MarcoCamara>
+      {actual && (
+        <div
+          key={`${actual.referencia}-${actual.parte}-${actual.texto.length}`}
+          className="letra-entra absolute flex items-center"
+          style={{ left: vw(48), top: vw(866), width: vw(1640) }}
         >
-          <span className="texto-fuego">“</span>
-          {actual.texto}
-          <span className="texto-fuego">”</span>
-        </blockquote>
-        <figcaption className="mt-[1vw] flex items-center gap-[0.8vw] text-[1.1vw] font-bold uppercase tracking-[0.2em] text-fuego-1">
-          <span className="h-[2px] w-[2.5vw] bg-fuego-1" />
-          {actual.referencia}
-          {actual.total > 1 && (
-            <span className="ml-auto text-[0.95vw] tracking-[0.15em] text-white/55">
-              {actual.parte}/{actual.total}
-            </span>
-          )}
-        </figcaption>
-      </figure>
+          <div className="relative min-w-0 flex-1 rounded-[0.8vw] p-[0.16vw] shadow-[0_0_1.4vw_rgba(240,190,70,0.35),0_0.8vw_2vw_rgba(0,0,20,0.6)]">
+            <span className="absolute inset-0 rounded-[0.8vw] bg-[linear-gradient(90deg,#ffe08a,#e0a82e_40%,#f6cd5a_70%,#b9781a)]" />
+            <div className="relative flex items-center gap-[1.4vw] rounded-[0.7vw] bg-[linear-gradient(100deg,#163196,#0a1a5c_75%)] py-[0.9vw] pl-[1.4vw] pr-[2vw]">
+              <span className="grid size-[5vw] shrink-0 place-items-center rounded-full bg-[#081650] shadow-[inset_0_0_0_0.22vw_#e7b443,0_0_1vw_rgba(240,190,70,0.45)]">
+                <BookOpen className="size-[2.5vw] text-[#f2c14e]" strokeWidth={1.8} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="line-clamp-3 italic leading-[1.3] text-white" style={{ fontSize: tamano }}>
+                  “{actual.texto}”
+                </p>
+                <p className="mt-[0.4vw] flex items-center gap-[0.7vw] font-display text-[1.25vw] font-extrabold text-[#f2c14e]">
+                  {actual.referencia}
+                  {actual.total > 1 && (
+                    <span className="rounded-full bg-white/10 px-[0.6vw] py-[0.1vw] text-[0.85vw] font-bold text-white/70">
+                      {actual.parte}/{actual.total}
+                    </span>
+                  )}
+                </p>
+              </div>
+            </div>
+          </div>
+          <FranjasDoradas />
+        </div>
+      )}
+    </MarcoCamara>
+  );
+}
+
+/**
+ * Versículo a pantalla completa para las pantallas del templo (Proyector de
+ * OBS): texto grande sobre el fondo de marca. Con el versículo oculto queda
+ * el fondo con el logo tenue.
+ */
+export function EscenaVersiculoTemplo() {
+  const actual = useVersiculoActual();
+  const n = actual?.texto.length ?? 0;
+  const tamano = n <= 90 ? "4.2vw" : n <= 160 ? "3.4vw" : "2.8vw";
+  return (
+    <div className="relative isolate flex h-full flex-col items-center justify-center px-[8vw] text-center">
+      <FondoMarca conBrasas={false} />
+      {actual ? (
+        <figure key={`${actual.referencia}-${actual.parte}-${actual.texto.length}`} className="letra-entra max-w-[84vw]">
+          <blockquote
+            className="font-display font-bold leading-[1.18] tracking-[-0.01em] text-balance [text-shadow:0_0.3vw_1.5vw_rgba(0,0,20,0.6)]"
+            style={{ fontSize: tamano }}
+          >
+            <span className="texto-fuego">“</span>
+            {actual.texto}
+            <span className="texto-fuego">”</span>
+          </blockquote>
+          <figcaption className="mt-[2vw] flex items-center justify-center gap-[1vw] font-display text-[2vw] font-extrabold text-[#f2c14e]">
+            <span className="h-[0.15vw] w-[4vw] bg-[linear-gradient(90deg,transparent,#f2c14e)]" />
+            {actual.referencia}
+            {actual.total > 1 && <span className="text-[1.2vw] font-bold text-white/50">{actual.parte}/{actual.total}</span>}
+            <span className="h-[0.15vw] w-[4vw] bg-[linear-gradient(90deg,#f2c14e,transparent)]" />
+          </figcaption>
+        </figure>
+      ) : (
+        <div className="opacity-25">
+          <LogoFicha tamano="9vw" />
+        </div>
+      )}
     </div>
   );
 }

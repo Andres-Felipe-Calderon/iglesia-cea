@@ -111,11 +111,3 @@ export function partirPasaje(texto: string, max = 240): string[] {
   if (resto) partes.push(resto);
   return partes;
 }
-
-/** Tamaño de letra (en vw) según el largo del texto en pantalla. */
-export function tamanoVersiculo(texto: string): string {
-  const n = texto.length;
-  if (n <= 90) return "2.6vw";
-  if (n <= 160) return "2.25vw";
-  return "1.95vw";
-}
