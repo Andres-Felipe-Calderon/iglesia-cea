@@ -384,6 +384,18 @@ p {
   }
 }
 
+/* Paleta de los gráficos de OBS: azul rey y dorado (la misma en todas las
+   escenas; el sitio web sigue con su índigo). */
+.fondo-rey {
+  background: radial-gradient(120% 90% at 20% 0%, #1b3a9e 0%, #0c1f6b 40%, #071345 75%, #040a2c 100%);
+}
+.orbe-rey {
+  background: radial-gradient(circle, rgba(46, 96, 230, 0.7) 0%, rgba(20, 50, 160, 0.35) 50%, transparent 70%);
+}
+.orbe-dorado {
+  background: radial-gradient(circle, rgba(242, 193, 78, 0.6) 0%, rgba(224, 168, 46, 0.25) 50%, transparent 70%);
+}
+
 /* Borde con el degradado de fuego y el centro transparente (marco de la
    cámara en OBS). La máscara recorta el relleno y deja solo el borde. */
 .borde-fuego {

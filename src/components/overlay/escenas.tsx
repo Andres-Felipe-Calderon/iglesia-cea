@@ -23,10 +23,10 @@ import { siteConfig } from "@/lib/site-config";
 
 function FondoMarca({ conBrasas = true, densidad = 60 }: { conBrasas?: boolean; densidad?: number }) {
   return (
-    <div aria-hidden="true" className="superficie-noche grano absolute inset-0 -z-10">
-      <div className="orbe orbe-fuego bottom-[-20vw] left-[10%] size-[45vw]" />
-      <div className="orbe orbe-azul left-[-12vw] top-[-12vw] size-[40vw]" style={{ animationDelay: "-4s" }} />
-      <div className="orbe orbe-oro right-[-8vw] top-[20%] size-[28vw]" style={{ animationDelay: "-2s" }} />
+    <div aria-hidden="true" className="fondo-rey grano absolute inset-0 -z-10">
+      <div className="orbe orbe-dorado bottom-[-22vw] left-[10%] size-[45vw]" />
+      <div className="orbe orbe-rey left-[-12vw] top-[-12vw] size-[40vw]" style={{ animationDelay: "-4s" }} />
+      <div className="orbe orbe-dorado right-[-8vw] top-[20%] size-[28vw] opacity-70" style={{ animationDelay: "-2s" }} />
       {conBrasas && <Brasas densidad={densidad} />}
     </div>
   );
@@ -133,7 +133,7 @@ export function EscenaComenzamos() {
 
       {/* Logo grande con brillo de fuego */}
       <div className="relative flex flex-col items-center text-center">
-        <div aria-hidden="true" className="orbe orbe-fuego -z-10 size-[30vw] opacity-70" />
+        <div aria-hidden="true" className="orbe orbe-dorado -z-10 size-[30vw] opacity-80" />
         <LogoFicha tamano="17vw" />
         <p className="mt-[2vw] font-display text-[2.6vw] font-extrabold leading-none tracking-tight">
           Iglesia CEA
@@ -211,7 +211,7 @@ function MarcoCamara({ children }: { children?: ReactNode }) {
 
       {/* Fondo con el hueco de la cámara. */}
       <div className="absolute inset-0" style={mascaraConHuecos([h])}>
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_20%_0%,#1b3a9e_0%,#0c1f6b_40%,#071345_75%,#040a2c_100%)]" />
+        <div className="absolute inset-0 fondo-rey" />
         <svg aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox="0 0 1920 1080" preserveAspectRatio="none">
           <defs>
             <linearGradient id="pred-oro" x1="0" x2="1" y1="0" y2="1">
@@ -443,7 +443,7 @@ export function EscenaOracion() {
   const d = useDatosOverlay();
   return (
     <div className="absolute bottom-[6vw] left-[4vw]">
-      <div className={`${entrada} flex items-center gap-[1.4vw] rounded-[1vw] bg-cea-noche/90 py-[1.2vw] pl-[1.2vw] pr-[2.4vw] shadow-2xl backdrop-blur-md`}>
+      <div className={`${entrada} flex items-center gap-[1.4vw] rounded-[1vw] border border-[#f2c14e]/50 bg-[#0a1a5c]/90 py-[1.2vw] pl-[1.2vw] pr-[2.4vw] shadow-2xl backdrop-blur-md`}>
         <span className="grid size-[4.5vw] place-items-center rounded-[0.9vw] bg-[image:var(--fuego-gradiente)] text-cea-noche">
           <HandHeart className="size-[2.4vw]" />
         </span>
@@ -479,8 +479,8 @@ export function EscenaAnuncio() {
       {ev?.imagen && (
         <Image src={ev.imagen} alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-60" />
       )}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-cea-noche via-cea-noche/80 to-cea-noche/20" />
-      <div className="orbe orbe-fuego -z-10 bottom-[-18vw] right-[5%] size-[40vw]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071345] via-[#0c1f6b]/80 to-[#0c1f6b]/20" />
+      <div className="orbe orbe-dorado -z-10 bottom-[-18vw] right-[5%] size-[40vw]" />
       <Marca tamano="3.4vw" />
       {ev ? (
         <div className="max-w-[60vw]">
@@ -614,7 +614,7 @@ export function EscenaLetra() {
     <div className="absolute inset-x-[8vw] bottom-[3vw] flex justify-center">
       <div
         key={`${letra.cancionId}-${letra.indice}`}
-        className="letra-entra rounded-[1.2vw] border border-white/15 bg-cea-noche/80 px-[3vw] py-[1.4vw] text-center shadow-2xl backdrop-blur-md"
+        className="letra-entra rounded-[1.2vw] border border-[#f2c14e]/50 bg-[#0a1a5c]/85 px-[3vw] py-[1.4vw] text-center shadow-2xl backdrop-blur-md"
       >
         <div
           className="font-display font-semibold leading-[1.25]"
@@ -813,7 +813,7 @@ export function EscenaDiapositivas() {
 
       {/* Fondo con los huecos. */}
       <div className="absolute inset-0" style={mascaraConHuecos([HUECO_DIAPO, HUECO_CAMARA])}>
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_15%_10%,#1b3a9e_0%,#0c1f6b_38%,#071345_70%,#040a2c_100%)]" />
+        <div className="absolute inset-0 fondo-rey" />
         <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_100%,rgba(40,80,200,0.35),transparent)]" />
         {/* Marca de agua del logo en la columna. */}
         <Image
@@ -930,7 +930,7 @@ const LLAMAS: [string, string, string, string, boolean][] = [
 function Llamas() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[rgba(224,134,28,0.45)] via-[rgba(236,168,26,0.12)] to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[rgba(224,168,46,0.42)] via-[rgba(242,193,78,0.1)] to-transparent" />
       {LLAMAS.map(([left, ancho, alto, retraso, nucleo], i) => (
         <span
           key={i}
@@ -942,8 +942,8 @@ function Llamas() {
             animationDelay: retraso,
             animationDuration: `${2.4 + (i % 3) * 0.5}s`,
             background: nucleo
-              ? "radial-gradient(50% 60% at 50% 70%, rgba(252,216,76,0.85), rgba(236,168,26,0.55) 45%, rgba(224,134,28,0) 75%)"
-              : "radial-gradient(50% 60% at 50% 70%, rgba(236,168,26,0.6), rgba(224,80,30,0.4) 50%, rgba(224,80,30,0) 78%)",
+              ? "radial-gradient(50% 60% at 50% 70%, rgba(255,224,138,0.85), rgba(242,193,78,0.55) 45%, rgba(224,168,46,0) 75%)"
+              : "radial-gradient(50% 60% at 50% 70%, rgba(242,193,78,0.55), rgba(200,140,30,0.35) 50%, rgba(200,140,30,0) 78%)",
           }}
         />
       ))}
