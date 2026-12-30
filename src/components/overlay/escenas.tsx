@@ -23,10 +23,10 @@ import { siteConfig } from "@/lib/site-config";
 
 function FondoMarca({ conBrasas = true, densidad = 60 }: { conBrasas?: boolean; densidad?: number }) {
   return (
-    <div aria-hidden="true" className="fondo-rey grano absolute inset-0 -z-10">
-      <div className="orbe orbe-dorado bottom-[-22vw] left-[10%] size-[45vw]" />
-      <div className="orbe orbe-rey left-[-12vw] top-[-12vw] size-[40vw]" style={{ animationDelay: "-4s" }} />
-      <div className="orbe orbe-dorado right-[-8vw] top-[20%] size-[28vw] opacity-70" style={{ animationDelay: "-2s" }} />
+    <div aria-hidden="true" className="superficie-noche grano absolute inset-0 -z-10">
+      <div className="orbe orbe-fuego bottom-[-20vw] left-[10%] size-[45vw]" />
+      <div className="orbe orbe-azul left-[-12vw] top-[-12vw] size-[40vw]" style={{ animationDelay: "-4s" }} />
+      <div className="orbe orbe-oro right-[-8vw] top-[20%] size-[28vw]" style={{ animationDelay: "-2s" }} />
       {conBrasas && <Brasas densidad={densidad} />}
     </div>
   );
@@ -133,7 +133,7 @@ export function EscenaComenzamos() {
 
       {/* Logo grande con brillo de fuego */}
       <div className="relative flex flex-col items-center text-center">
-        <div aria-hidden="true" className="orbe orbe-dorado -z-10 size-[30vw] opacity-80" />
+        <div aria-hidden="true" className="orbe orbe-fuego -z-10 size-[30vw] opacity-70" />
         <LogoFicha tamano="17vw" />
         <p className="mt-[2vw] font-display text-[2.6vw] font-extrabold leading-none tracking-tight">
           Iglesia CEA
@@ -202,7 +202,7 @@ function MarcoCamara({ children }: { children?: ReactNode }) {
     <div className="absolute inset-0">
       {vista && (
         <div
-          className="absolute grid place-items-center bg-[#050b2e] font-display text-[1.6vw] font-bold text-white/25"
+          className="absolute grid place-items-center bg-[#0a0a2b] font-display text-[1.6vw] font-bold text-white/25"
           style={{ left: vw(h.x), top: vw(h.y), width: vw(h.ancho), height: vw(h.alto) }}
         >
           Cámara
@@ -211,23 +211,25 @@ function MarcoCamara({ children }: { children?: ReactNode }) {
 
       {/* Fondo con el hueco de la cámara. */}
       <div className="absolute inset-0" style={mascaraConHuecos([h])}>
-        <div className="absolute inset-0 fondo-rey" />
+        <div className="superficie-noche absolute inset-0" />
+        <div className="orbe orbe-azul left-[-12vw] top-[-12vw] size-[40vw]" />
+        <div className="orbe orbe-fuego bottom-[-24vw] right-[20%] size-[38vw] opacity-50" />
         <svg aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox="0 0 1920 1080" preserveAspectRatio="none">
           <defs>
             <linearGradient id="pred-oro" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0" stopColor="#ffe08a" />
-              <stop offset="0.5" stopColor="#e0a82e" />
-              <stop offset="1" stopColor="#b9781a" />
+              <stop offset="0" stopColor="#fde68a" />
+              <stop offset="0.5" stopColor="#eca81a" />
+              <stop offset="1" stopColor="#e0861c" />
             </linearGradient>
           </defs>
           {/* Franjas diagonales azules. */}
-          <polygon points="0,120 60,0 160,0 0,330" fill="#1d4fd0" opacity="0.35" />
-          <polygon points="0,420 0,640 70,500" fill="#1d4fd0" opacity="0.25" />
-          <polygon points="1080,0 1210,0 1150,28 1060,28" fill="#2a63e8" opacity="0.4" />
-          <polygon points="1920,860 1920,1080 1640,1080" fill="#1d4fd0" opacity="0.3" />
+          <polygon points="0,120 60,0 160,0 0,330" fill="#3d3d92" opacity="0.35" />
+          <polygon points="0,420 0,640 70,500" fill="#3d3d92" opacity="0.25" />
+          <polygon points="1080,0 1210,0 1150,28 1060,28" fill="#6262d6" opacity="0.4" />
+          <polygon points="1920,860 1920,1080 1640,1080" fill="#3d3d92" opacity="0.3" />
           {/* Barrido dorado abajo a la derecha y acento abajo a la izquierda. */}
           <path d="M 1500 1080 C 1680 1060 1830 1010 1920 930 L 1920 1080 Z" fill="url(#pred-oro)" />
-          <path d="M 1560 1080 C 1720 1052 1850 1000 1920 945" stroke="#fff3c4" strokeWidth="2" fill="none" opacity="0.6" />
+          <path d="M 1560 1080 C 1720 1052 1850 1000 1920 945" stroke="#fef3c7" strokeWidth="2" fill="none" opacity="0.6" />
           <polygon points="0,905 58,905 30,1010 0,1010" fill="url(#pred-oro)" />
         </svg>
         <div className="absolute inset-0 opacity-50">
@@ -249,10 +251,10 @@ function MarcoCamara({ children }: { children?: ReactNode }) {
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1920 1080" preserveAspectRatio="none">
         <defs>
           <linearGradient id="pred-marco" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1920" y2="1080">
-            <stop offset="0" stopColor="#ffe08a" />
-            <stop offset="0.45" stopColor="#e0a82e" />
-            <stop offset="0.7" stopColor="#f6cd5a" />
-            <stop offset="1" stopColor="#ffe08a" />
+            <stop offset="0" stopColor="#fde68a" />
+            <stop offset="0.45" stopColor="#eca81a" />
+            <stop offset="0.7" stopColor="#fcd84c" />
+            <stop offset="1" stopColor="#fde68a" />
           </linearGradient>
           <filter id="pred-brillo" x="-5%" y="-5%" width="110%" height="110%">
             <feGaussianBlur stdDeviation="7" />
@@ -279,8 +281,8 @@ function MarcoCamara({ children }: { children?: ReactNode }) {
 function FranjasDoradas() {
   return (
     <>
-      <span className="ml-[0.9vw] h-[4.6vw] w-[0.55vw] shrink-0 -skew-x-[22deg] bg-[linear-gradient(#ffe08a,#e0a82e)]" />
-      <span className="ml-[0.45vw] h-[3.6vw] w-[0.35vw] shrink-0 -skew-x-[22deg] bg-[linear-gradient(#ffe08a,#b9781a)] opacity-80" />
+      <span className="ml-[0.9vw] h-[4.6vw] w-[0.55vw] shrink-0 -skew-x-[22deg] bg-[linear-gradient(#fde68a,#eca81a)]" />
+      <span className="ml-[0.45vw] h-[3.6vw] w-[0.35vw] shrink-0 -skew-x-[22deg] bg-[linear-gradient(#fde68a,#e0861c)] opacity-80" />
     </>
   );
 }
@@ -298,15 +300,15 @@ export function EscenaPredicador() {
       {/* Placa del predicador con franjas doradas. */}
       {nombre && (
         <div key={nombre + cargo} className={`${entrada} absolute flex items-center`} style={{ left: vw(48), top: vw(880) }}>
-          <div className="relative -skew-x-[14deg] rounded-[0.6vw] bg-[linear-gradient(100deg,#163196,#0a1a5c_75%)] p-[0.16vw] shadow-[0_0_1.4vw_rgba(240,190,70,0.35),0_0.8vw_2vw_rgba(0,0,20,0.6)]">
-            <span className="absolute inset-0 -z-0 rounded-[0.6vw] bg-[linear-gradient(90deg,#ffe08a,#e0a82e_40%,#f6cd5a_70%,#b9781a)]" />
-            <div className="relative flex items-center gap-[1.3vw] rounded-[0.5vw] bg-[linear-gradient(100deg,#163196,#0a1a5c_75%)] py-[0.9vw] pl-[1.6vw] pr-[3vw]">
-              <span className="grid size-[5vw] shrink-0 skew-x-[14deg] place-items-center rounded-full bg-[#081650] shadow-[inset_0_0_0_0.22vw_#e7b443,0_0_1vw_rgba(240,190,70,0.45)]">
-                <Mic className="size-[2.6vw] text-[#f2c14e]" strokeWidth={2.2} />
+          <div className="relative -skew-x-[14deg] rounded-[0.6vw] bg-[linear-gradient(100deg,#2c2c75,#12123f_75%)] p-[0.16vw] shadow-[0_0_1.4vw_rgba(236,168,26,0.35),0_0.8vw_2vw_rgba(0,0,20,0.6)]">
+            <span className="absolute inset-0 -z-0 rounded-[0.6vw] bg-[linear-gradient(90deg,#fde68a,#eca81a_40%,#fcd84c_70%,#e0861c)]" />
+            <div className="relative flex items-center gap-[1.3vw] rounded-[0.5vw] bg-[linear-gradient(100deg,#2c2c75,#12123f_75%)] py-[0.9vw] pl-[1.6vw] pr-[3vw]">
+              <span className="grid size-[5vw] shrink-0 skew-x-[14deg] place-items-center rounded-full bg-[#0a0a2b] shadow-[inset_0_0_0_0.22vw_#eca81a,0_0_1vw_rgba(236,168,26,0.45)]">
+                <Mic className="size-[2.6vw] text-[#fcd84c]" strokeWidth={2.2} />
               </span>
               <div className="skew-x-[14deg] leading-none">
                 <p className="font-display text-[2.35vw] font-extrabold tracking-[-0.01em]">{nombre}</p>
-                <p className="mt-[0.45vw] text-[1.3vw] font-bold italic text-[#f2c14e]">{cargo}</p>
+                <p className="mt-[0.45vw] text-[1.3vw] font-bold italic text-[#fcd84c]">{cargo}</p>
               </div>
             </div>
           </div>
@@ -322,7 +324,7 @@ export function EscenaPredicador() {
             Dios
           </span>
         </p>
-        <span className="h-[3vw] w-[0.12vw] bg-[#e0a82e]" />
+        <span className="h-[3vw] w-[0.12vw] bg-[#eca81a]" />
         <div className="flex items-center gap-[0.8vw] text-white">
           <IconoYoutube className="size-[1.9vw]" />
           <IconoInstagram className="size-[1.6vw]" />
@@ -371,17 +373,17 @@ export function EscenaVersiculo() {
           className="letra-entra absolute flex items-center"
           style={{ left: vw(48), top: vw(866), width: vw(1640) }}
         >
-          <div className="relative min-w-0 flex-1 rounded-[0.8vw] p-[0.16vw] shadow-[0_0_1.4vw_rgba(240,190,70,0.35),0_0.8vw_2vw_rgba(0,0,20,0.6)]">
-            <span className="absolute inset-0 rounded-[0.8vw] bg-[linear-gradient(90deg,#ffe08a,#e0a82e_40%,#f6cd5a_70%,#b9781a)]" />
-            <div className="relative flex items-center gap-[1.4vw] rounded-[0.7vw] bg-[linear-gradient(100deg,#163196,#0a1a5c_75%)] py-[0.9vw] pl-[1.4vw] pr-[2vw]">
-              <span className="grid size-[5vw] shrink-0 place-items-center rounded-full bg-[#081650] shadow-[inset_0_0_0_0.22vw_#e7b443,0_0_1vw_rgba(240,190,70,0.45)]">
-                <BookOpen className="size-[2.5vw] text-[#f2c14e]" strokeWidth={1.8} />
+          <div className="relative min-w-0 flex-1 rounded-[0.8vw] p-[0.16vw] shadow-[0_0_1.4vw_rgba(236,168,26,0.35),0_0.8vw_2vw_rgba(0,0,20,0.6)]">
+            <span className="absolute inset-0 rounded-[0.8vw] bg-[linear-gradient(90deg,#fde68a,#eca81a_40%,#fcd84c_70%,#e0861c)]" />
+            <div className="relative flex items-center gap-[1.4vw] rounded-[0.7vw] bg-[linear-gradient(100deg,#2c2c75,#12123f_75%)] py-[0.9vw] pl-[1.4vw] pr-[2vw]">
+              <span className="grid size-[5vw] shrink-0 place-items-center rounded-full bg-[#0a0a2b] shadow-[inset_0_0_0_0.22vw_#eca81a,0_0_1vw_rgba(236,168,26,0.45)]">
+                <BookOpen className="size-[2.5vw] text-[#fcd84c]" strokeWidth={1.8} />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-3 italic leading-[1.3] text-white" style={{ fontSize: tamano }}>
                   “{actual.texto}”
                 </p>
-                <p className="mt-[0.4vw] flex items-center gap-[0.7vw] font-display text-[1.25vw] font-extrabold text-[#f2c14e]">
+                <p className="mt-[0.4vw] flex items-center gap-[0.7vw] font-display text-[1.25vw] font-extrabold text-[#fcd84c]">
                   {actual.referencia}
                   {actual.total > 1 && (
                     <span className="rounded-full bg-white/10 px-[0.6vw] py-[0.1vw] text-[0.85vw] font-bold text-white/70">
@@ -421,11 +423,11 @@ export function EscenaVersiculoTemplo() {
             {actual.texto}
             <span className="texto-fuego">”</span>
           </blockquote>
-          <figcaption className="mt-[2vw] flex items-center justify-center gap-[1vw] font-display text-[2vw] font-extrabold text-[#f2c14e]">
-            <span className="h-[0.15vw] w-[4vw] bg-[linear-gradient(90deg,transparent,#f2c14e)]" />
+          <figcaption className="mt-[2vw] flex items-center justify-center gap-[1vw] font-display text-[2vw] font-extrabold text-[#fcd84c]">
+            <span className="h-[0.15vw] w-[4vw] bg-[linear-gradient(90deg,transparent,#fcd84c)]" />
             {actual.referencia}
             {actual.total > 1 && <span className="text-[1.2vw] font-bold text-white/50">{actual.parte}/{actual.total}</span>}
-            <span className="h-[0.15vw] w-[4vw] bg-[linear-gradient(90deg,#f2c14e,transparent)]" />
+            <span className="h-[0.15vw] w-[4vw] bg-[linear-gradient(90deg,#fcd84c,transparent)]" />
           </figcaption>
         </figure>
       ) : (
@@ -443,7 +445,7 @@ export function EscenaOracion() {
   const d = useDatosOverlay();
   return (
     <div className="absolute bottom-[6vw] left-[4vw]">
-      <div className={`${entrada} flex items-center gap-[1.4vw] rounded-[1vw] border border-[#f2c14e]/50 bg-[#0a1a5c]/90 py-[1.2vw] pl-[1.2vw] pr-[2.4vw] shadow-2xl backdrop-blur-md`}>
+      <div className={`${entrada} flex items-center gap-[1.4vw] rounded-[1vw] bg-cea-noche/90 py-[1.2vw] pl-[1.2vw] pr-[2.4vw] shadow-2xl backdrop-blur-md`}>
         <span className="grid size-[4.5vw] place-items-center rounded-[0.9vw] bg-[image:var(--fuego-gradiente)] text-cea-noche">
           <HandHeart className="size-[2.4vw]" />
         </span>
@@ -479,8 +481,8 @@ export function EscenaAnuncio() {
       {ev?.imagen && (
         <Image src={ev.imagen} alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-60" />
       )}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071345] via-[#0c1f6b]/80 to-[#0c1f6b]/20" />
-      <div className="orbe orbe-dorado -z-10 bottom-[-18vw] right-[5%] size-[40vw]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-cea-noche via-cea-noche/80 to-cea-noche/20" />
+      <div className="orbe orbe-fuego -z-10 bottom-[-18vw] right-[5%] size-[40vw]" />
       <Marca tamano="3.4vw" />
       {ev ? (
         <div className="max-w-[60vw]">
@@ -614,7 +616,7 @@ export function EscenaLetra() {
     <div className="absolute inset-x-[8vw] bottom-[3vw] flex justify-center">
       <div
         key={`${letra.cancionId}-${letra.indice}`}
-        className="letra-entra rounded-[1.2vw] border border-[#f2c14e]/50 bg-[#0a1a5c]/85 px-[3vw] py-[1.4vw] text-center shadow-2xl backdrop-blur-md"
+        className="letra-entra rounded-[1.2vw] border border-white/15 bg-cea-noche/80 px-[3vw] py-[1.4vw] text-center shadow-2xl backdrop-blur-md"
       >
         <div
           className="font-display font-semibold leading-[1.25]"
@@ -670,7 +672,7 @@ function Destello({ x, y, ancho = 140 }: { x: number; y: number; ancho?: number 
       className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 mix-blend-screen"
       style={{ left: vw(x), top: vw(y), width: vw(ancho), height: vw(ancho / 5) }}
     >
-      <span className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(255,236,170,0.9),rgba(240,180,60,0.35)_45%,transparent)]" />
+      <span className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(253,230,138,0.9),rgba(236,168,26,0.35)_45%,transparent)]" />
       <span className="absolute inset-y-[42%] left-[30%] right-[30%] rounded-full bg-white/90 blur-[0.15vw]" />
     </span>
   );
@@ -687,7 +689,7 @@ function MarcoDorado({ h, grosor = 4 }: { h: Hueco; grosor?: number }) {
   };
   return (
     <>
-      <div className="absolute shadow-[0_0_1.6vw_0.1vw_rgba(240,190,70,0.45)]" style={caja} />
+      <div className="absolute shadow-[0_0_1.6vw_0.1vw_rgba(236,168,26,0.45)]" style={caja} />
       <div className="borde-fuego absolute" style={{ ...caja, "--grosor": vw(grosor) } as CSSProperties} />
       <Destello x={h.x + h.ancho / 2} y={h.y - grosor / 2} ancho={Math.min(260, h.ancho * 0.4)} />
       <Destello x={h.x + h.ancho / 2} y={h.y + h.alto + grosor / 2} ancho={Math.min(260, h.ancho * 0.4)} />
@@ -706,22 +708,22 @@ function CurvasDoradas() {
     >
       <defs>
         <linearGradient id="oro" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#b9781a" stopOpacity="0" />
-          <stop offset="0.25" stopColor="#e0a82e" />
-          <stop offset="0.6" stopColor="#ffe08a" />
-          <stop offset="1" stopColor="#e0a82e" stopOpacity="0" />
+          <stop offset="0" stopColor="#e0861c" stopOpacity="0" />
+          <stop offset="0.25" stopColor="#eca81a" />
+          <stop offset="0.6" stopColor="#fde68a" />
+          <stop offset="1" stopColor="#eca81a" stopOpacity="0" />
         </linearGradient>
         {/* En px del lienzo: con la caja de una línea recta (alto 0) el
             degradado relativo no se dibuja. */}
         <linearGradient id="oro-linea" gradientUnits="userSpaceOnUse" x1="0" x2="1920" y1="0" y2="0">
-          <stop offset="0" stopColor="#e0a82e" stopOpacity="0.2" />
-          <stop offset="0.2" stopColor="#ffd56a" />
-          <stop offset="0.8" stopColor="#ffd56a" />
-          <stop offset="1" stopColor="#e0a82e" stopOpacity="0.3" />
+          <stop offset="0" stopColor="#eca81a" stopOpacity="0.2" />
+          <stop offset="0.2" stopColor="#fcd84c" />
+          <stop offset="0.8" stopColor="#fcd84c" />
+          <stop offset="1" stopColor="#eca81a" stopOpacity="0.3" />
         </linearGradient>
         <linearGradient id="barrido" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#1d3fb0" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#081a5c" stopOpacity="0.9" />
+          <stop offset="0" stopColor="#3d3d92" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#12123f" stopOpacity="0.9" />
         </linearGradient>
         <filter id="brillo" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="6" />
@@ -771,7 +773,7 @@ function IconoFacebook({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
       <circle cx="12" cy="12" r="11" fill="currentColor" />
-      <path fill="#0a1a5c" d="M13.4 21v-7h2.3l.4-2.8h-2.7V9.5c0-.8.3-1.4 1.4-1.4h1.4V5.6a18 18 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v2.1H8.3V14h2.3v7h2.8Z" />
+      <path fill="#12123f" d="M13.4 21v-7h2.3l.4-2.8h-2.7V9.5c0-.8.3-1.4 1.4-1.4h1.4V5.6a18 18 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v2.1H8.3V14h2.3v7h2.8Z" />
     </svg>
   );
 }
@@ -801,7 +803,7 @@ export function EscenaDiapositivas() {
             return (
               <div
                 key={texto as string}
-                className="absolute grid place-items-center bg-[#050b2e] font-display text-[1.6vw] font-bold text-white/25"
+                className="absolute grid place-items-center bg-[#0a0a2b] font-display text-[1.6vw] font-bold text-white/25"
                 style={{ left: vw(hh.x), top: vw(hh.y), width: vw(hh.ancho), height: vw(hh.alto) }}
               >
                 {texto as string}
@@ -813,8 +815,10 @@ export function EscenaDiapositivas() {
 
       {/* Fondo con los huecos. */}
       <div className="absolute inset-0" style={mascaraConHuecos([HUECO_DIAPO, HUECO_CAMARA])}>
-        <div className="absolute inset-0 fondo-rey" />
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_100%,rgba(40,80,200,0.35),transparent)]" />
+        <div className="superficie-noche absolute inset-0" />
+        <div className="orbe orbe-azul left-[-12vw] top-[-12vw] size-[40vw]" />
+        <div className="orbe orbe-fuego bottom-[-22vw] left-[30%] size-[40vw] opacity-60" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_100%,rgba(61,61,146,0.35),transparent)]" />
         {/* Marca de agua del logo en la columna. */}
         <Image
           src="/logo-cea-transparente.png"
@@ -836,7 +840,7 @@ export function EscenaDiapositivas() {
       {/* Encabezado: logo + nombre. */}
       <header className="absolute flex items-center" style={{ left: vw(48), top: vw(26) }}>
         <LogoFicha tamano={vw(108)} />
-        <span className="mx-[1.1vw] h-[4.4vw] w-[0.16vw] rounded-full bg-[linear-gradient(#ffe08a,#e0a82e)]" />
+        <span className="mx-[1.1vw] h-[4.4vw] w-[0.16vw] rounded-full bg-[linear-gradient(#fde68a,#eca81a)]" />
         <div className="leading-none">
           <p className="font-display text-[2.35vw] font-extrabold tracking-tight">Iglesia CEA</p>
           <p className="mt-[0.5vw] text-[0.8vw] font-semibold uppercase leading-[1.35] tracking-[0.2em] text-white/85">
@@ -865,13 +869,13 @@ export function EscenaDiapositivas() {
           className="aparecer absolute"
           style={{ left: vw(14), top: vw(HUECO_CAMARA.y + HUECO_CAMARA.alto + 26), width: vw(470) }}
         >
-          <div className="relative -skew-x-[14deg] overflow-hidden rounded-[0.4vw] border-b-[0.18vw] border-[#f0c050] bg-[linear-gradient(100deg,#132c8a,#0a1a5c_70%)] shadow-[0_0.6vw_1.4vw_rgba(0,0,20,0.5)]">
-            <span className="absolute inset-y-0 left-0 w-[0.6vw] bg-[linear-gradient(#ffe08a,#e0a82e)]" />
+          <div className="relative -skew-x-[14deg] overflow-hidden rounded-[0.4vw] border-b-[0.18vw] border-[#eca81a] bg-[linear-gradient(100deg,#2c2c75,#12123f_70%)] shadow-[0_0.6vw_1.4vw_rgba(0,0,20,0.5)]">
+            <span className="absolute inset-y-0 left-0 w-[0.6vw] bg-[linear-gradient(#fde68a,#eca81a)]" />
             <div className="flex skew-x-[14deg] items-center gap-[1vw] py-[0.7vw] pl-[2vw] pr-[1.4vw]">
-              <Mic className="size-[2.2vw] shrink-0 text-[#f2c14e]" strokeWidth={2.2} />
+              <Mic className="size-[2.2vw] shrink-0 text-[#fcd84c]" strokeWidth={2.2} />
               <div className="min-w-0 leading-none">
                 <p className="truncate font-display text-[1.5vw] font-extrabold">{nombre}</p>
-                <p className="mt-[0.35vw] truncate text-[1.05vw] font-bold italic text-[#f2c14e]">{cargo}</p>
+                <p className="mt-[0.35vw] truncate text-[1.05vw] font-bold italic text-[#fcd84c]">{cargo}</p>
               </div>
             </div>
           </div>
@@ -880,15 +884,15 @@ export function EscenaDiapositivas() {
 
       {/* Barra inferior: versículo y redes. */}
       <footer className="absolute inset-x-0 bottom-0 flex items-center" style={{ top: vw(934), paddingLeft: vw(48) }}>
-        <BookOpen className="size-[3.6vw] shrink-0 text-[#f2c14e]" strokeWidth={1.6} />
-        <span className="mx-[1.4vw] h-[4vw] w-[0.12vw] shrink-0 bg-[#e0a82e]" />
+        <BookOpen className="size-[3.6vw] shrink-0 text-[#fcd84c]" strokeWidth={1.6} />
+        <span className="mx-[1.4vw] h-[4vw] w-[0.12vw] shrink-0 bg-[#eca81a]" />
         {d.versiculo && (
           <p className="line-clamp-2 max-w-[52vw] text-[1.3vw] italic leading-snug text-white/95">
             “{d.versiculo.texto}”{" "}
-            <span className="font-bold not-italic text-[#f2c14e]">{d.versiculo.referencia}</span>
+            <span className="font-bold not-italic text-[#fcd84c]">{d.versiculo.referencia}</span>
           </p>
         )}
-        <span className="mx-[1.6vw] ml-auto h-[4vw] w-[0.12vw] shrink-0 bg-[#e0a82e]" />
+        <span className="mx-[1.6vw] ml-auto h-[4vw] w-[0.12vw] shrink-0 bg-[#eca81a]" />
         <div className="flex items-center gap-[0.9vw] pr-[13vw] text-white">
           <IconoYoutube className="size-[2.2vw]" />
           <IconoInstagram className="size-[1.9vw]" />
@@ -899,10 +903,10 @@ export function EscenaDiapositivas() {
 
       {/* Esquina dorada «¡Síguenos!». */}
       <div
-        className="absolute bottom-0 right-0 flex items-center justify-end bg-[linear-gradient(135deg,#ffe08a,#e0a82e_55%,#b9781a)] pr-[1.3vw] pt-[0.6vw]"
+        className="absolute bottom-0 right-0 flex items-center justify-end bg-[linear-gradient(135deg,#fde68a,#eca81a_55%,#e0861c)] pr-[1.3vw] pt-[0.6vw]"
         style={{ width: vw(290), height: vw(146), clipPath: "polygon(34% 0, 100% 0, 100% 100%, 0 100%)" }}
       >
-        <span className="-rotate-6 font-[family-name:var(--font-script)] text-[2.15vw] leading-none text-[#0a1a5c]">
+        <span className="-rotate-6 font-[family-name:var(--font-script)] text-[2.15vw] leading-none text-[#12123f]">
           ¡Síguenos!
         </span>
       </div>
@@ -930,7 +934,7 @@ const LLAMAS: [string, string, string, string, boolean][] = [
 function Llamas() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[rgba(224,168,46,0.42)] via-[rgba(242,193,78,0.1)] to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[rgba(224,134,28,0.45)] via-[rgba(236,168,26,0.12)] to-transparent" />
       {LLAMAS.map(([left, ancho, alto, retraso, nucleo], i) => (
         <span
           key={i}
@@ -942,8 +946,8 @@ function Llamas() {
             animationDelay: retraso,
             animationDuration: `${2.4 + (i % 3) * 0.5}s`,
             background: nucleo
-              ? "radial-gradient(50% 60% at 50% 70%, rgba(255,224,138,0.85), rgba(242,193,78,0.55) 45%, rgba(224,168,46,0) 75%)"
-              : "radial-gradient(50% 60% at 50% 70%, rgba(242,193,78,0.55), rgba(200,140,30,0.35) 50%, rgba(200,140,30,0) 78%)",
+              ? "radial-gradient(50% 60% at 50% 70%, rgba(252,216,76,0.85), rgba(236,168,26,0.55) 45%, rgba(224,134,28,0) 75%)"
+              : "radial-gradient(50% 60% at 50% 70%, rgba(236,168,26,0.6), rgba(224,80,30,0.4) 50%, rgba(224,80,30,0) 78%)",
           }}
         />
       ))}
