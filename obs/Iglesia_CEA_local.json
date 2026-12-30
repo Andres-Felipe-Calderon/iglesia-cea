@@ -2,7 +2,7 @@
   "name": "Iglesia CEA",
   "AuxAudioDevice1": {
     "name": "Consola de sonido",
-    "uuid": "d7bbccd3-d074-44f8-9286-0078575c7756",
+    "uuid": "ada6fc42-7a95-46c1-ba29-a2ceb9a3508b",
     "id": "wasapi_input_capture",
     "versioned_id": "wasapi_input_capture",
     "settings": {
@@ -20,7 +20,7 @@
   },
   "DesktopAudioDevice1": {
     "name": "Audio del PC",
-    "uuid": "8cc160d5-5b12-4842-8f0c-2b2a0a96e362",
+    "uuid": "f48195c8-cd2a-445f-a208-b0d2fd30f35b",
     "id": "wasapi_output_capture",
     "versioned_id": "wasapi_output_capture",
     "settings": {
@@ -50,6 +50,9 @@
     },
     {
       "name": "2b · Alabanza con letras"
+    },
+    {
+      "name": "2c · Alabanza con marco"
     },
     {
       "name": "3 · Predicación"
@@ -82,7 +85,7 @@
   "sources": [
     {
       "name": "0 · Espera",
-      "uuid": "ce098c5b-fe7a-4bac-a434-f70fe0d9cbb4",
+      "uuid": "2296169d-1935-4b52-80e4-cf44f7b078fa",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -91,7 +94,7 @@
         "items": [
           {
             "name": "Gráfico · Espera",
-            "source_uuid": "44ec9069-0648-484a-8310-e80584bd3d4d",
+            "source_uuid": "3d63bcb1-f63a-4302-9b70-48f87294eeb9",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -135,7 +138,7 @@
     },
     {
       "name": "1 · Comenzamos pronto",
-      "uuid": "d37f9f13-0ed1-4cc7-a605-9da551bcbf04",
+      "uuid": "0e4e2916-3ab1-400a-95e7-a2e96cf59743",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -144,7 +147,7 @@
         "items": [
           {
             "name": "Gráfico · Comenzamos pronto",
-            "source_uuid": "13640622-efef-4a83-995d-47dd0997427b",
+            "source_uuid": "f418eb96-ca76-4233-9ddd-cf0bbf5bb4a7",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -188,7 +191,7 @@
     },
     {
       "name": "2 · Alabanza",
-      "uuid": "dd3111d0-18e0-4746-844d-47906b5a86e4",
+      "uuid": "a4d61768-2610-45d3-80fc-10db63d6ddc1",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -197,7 +200,7 @@
         "items": [
           {
             "name": "Cámara",
-            "source_uuid": "757b1a19-57e3-4071-b480-75914a245e9e",
+            "source_uuid": "2f5f307f-2670-46ea-98e3-870e6fa798f6",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -229,7 +232,7 @@
           },
           {
             "name": "Gráfico · Logo de esquina",
-            "source_uuid": "49d7935f-9592-43ce-be9a-e714133478a5",
+            "source_uuid": "b55868df-f4d8-485e-8d91-e87e9bfc560f",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -273,7 +276,7 @@
     },
     {
       "name": "2b · Alabanza con letras",
-      "uuid": "5eb45ecb-ac85-4a57-9b01-60873793b991",
+      "uuid": "53a3f3ad-5c4f-4669-a1ea-62b1b1788dc1",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -282,7 +285,7 @@
         "items": [
           {
             "name": "Cámara",
-            "source_uuid": "757b1a19-57e3-4071-b480-75914a245e9e",
+            "source_uuid": "2f5f307f-2670-46ea-98e3-870e6fa798f6",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -314,7 +317,7 @@
           },
           {
             "name": "Letras · transmisión",
-            "source_uuid": "2145a6a4-7421-4f78-97f2-3fb59c20a986",
+            "source_uuid": "ce0eb400-0b52-4fe2-b95a-8c1d1a99b975",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -346,7 +349,7 @@
           },
           {
             "name": "Gráfico · Logo de esquina",
-            "source_uuid": "49d7935f-9592-43ce-be9a-e714133478a5",
+            "source_uuid": "b55868df-f4d8-485e-8d91-e87e9bfc560f",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -389,8 +392,8 @@
       "private_settings": {}
     },
     {
-      "name": "3 · Predicación",
-      "uuid": "22459e77-c582-4dc1-a19b-7ddff3548519",
+      "name": "2c · Alabanza con marco",
+      "uuid": "0543d25a-73ba-42d2-9eb4-4ba7723d7a70",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -399,7 +402,92 @@
         "items": [
           {
             "name": "Cámara",
-            "source_uuid": "757b1a19-57e3-4071-b480-75914a245e9e",
+            "source_uuid": "2f5f307f-2670-46ea-98e3-870e6fa798f6",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 1,
+            "pos": {
+              "x": 30.0,
+              "y": 32.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1860.0,
+              "y": 808.0
+            },
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Gráfico · Alabanza con marco",
+            "source_uuid": "061f92bd-c279-497d-a155-a1959d2d7886",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "id": 2,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "3 · Predicación",
+      "uuid": "e5f381eb-d414-47c5-8ff8-c943cc13906e",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Cámara",
+            "source_uuid": "2f5f307f-2670-46ea-98e3-870e6fa798f6",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -431,7 +519,7 @@
           },
           {
             "name": "Gráfico · Predicador",
-            "source_uuid": "fd505c9b-dcda-4873-8930-4bec3f455e5c",
+            "source_uuid": "34c3eb92-d9f9-42eb-ac04-b268759e6013",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -475,7 +563,7 @@
     },
     {
       "name": "4 · Lectura (versículo)",
-      "uuid": "a31cc41b-cb3e-486f-92ce-642fdea5ff68",
+      "uuid": "a34fe71a-0536-4ab6-94c7-a3e23cd5ea84",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -484,7 +572,7 @@
         "items": [
           {
             "name": "Cámara",
-            "source_uuid": "757b1a19-57e3-4071-b480-75914a245e9e",
+            "source_uuid": "2f5f307f-2670-46ea-98e3-870e6fa798f6",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -516,7 +604,7 @@
           },
           {
             "name": "Gráfico · Versículo",
-            "source_uuid": "df3746d0-dce3-421d-9771-1a000b0e7394",
+            "source_uuid": "7d9d2a4f-e7d2-40db-95dd-f2878b3c8ac0",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -560,7 +648,7 @@
     },
     {
       "name": "3b · Diapositivas",
-      "uuid": "7669c08e-5236-4c75-867a-9405711eec14",
+      "uuid": "5d9bbe6e-2a22-44f2-86db-85a32c743d8b",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -569,7 +657,7 @@
         "items": [
           {
             "name": "Fondo · Azul noche",
-            "source_uuid": "b9e05ece-6b2a-471e-843d-9255754b0fe2",
+            "source_uuid": "0e13d0c8-aabd-4b3a-8625-2f03b8478ad7",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -601,7 +689,7 @@
           },
           {
             "name": "PowerPoint · Diapositivas",
-            "source_uuid": "22582281-8e4e-41a8-8f64-81bb1cbc2516",
+            "source_uuid": "bfa800a3-158b-4cfb-94dd-d863545d225c",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -633,7 +721,7 @@
           },
           {
             "name": "Cámara",
-            "source_uuid": "757b1a19-57e3-4071-b480-75914a245e9e",
+            "source_uuid": "2f5f307f-2670-46ea-98e3-870e6fa798f6",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -665,7 +753,7 @@
           },
           {
             "name": "Gráfico · Marco de diapositivas",
-            "source_uuid": "a06eb0c1-7b71-4250-b750-3d2a10863129",
+            "source_uuid": "a0df2a81-42bb-4fc8-bbdc-4b9b674d865a",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -709,7 +797,7 @@
     },
     {
       "name": "5 · Anuncio del evento",
-      "uuid": "faf4019c-4d8e-4041-bcd0-49469bedebf1",
+      "uuid": "87616ac3-f788-4b14-9b58-2f9d8527e1fa",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -718,7 +806,7 @@
         "items": [
           {
             "name": "Gráfico · Anuncio del evento",
-            "source_uuid": "cd58fa8a-0590-4d49-9631-1f8007af5160",
+            "source_uuid": "405979f3-439c-4bb0-94bb-153b4ad9742a",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -762,7 +850,7 @@
     },
     {
       "name": "6 · Oración",
-      "uuid": "e63ee225-557b-468e-b0a2-839104157a06",
+      "uuid": "b6713e30-54b8-4f5a-a378-fbc1bc7de085",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -771,7 +859,7 @@
         "items": [
           {
             "name": "Cámara",
-            "source_uuid": "757b1a19-57e3-4071-b480-75914a245e9e",
+            "source_uuid": "2f5f307f-2670-46ea-98e3-870e6fa798f6",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -803,7 +891,7 @@
           },
           {
             "name": "Gráfico · Pedir oración",
-            "source_uuid": "698f73f9-94a6-4454-a988-69b724988ee0",
+            "source_uuid": "f8bbe984-f614-43b8-b52c-f7362a504e9b",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -835,7 +923,7 @@
           },
           {
             "name": "Gráfico · Logo de esquina",
-            "source_uuid": "49d7935f-9592-43ce-be9a-e714133478a5",
+            "source_uuid": "b55868df-f4d8-485e-8d91-e87e9bfc560f",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -879,7 +967,7 @@
     },
     {
       "name": "7 · Gracias por acompañarnos",
-      "uuid": "ca2dd6bf-eb16-4136-b8b1-18d0a941a519",
+      "uuid": "f7f0352f-515a-4208-892c-af27e6be3db8",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -888,7 +976,7 @@
         "items": [
           {
             "name": "Gráfico · Gracias por acompañarnos",
-            "source_uuid": "f2796491-c166-46be-b8ae-12131b041fdb",
+            "source_uuid": "6e674630-7f76-4c07-b2ec-754ae19f6832",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -932,7 +1020,7 @@
     },
     {
       "name": "⚠ Volvemos en un momento",
-      "uuid": "afa26662-20cd-4612-af5f-8e8c884f5681",
+      "uuid": "1806ca21-6557-4e42-b50f-05c044a6feb9",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -941,7 +1029,7 @@
         "items": [
           {
             "name": "Gráfico · Volvemos en un momento",
-            "source_uuid": "a1091c2c-32c0-462a-a575-899182dd955c",
+            "source_uuid": "2541aa84-c279-4314-be88-0e143666dbe3",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -985,7 +1073,7 @@
     },
     {
       "name": "🎵 Letras · templo",
-      "uuid": "2e9ea8ed-36ea-4ea3-af95-a1dc74d2ab47",
+      "uuid": "73208d9d-4758-40c0-ab3d-11549b6cc37c",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -994,7 +1082,7 @@
         "items": [
           {
             "name": "Letras · templo",
-            "source_uuid": "51b5069e-22c2-48ba-87f9-fbb8344efb31",
+            "source_uuid": "10c21d8a-8799-4809-98ff-797f27a23221",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -1038,7 +1126,7 @@
     },
     {
       "name": "📖 Versículo · templo",
-      "uuid": "d37422bd-dd5b-4571-94e0-cc3aa96a4ef0",
+      "uuid": "6ebd2b65-39c6-4a4a-bc00-70418d4cfb73",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1047,7 +1135,7 @@
         "items": [
           {
             "name": "Versículo · templo",
-            "source_uuid": "f6577f44-49fb-4e74-9b54-c9ad1e3b302e",
+            "source_uuid": "ff9a882d-cde3-4faf-9546-976a4cc27978",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -1091,7 +1179,7 @@
     },
     {
       "name": "Cámara",
-      "uuid": "757b1a19-57e3-4071-b480-75914a245e9e",
+      "uuid": "2f5f307f-2670-46ea-98e3-870e6fa798f6",
       "id": "dshow_input",
       "versioned_id": "dshow_input",
       "settings": {
@@ -1109,7 +1197,7 @@
     },
     {
       "name": "PowerPoint · Diapositivas",
-      "uuid": "22582281-8e4e-41a8-8f64-81bb1cbc2516",
+      "uuid": "bfa800a3-158b-4cfb-94dd-d863545d225c",
       "id": "window_capture",
       "versioned_id": "window_capture",
       "settings": {
@@ -1131,7 +1219,7 @@
     },
     {
       "name": "Fondo · Azul noche",
-      "uuid": "b9e05ece-6b2a-471e-843d-9255754b0fe2",
+      "uuid": "0e13d0c8-aabd-4b3a-8625-2f03b8478ad7",
       "id": "color_source_v3",
       "versioned_id": "color_source_v3",
       "settings": {
@@ -1151,7 +1239,7 @@
     },
     {
       "name": "Gráfico · Espera",
-      "uuid": "44ec9069-0648-484a-8310-e80584bd3d4d",
+      "uuid": "3d63bcb1-f63a-4302-9b70-48f87294eeb9",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1174,7 +1262,7 @@
     },
     {
       "name": "Gráfico · Marco de diapositivas",
-      "uuid": "a06eb0c1-7b71-4250-b750-3d2a10863129",
+      "uuid": "a0df2a81-42bb-4fc8-bbdc-4b9b674d865a",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1197,7 +1285,7 @@
     },
     {
       "name": "Letras · templo",
-      "uuid": "51b5069e-22c2-48ba-87f9-fbb8344efb31",
+      "uuid": "10c21d8a-8799-4809-98ff-797f27a23221",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1220,7 +1308,7 @@
     },
     {
       "name": "Letras · transmisión",
-      "uuid": "2145a6a4-7421-4f78-97f2-3fb59c20a986",
+      "uuid": "ce0eb400-0b52-4fe2-b95a-8c1d1a99b975",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1242,8 +1330,31 @@
       "private_settings": {}
     },
     {
+      "name": "Gráfico · Alabanza con marco",
+      "uuid": "061f92bd-c279-497d-a155-a1959d2d7886",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3000/overlay/alabanza",
+        "width": 1920,
+        "height": 1080,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "restart_when_active": false,
+        "shutdown": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
       "name": "Versículo · templo",
-      "uuid": "f6577f44-49fb-4e74-9b54-c9ad1e3b302e",
+      "uuid": "ff9a882d-cde3-4faf-9546-976a4cc27978",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1266,7 +1377,7 @@
     },
     {
       "name": "Gráfico · Comenzamos pronto",
-      "uuid": "13640622-efef-4a83-995d-47dd0997427b",
+      "uuid": "f418eb96-ca76-4233-9ddd-cf0bbf5bb4a7",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1289,7 +1400,7 @@
     },
     {
       "name": "Gráfico · Predicador",
-      "uuid": "fd505c9b-dcda-4873-8930-4bec3f455e5c",
+      "uuid": "34c3eb92-d9f9-42eb-ac04-b268759e6013",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1312,7 +1423,7 @@
     },
     {
       "name": "Gráfico · Versículo",
-      "uuid": "df3746d0-dce3-421d-9771-1a000b0e7394",
+      "uuid": "7d9d2a4f-e7d2-40db-95dd-f2878b3c8ac0",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1335,7 +1446,7 @@
     },
     {
       "name": "Gráfico · Pedir oración",
-      "uuid": "698f73f9-94a6-4454-a988-69b724988ee0",
+      "uuid": "f8bbe984-f614-43b8-b52c-f7362a504e9b",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1358,7 +1469,7 @@
     },
     {
       "name": "Gráfico · Logo de esquina",
-      "uuid": "49d7935f-9592-43ce-be9a-e714133478a5",
+      "uuid": "b55868df-f4d8-485e-8d91-e87e9bfc560f",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1381,7 +1492,7 @@
     },
     {
       "name": "Gráfico · Anuncio del evento",
-      "uuid": "cd58fa8a-0590-4d49-9631-1f8007af5160",
+      "uuid": "405979f3-439c-4bb0-94bb-153b4ad9742a",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1404,7 +1515,7 @@
     },
     {
       "name": "Gráfico · Gracias por acompañarnos",
-      "uuid": "f2796491-c166-46be-b8ae-12131b041fdb",
+      "uuid": "6e674630-7f76-4c07-b2ec-754ae19f6832",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1427,7 +1538,7 @@
     },
     {
       "name": "Gráfico · Volvemos en un momento",
-      "uuid": "a1091c2c-32c0-462a-a575-899182dd955c",
+      "uuid": "2541aa84-c279-4314-be88-0e143666dbe3",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {

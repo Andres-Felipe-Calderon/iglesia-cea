@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
-import { BookOpen, CalendarDays, HandHeart, MapPin, MessageCircle, Mic } from "lucide-react";
+import { BookOpen, CalendarDays, HandHeart, MapPin, MessageCircle, Mic, Music } from "lucide-react";
 import { useDatosOverlay } from "./use-datos-overlay";
 import { partirPasaje, useEstadoVersiculo } from "./canal-versiculo";
 import { lineas, tamanoLetra, useEstadoLetra, type EstadoLetra } from "./canal-letra";
@@ -572,6 +572,84 @@ function useLetraActual() {
   const vista = useVistaPrevia();
   if (estado?.visible) return estado;
   return vista && !estado ? LETRA_EJEMPLO : null;
+}
+
+/**
+ * Estrofa en la tarjeta de la transmisión: hasta 2 líneas en una columna;
+ * con más, la primera mitad a la izquierda y el resto a la derecha (con un
+ * separador dorado), para que 4 líneas no hagan la tarjeta demasiado alta.
+ */
+function LetraEnColumnas({ texto }: { texto: string }) {
+  const ls = lineas(texto);
+  const clase = "font-display font-semibold leading-[1.25] text-white";
+  if (ls.length <= 2) {
+    return (
+      <div className={clase} style={{ fontSize: tamanoLetra(texto, 1.9, 72, 5) }}>
+        {ls.map((l, i) => (
+          <p key={i}>{l}</p>
+        ))}
+      </div>
+    );
+  }
+  const mitad = Math.ceil(ls.length / 2);
+  const columnas = [ls.slice(0, mitad), ls.slice(mitad)];
+  // Mismo tamaño en las dos columnas: el que exija la más exigente.
+  const tamano = columnas
+    .map((c) => tamanoLetra(c.join("\n"), 1.75, 34, 5))
+    .reduce((a, b) => (parseFloat(a) < parseFloat(b) ? a : b));
+  return (
+    <div className={`${clase} grid grid-cols-[1fr_auto_1fr] items-center gap-x-[1.6vw]`} style={{ fontSize: tamano }}>
+      <div>
+        {columnas[0].map((l, i) => (
+          <p key={i}>{l}</p>
+        ))}
+      </div>
+      <span className="h-[80%] w-[0.12vw] bg-[linear-gradient(transparent,#eca81a,transparent)]" />
+      <div>
+        {columnas[1].map((l, i) => (
+          <p key={i}>{l}</p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Escena «Alabanza» con marco: la cámara en el mismo marco dorado de la
+ * predicación y, abajo, la estrofa que se elija en el panel «Canciones»
+ * (la misma que sale en las pantallas del templo). Con la letra oculta (Esc)
+ * la tarjeta desaparece y queda solo la cámara.
+ */
+export function EscenaAlabanza() {
+  const letra = useLetraActual();
+  return (
+    <MarcoCamara>
+      {letra && (
+        <div
+          key={`${letra.cancionId}-${letra.indice}`}
+          className="letra-entra absolute flex items-center"
+          style={{ left: vw(48), top: vw(862), width: vw(1640) }}
+        >
+          <div className="relative min-w-0 flex-1 rounded-[0.8vw] p-[0.16vw] shadow-[0_0_1.4vw_rgba(236,168,26,0.35),0_0.8vw_2vw_rgba(0,0,20,0.6)]">
+            <span className="absolute inset-0 rounded-[0.8vw] bg-[linear-gradient(90deg,#fde68a,#eca81a_40%,#fcd84c_70%,#e0861c)]" />
+            <div className="relative flex items-center gap-[1.4vw] rounded-[0.7vw] bg-[linear-gradient(100deg,#2c2c75,#12123f_75%)] py-[0.8vw] pl-[1.4vw] pr-[2vw]">
+              <span className="grid size-[5vw] shrink-0 place-items-center rounded-full bg-[#0a0a2b] shadow-[inset_0_0_0_0.22vw_#eca81a,0_0_1vw_rgba(236,168,26,0.45)]">
+                <Music className="size-[2.4vw] text-[#fcd84c]" strokeWidth={2} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <LetraEnColumnas texto={letra.texto} />
+                <p className="mt-[0.35vw] truncate text-[0.95vw] font-bold uppercase tracking-[0.18em] text-[#fcd84c]">
+                  {letra.titulo}
+                  {letra.etiqueta && <span className="ml-[0.8vw] text-white/55">{letra.etiqueta}</span>}
+                </p>
+              </div>
+            </div>
+          </div>
+          <FranjasDoradas />
+        </div>
+      )}
+    </MarcoCamara>
+  );
 }
 
 /**

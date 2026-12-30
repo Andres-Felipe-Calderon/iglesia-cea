@@ -93,6 +93,7 @@ graficos = {
     # «restart_when_active» para que no se recarguen al cambiar de escena.
     "letras_templo": navegador("Letras · templo", "letras-templo", reiniciar=False),
     "letras": navegador("Letras · transmisión", "letras", reiniciar=False),
+    "alabanza": navegador("Gráfico · Alabanza con marco", "alabanza", reiniciar=False),
     "versiculo_templo": navegador("Versículo · templo", "versiculo-templo", reiniciar=False),
     "comenzamos": navegador("Gráfico · Comenzamos pronto", "comenzamos"),
     "predicador": navegador("Gráfico · Predicador", "predicador"),
@@ -179,6 +180,8 @@ escenas = [
     escena("1 · Comenzamos pronto", [g["comenzamos"]]),
     escena("2 · Alabanza", [camara, g["logo"]]),
     escena("2b · Alabanza con letras", [camara, g["letras"], g["logo"]]),
+    # Prueba: cámara en el marco dorado y la estrofa del panel «Canciones» abajo.
+    escena("2c · Alabanza con marco", [camara, g["alabanza"]], cajas={camara["name"]: CAMARA_PREDICACION}),
     # La cámara en el hueco del marco, debajo del gráfico (que ya trae el logo).
     escena("3 · Predicación", [camara, g["predicador"]], cajas={camara["name"]: CAMARA_PREDICACION}),
     # Mismo marco de cámara que la predicación, con la tarjeta del versículo.
