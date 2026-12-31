@@ -76,6 +76,13 @@ camara = fuente("Cámara", "dshow_input", {"active": True})
 # forma individual (ventana)», así la presentación queda en una ventana que
 # OBS captura sin ocupar otra pantalla. Método 2 = Windows Graphics Capture
 # (el que funciona con PowerPoint; BitBlt la ve en negro).
+# Imágenes de eventos (obs/imagenes): la ruta se arma en cada PC al generar.
+IMAGENES = Path(__file__).with_name("imagenes")
+accion_de_gracias = fuente(
+    "Imagen · Acción de Gracias",
+    "image_source",
+    {"file": str(IMAGENES / "accion-de-gracias.jpg"), "unload": False},
+)
 powerpoint = fuente(
     "PowerPoint · Diapositivas",
     "window_capture",
@@ -166,7 +173,7 @@ def escena(nombre, capas, blends=None, cajas=None):
             i + 1,
             llenar=(src is camara and src["name"] not in cajas),
             blend=blends.get(src["name"], "normal"),
-            ajustar=(src is powerpoint),
+            ajustar=(src is powerpoint or src["id"] == "image_source"),
             caja=cajas.get(src["name"]),
         )
         for i, src in enumerate(capas)
@@ -177,6 +184,7 @@ def escena(nombre, capas, blends=None, cajas=None):
 g = graficos
 escenas = [
     escena("0 · Espera", [g["espera"]]),
+    escena("★ Acción de Gracias", [accion_de_gracias]),
     escena("1 · Comenzamos pronto", [g["comenzamos"]]),
     escena("2 · Alabanza", [camara, g["logo"]]),
     escena("2b · Alabanza con letras", [camara, g["letras"], g["logo"]]),
@@ -215,7 +223,7 @@ coleccion = {
     "current_scene": escenas[0]["name"],
     "current_program_scene": escenas[0]["name"],
     "scene_order": [{"name": e["name"]} for e in escenas],
-    "sources": escenas + [camara, powerpoint, fondo_diapositivas] + list(graficos.values()),
+    "sources": escenas + [camara, powerpoint, fondo_diapositivas, accion_de_gracias] + list(graficos.values()),
     "groups": [],
     "quick_transitions": [],
     "transitions": [],
